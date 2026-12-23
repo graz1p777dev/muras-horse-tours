@@ -296,7 +296,7 @@
     "frame_000287.avif",
     "frame_000288.avif"
   ],
-  "totalBytes": 9230347,
+  "totalBytes": 9111593,
   "placeholder": false,
   "poster": "/media/posters/eye-to-arrow.webp",
   "mobile": {
@@ -452,6 +452,6 @@
       "frame_000144.avif",
       "frame_000145.avif"
     ],
-    "totalBytes": 2631228
+    "totalBytes": 2571344
   }
 }

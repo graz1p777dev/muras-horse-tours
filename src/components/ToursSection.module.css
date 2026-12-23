@@ -62,6 +62,19 @@
   background-color: var(--brown-900);
 }
 
+.enlarge {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.enlarge:focus-visible {
+  outline-offset: -4px;
+}
+
 .photo {
   width: 100%;
   height: auto;

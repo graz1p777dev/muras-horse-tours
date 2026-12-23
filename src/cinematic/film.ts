@@ -2,8 +2,8 @@ import type Lenis from "lenis";
 import { master } from "./master";
 import { SCENES, sceneStart, sequencePosition } from "./timeline";
 
-/** Length of each clip in the film, as printed by `npm run media:smooth`. */
-const CLIP_SECONDS = { "muras-horse": 430 / 60, "eye-to-arrow": 478 / 60, "song-kol": 8 };
+/** Length of each clip in the film, as printed by `npm run media:compose`. */
+const CLIP_SECONDS = { "muras-horse": 430 / 60, "eye-to-arrow": 478 / 60, "arrow-to-map": 9, "song-kol": 5.5 };
 const FILM_END = sceneStart("camp");
 /** Smallest finger movement that counts as a swipe, px. */
 const SWIPE = 8;
@@ -44,7 +44,7 @@ function setState(next: FilmState) {
 
 /** Time in the video for a scroll position. A sequence that has not begun counts as 0, a finished one as 1. */
 export function filmTime(position: number): number {
-  const order = ["muras-horse", "eye-to-arrow", "song-kol"] as const;
+  const order = ["muras-horse", "eye-to-arrow", "arrow-to-map", "song-kol"] as const;
   return order.reduce((sum, id) => sum + sequencePosition(id, position) * CLIP_SECONDS[id], 0);
 }
 

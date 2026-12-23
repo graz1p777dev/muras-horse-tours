@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { coverFit } from "@/cinematic/coverFit";
 import { advance, filmTime } from "@/cinematic/film";
 import {
   clipAt,
   locate,
+  portraitFocus,
   SCENES,
   sceneStart,
   sequencePosition,
@@ -80,10 +83,34 @@ describe("timeline", () => {
 
 describe("film clock", () => {
   it("turns video time into a scroll position and back", () => {
-    for (const time of [0.5, 4, 9, 13, 17, 21]) expect(filmTime(advance(0, time))).toBeCloseTo(time, 5);
+    for (const time of [0.5, 4, 9, 13, 17, 21, 25, 29]) expect(filmTime(advance(0, time))).toBeCloseTo(time, 5);
   });
 
   it("ends at the camp", () => {
-    expect(advance(0, 24)).toBe(sceneStart("camp"));
+    expect(advance(0, 30)).toBe(sceneStart("camp"));
+  });
+});
+
+describe("map on a narrow screen", () => {
+  const map = SCENES.find((scene) => scene.id === "map")!;
+  const at = (progress: number) => portraitFocus(sceneStart("map") + map.length * progress);
+
+  it("steps back to show the whole country and returns to the lake", () => {
+    const phone = coverFit(1600, 900, 390, 844, at(0.5));
+    expect(1600 * phone.scale).toBeCloseTo(390 * 1.1, 5);
+    expect(phone.offsetY).toBeCloseTo((844 - 900 * phone.scale) / 2, 5);
+    for (const progress of [0, 0.2, 0.85, 1]) expect(900 * coverFit(1600, 900, 390, 844, at(progress)).scale).toBeCloseTo(844, 5);
+  });
+
+  it("changes nothing on a wide screen", () => {
+    for (const [w, h] of [[1440, 810], [2200, 1000], [1600, 900]]) expect(coverFit(1600, 900, w, h, at(0.5))).toEqual(coverFit(1600, 900, w, h));
+  });
+});
+
+describe("prepared frames", () => {
+  it.each(["muras-horse", "eye-to-arrow", "arrow-to-map", "song-kol"])("%s covers its clip and belongs to the real footage", (id) => {
+    const manifest = JSON.parse(readFileSync(`public/media/generated/${id}/manifest.json`, "utf8"));
+    expect(manifest.placeholder).toBe(false);
+    expect(manifest.files).toHaveLength(manifest.frameCount);
   });
 });

@@ -157,7 +157,8 @@ describe("config & manifest", () => {
     expect(SCENES.map((s) => [s.id, s.maxFrames, s.poster])).toEqual([
       ["muras-horse", 288, "first"],
       ["eye-to-arrow", 288, "first"],
-      ["song-kol", 288, "last"],
+      ["arrow-to-map", 324, "last"],
+      ["song-kol", 220, "last"],
     ]);
     expect(POSTER_QUALITY).toBe(80);
     expect(RAW_EXTENSIONS).toEqual([".mp4", ".mov", ".webm"]);

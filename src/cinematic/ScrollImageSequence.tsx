@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { SequenceId, SequenceManifest } from "@/types";
-import { AMBIENT } from "./ambient";
+import { AMBIENT, CAMP, campClock } from "./ambient";
 import { coverFit, type Focus } from "./coverFit";
 import { FrameStore } from "./FrameStore";
 import { master } from "./master";
-import { createRenderer } from "./renderer";
+import { createRenderer, loadPicture } from "./renderer";
 import { sequencePosition, sequenceRange } from "./timeline";
 import styles from "./Journey.module.css";
 
@@ -69,6 +69,9 @@ export function ScrollImageSequence({ id, focusAt, focusVersion, hiddenFrom = In
     let placeholder = false;
     const ambient = AMBIENT[id];
     let ambientReady = false;
+    /** The camp in full sharpness, without its flags. */
+    let still: ImageBitmap | null = null;
+    const clock = campClock();
     let onScreen = true;
     let movedAt = 0;
     let shown = 0;
@@ -85,9 +88,10 @@ export function ScrollImageSequence({ id, focusAt, focusVersion, hiddenFrom = In
       // Between two frames both are mixed, so slow scrolling moves on every screen refresh.
       const pair = store.around(shown);
       if (!pair) return;
-      const { from, to, blend } = pair;
+      const life = clock(now, still !== null && shown === store.count - 1);
+      const { from, to, blend } = life && still ? { from: still, to: still, blend: 0 } : pair;
       const rush = placeholder ? (ambient?.rush?.(position) ?? 0) : 0;
-      const strength = ambient && ambientReady ? ambient.weight(position) : 0;
+      const strength = ambient && ambientReady ? (life?.ambient ?? ambient.weight(position)) : 0;
       renderer.draw({
         from,
         to,
@@ -96,13 +100,14 @@ export function ScrollImageSequence({ id, focusAt, focusVersion, hiddenFrom = In
         time: now / 1000,
         ambient: strength,
         rush,
+        camp: life?.camp,
       });
       if (!ready) {
         ready = true;
         readyRef.current?.(placeholder);
       }
       // Only a living or settling scene keeps the loop running; otherwise wait for the next scroll.
-      if (strength > 0 || rush > 0 || shown !== Math.round(exact)) schedule();
+      if (life || strength > 0 || rush > 0 || shown !== Math.round(exact)) schedule();
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(draw);
@@ -130,15 +135,17 @@ export function ScrollImageSequence({ id, focusAt, focusVersion, hiddenFrom = In
 
     const loadAmbient = async () => {
       if (!ambient?.mask || typeof createImageBitmap !== "function") return;
-      const response = await fetch(ambient.mask, { signal: controller.signal });
-      if (!response.ok) return;
-      const mask = await createImageBitmap(await response.blob());
+      const files = id === "song-kol" && renderer.live ? [ambient.mask, CAMP.flags, CAMP.still] : [ambient.mask];
+      const [mask, flags, camp] = await Promise.all(files.map((file) => loadPicture(file, controller.signal)));
       if (!controller.signal.aborted) {
         renderer.setMask(mask);
         ambientReady = true;
+        if (flags) renderer.setFlags(flags);
+        still = camp ?? null;
         schedule();
-      }
+      } else camp?.close();
       mask.close();
+      flags?.close();
     };
 
     let unsubscribe = () => {};
@@ -174,6 +181,7 @@ export function ScrollImageSequence({ id, focusAt, focusVersion, hiddenFrom = In
       viewer.disconnect();
       cancelAnimationFrame(raf);
       store?.dispose();
+      still?.close();
       renderer.dispose();
       drawRef.current = () => {};
       canvas.width = 0;

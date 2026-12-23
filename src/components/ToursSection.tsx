@@ -1,15 +1,20 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { WhatsAppLink } from "@/booking/WhatsAppLink";
 import { copy } from "@/data/copy";
 import { services } from "@/data/site";
 import { tours } from "@/data/tours";
+import { PhotoViewer } from "@/interaction/PhotoViewer";
 import { useLanguage } from "@/lib/language";
 import styles from "./ToursSection.module.css";
 
+const photos = tours.map((tour) => tour.photo);
+
 export function ToursSection() {
   const { t } = useLanguage();
+  const [photo, setPhoto] = useState<number | null>(null);
 
   return (
     <section id="tours" className={styles.section} aria-labelledby="tours-heading">
@@ -36,14 +41,17 @@ export function ToursSection() {
                 className={`${styles.row} ${index % 2 === 1 ? styles.rowReverse : ""}`}
               >
                 <div className={styles.media} data-reveal="image">
-                  <Image
-                    src={tour.photo.src}
-                    alt={t(tour.photo.alt)}
-                    width={tour.photo.width}
-                    height={tour.photo.height}
-                    sizes="(max-width: 860px) 100vw, 52vw"
-                    className={styles.photo}
-                  />
+                  <button type="button" className={styles.enlarge} data-cursor={t(copy.photos.enlarge)} onClick={() => setPhoto(index)}>
+                    <Image
+                      src={tour.photo.src}
+                      alt={t(tour.photo.alt)}
+                      width={tour.photo.width}
+                      height={tour.photo.height}
+                      sizes="(max-width: 860px) 100vw, 52vw"
+                      className={styles.photo}
+                    />
+                    <span className="visually-hidden">{t(copy.photos.enlarge)}</span>
+                  </button>
                 </div>
 
                 <div className={styles.content} data-reveal="text">
@@ -90,7 +98,9 @@ export function ToursSection() {
             );
           })}
         </div>
+        <p className={styles.demo}>{t(copy.photos.demo)}</p>
       </div>
+      <PhotoViewer photos={photos} start={photo} onClose={() => setPhoto(null)} />
     </section>
   );
 }

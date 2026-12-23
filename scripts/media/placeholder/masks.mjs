@@ -67,14 +67,21 @@ async function write(name, red, green, blue) {
 await mkdir(path.join(root, "public/media/masks"), { recursive: true });
 
 const ridge = [
-  [0, 160], [60, 170], [130, 160], [165, 146], [215, 163], [265, 168], [300, 156], [350, 148], [385, 139], [430, 153], [487, 178],
-  [540, 174], [600, 168], [645, 162], [700, 183], [760, 196], [850, 187], [920, 205], [985, 216], [1050, 240], [1130, 232], [1230, 226], [1290, 240], [1344, 246],
+  [0, 205], [60, 192], [120, 196], [215, 190], [262, 200], [300, 222], [385, 203], [440, 222], [500, 221], [555, 227],
+  [600, 231], [660, 223], [720, 233], [790, 236], [820, 247], [890, 236], [960, 242], [1050, 251], [1150, 254], [1230, 268], [1344, 262],
 ];
+/** The poles stand still in front of moving sky and water. */
+const without = (draw, strips, blur) => (ctx) => {
+  draw(ctx);
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.filter = `blur(${blur}px)`;
+  for (const [x, half] of strips) ctx.fillRect(x - half, 0, half * 2, H);
+};
 await write(
   "song-kol",
-  shape(polygon([[-40, -40], [W + 40, -40], [W + 40, 246], ...ridge.toReversed(), [-40, 160]]), 9),
-  shape(polygon([[150, 342], [240, 335], [480, 327], [700, 324], [W + 30, 322], [W + 30, 410], [1070, 406], [900, 400], [700, 392], [640, 384], [430, 373], [250, 367], [200, 352]]), 5),
-  await vegetation("song-kol", 375),
+  shape(without(polygon([[-40, -40], [W + 40, -40], [W + 40, 262], ...ridge.toReversed(), [-40, 205]]), [[1183, 34]], 10), 7),
+  shape(without(polygon([[60, 345], [170, 331], [480, 326], [700, 322], [W + 30, 321], [W + 30, 374], [900, 374], [720, 372], [430, 372], [290, 364], [240, 352]]), [[1108, 11], [1143, 11], [1181, 12], [1222, 11], [1268, 11]], 3), 4),
+  await vegetation("camp", 392),
 );
 await write(
   "muras-horse",

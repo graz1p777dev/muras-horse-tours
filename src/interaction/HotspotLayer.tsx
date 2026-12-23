@@ -17,11 +17,14 @@ const HIGH_TIER_IDS = new Set(["shared-yurt", "group-yurt"]);
 export function HotspotLayer({
   fit,
   active,
+  covered = false,
   onOpen,
   onExplore,
 }: {
   fit: CoverTransform;
   active: boolean;
+  /** An open card hides the markers but gives the focus back to one of them when it closes. */
+  covered?: boolean;
   onOpen: (id: string) => void;
   onExplore: (id: string) => void;
 }) {
@@ -102,10 +105,11 @@ export function HotspotLayer({
       ref={layerRef}
       className={styles.layer}
       data-active={active}
-      aria-hidden={!active}
-      inert={!active}
+      aria-hidden={!active && !covered}
+      inert={!active && !covered}
     >
       {accommodations.map((item, index) => {
+        if (!item.hotspot) return null;
         const { left, top } = project(item.hotspot, fit);
         const tier = HIGH_TIER_IDS.has(item.id) ? "high" : "low";
         const onScreen =

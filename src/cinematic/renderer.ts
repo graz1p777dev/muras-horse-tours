@@ -1,4 +1,5 @@
 import type { CoverTransform } from "@/types";
+import { CAMP_GLSL } from "./flags";
 import type { Decoded } from "./FrameStore";
 
 type Source = Decoded | HTMLVideoElement;
@@ -13,12 +14,17 @@ export interface Picture {
   ambient: number;
   /** Speed felt while galloping or flying. */
   rush: number;
+  /** Seconds the flags and the swing have been moving; null = they are already in the picture. */
+  camp?: number | null;
 }
 
 export interface Renderer {
+  /** Can draw the flags and the swing itself. */
+  live: boolean;
   draw(picture: Picture): void;
   setMode(mode: number): void;
   setMask(mask: ImageBitmap): void;
+  setFlags(atlas: ImageBitmap): void;
   dispose(): void;
 }
 
@@ -27,12 +33,12 @@ in vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
 
 const FRAGMENT = `#version 300 es
 precision highp float;
-uniform sampler2D a, b, mask;
-uniform float blend, time, ambient, rush;
+uniform sampler2D a, b, mask, atlas;
+uniform float blend, time, ambient, rush, camp;
 uniform vec2 view, offset, size;
 uniform int mode;
 out vec4 color;
-
+${CAMP_GLSL}
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -69,19 +75,10 @@ float motes(vec2 uv) {
   return sum;
 }
 
-float smoke(vec2 uv, vec2 from, float seed) {
-  vec2 q = (uv - from) * vec2(1.78, 1.0);
-  float h = -q.y; if (h < 0.0 || h > 0.2) return 0.0;
-  float bend = h * 0.55 + 0.022 * sin(h * 38.0 - time * 1.1 + seed) * smoothstep(0.0, 0.1, h);
-  float w = 0.0035 + h * 0.13;
-  float body = exp(-pow((q.x - bend) / w, 2.0));
-  float puff = fbm(vec2((q.x - bend) * 42.0 + seed, h * 30.0 - time * 0.9));
-  return body * smoothstep(0.22, 0.75, puff) * smoothstep(0.2, 0.03, h) * smoothstep(0.0, 0.008, h);
-}
-
 void main() {
   vec2 px = vec2(gl_FragCoord.x, view.y - gl_FragCoord.y);
-  vec2 uv = (px - offset) / size;
+  vec2 uv = (px - offset) / size, still = uv;
+  if (camp >= 0.0) uv = swing(uv, camp);
   float beat = time * (mode == 3 ? 3.0 : 8.5);
   uv += rush * vec2(sin(beat * 0.5) * 0.0016, abs(sin(beat)) * (mode == 3 ? 0.0012 : 0.0036));
   vec3 c = frame(uv);
@@ -105,8 +102,6 @@ void main() {
       water += vec3(1.0, 0.82, 0.6) * glint * 0.22 * smoothstep(0.2, 0.9, uv.x);
       l = mix(l, water, m.g);
       l = grass(uv, l, m.b, 0.8 + uv.y);
-      float s = smoke(uv, vec2(0.1865, 0.748), 1.0) + smoke(uv, vec2(0.5250, 0.722), 5.0) + smoke(uv, vec2(0.8665, 0.682), 9.0);
-      l = mix(l, vec3(0.93, 0.87, 0.81), clamp(s, 0.0, 1.0) * 0.55);
     }
     l += vec3(1.0, 0.84, 0.56) * motes(uv) * (mode == 1 ? 0.1 : 0.24);
     c = mix(c, l, ambient);
@@ -118,6 +113,12 @@ void main() {
     float cloud = fbm(vec2(uv.x * 2.6 - time * 0.55, uv.y * 4.0 + time * 0.35));
     c = mix(c, vec3(0.90, 0.75, 0.55), smoothstep(0.42, 0.85, cloud) * smoothstep(0.35, 1.0, uv.y) * rush * 0.5);
     c += vec3(1.0, 0.84, 0.56) * motes(uv + vec2(-time * 0.12, 0.0)) * rush * 0.12;
+  }
+  if (camp >= 0.0) c = flags(c, atlas, still, camp);
+  if (size.y < view.y) {
+    // The sheet goes on above and below the map.
+    vec3 sheet = vec3(0.945, 0.885, 0.77) * (0.965 + 0.05 * fbm(px / view.x * 5.0) + 0.02 * hash(floor(px)));
+    c = mix(sheet, c, smoothstep(0.0, min(0.12, (view.y - size.y) / size.y), min(still.y, 1.0 - still.y)));
   }
   color = vec4(c, 1.0);
 }`;
@@ -150,7 +151,7 @@ function createGL(canvas: HTMLCanvasElement): Renderer | null {
 
   const at = (name: string) => gl.getUniformLocation(program, name);
   const u = Object.fromEntries(
-    ["a", "b", "mask", "blend", "time", "ambient", "rush", "view", "offset", "size", "mode"].map((name) => [name, at(name)]),
+    ["a", "b", "mask", "atlas", "blend", "time", "ambient", "rush", "camp", "view", "offset", "size", "mode"].map((name) => [name, at(name)]),
   );
   const texture = () => {
     const t = gl.createTexture();
@@ -168,6 +169,7 @@ function createGL(canvas: HTMLCanvasElement): Renderer | null {
     { texture: texture(), image: null as Source | null },
   ];
   const mask = texture();
+  const atlas = texture();
   let mode = 0;
 
   /** Neighbouring frames are reused, so moving on by one frame uploads one picture. */
@@ -184,6 +186,7 @@ function createGL(canvas: HTMLCanvasElement): Renderer | null {
   };
 
   return {
+    live: true,
     setMode(next) {
       mode = next;
     },
@@ -191,7 +194,13 @@ function createGL(canvas: HTMLCanvasElement): Renderer | null {
       gl.activeTexture(gl.TEXTURE2);
       upload(mask, image);
     },
-    draw({ from, to, blend, fit, time, ambient, rush }) {
+    setFlags(image) {
+      gl.activeTexture(gl.TEXTURE3);
+      upload(atlas, image);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    },
+    draw({ from, to, blend, fit, time, ambient, rush, camp }) {
       gl.activeTexture(gl.TEXTURE0);
       const a = slotFor(from, to);
       const b = to === from ? a : slotFor(to, from);
@@ -205,11 +214,13 @@ function createGL(canvas: HTMLCanvasElement): Renderer | null {
       gl.uniform1i(u.a, 0);
       gl.uniform1i(u.b, 1);
       gl.uniform1i(u.mask, 2);
+      gl.uniform1i(u.atlas, 3);
       gl.uniform1i(u.mode, mode);
       gl.uniform1f(u.blend, blend);
       gl.uniform1f(u.time, time);
       gl.uniform1f(u.ambient, ambient);
       gl.uniform1f(u.rush, rush);
+      gl.uniform1f(u.camp, camp ?? -1);
       gl.uniform2f(u.view, canvas.width, canvas.height);
       gl.uniform2f(u.offset, fit.offsetX, fit.offsetY);
       gl.uniform2f(u.size, fit.sourceWidth * fit.scale, fit.sourceHeight * fit.scale);
@@ -218,6 +229,7 @@ function createGL(canvas: HTMLCanvasElement): Renderer | null {
     dispose() {
       slots.forEach((slot) => gl.deleteTexture(slot.texture));
       gl.deleteTexture(mask);
+      gl.deleteTexture(atlas);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     },
@@ -228,11 +240,17 @@ function create2D(canvas: HTMLCanvasElement): Renderer | null {
   const context = canvas.getContext("2d");
   if (!context) return null;
   return {
+    live: false,
     setMode() {},
     setMask() {},
+    setFlags() {},
     draw({ from, to, blend, fit }) {
       const place = [fit.offsetX, fit.offsetY, fit.sourceWidth * fit.scale, fit.sourceHeight * fit.scale] as const;
       context.globalAlpha = 1;
+      if (fit.offsetY > 0) {
+        context.fillStyle = "#edddbe";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+      }
       context.drawImage(from, ...place);
       if (blend === 0 || from === to) return;
       context.globalAlpha = blend;
@@ -244,3 +262,9 @@ function create2D(canvas: HTMLCanvasElement): Renderer | null {
 
 /** WebGL where available, Canvas 2D otherwise. */
 export const createRenderer = (canvas: HTMLCanvasElement) => createGL(canvas) ?? create2D(canvas);
+
+export async function loadPicture(url: string, signal: AbortSignal) {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  return createImageBitmap(await response.blob());
+}

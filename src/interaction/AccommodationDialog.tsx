@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useId, useRef, useState, type MouseEvent, type PointerEvent, type SyntheticEvent } from "react";
 import type { Lang, Price } from "@/types";
 import { track } from "@/booking/analytics";
@@ -9,6 +8,8 @@ import { accommodations } from "@/data/accommodations";
 import { copy } from "@/data/copy";
 import { services } from "@/data/site";
 import { useLanguage } from "@/lib/language";
+import { PhotoSlider } from "./PhotoSlider";
+import { PhotoViewer } from "./PhotoViewer";
 import styles from "./AccommodationDialog.module.css";
 
 const ACCOMMODATION_SERVICE = services.find((item) => item.id === "accommodation");
@@ -41,6 +42,8 @@ export function AccommodationDialog({
   // Stays rendered while the sheet slides out.
   const [shown, setShown] = useState(accommodation);
   if (accommodation && accommodation !== shown) setShown(accommodation);
+  /** The photo open over the whole screen. */
+  const [photo, setPhoto] = useState<number | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -126,35 +129,10 @@ export function AccommodationDialog({
           </header>
 
           <div ref={bodyRef} className={styles.body} data-lenis-prevent="">
-            {shown.photos.length > 1 ? (
-              <div key={shown.id} className={styles.gallery}>
-                {shown.photos.map((photo, index) => (
-                  <div key={`${photo.src}-${index}`} className={styles.slide}>
-                    <Image
-                      src={photo.src}
-                      alt={t(photo.alt)}
-                      width={photo.width}
-                      height={photo.height}
-                      sizes="(max-width: 700px) 88vw, 400px"
-                      className={styles.photo}
-                    />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              shown.photos[0] && (
-                <div className={styles.singlePhoto}>
-                  <Image
-                    src={shown.photos[0].src}
-                    alt={t(shown.photos[0].alt)}
-                    width={shown.photos[0].width}
-                    height={shown.photos[0].height}
-                    sizes="(max-width: 700px) 100vw, 420px"
-                    className={styles.photo}
-                  />
-                </div>
-              )
-            )}
+            <div className={styles.photos}>
+              <PhotoSlider photos={shown.photos} sizes="(max-width: 700px) 100vw, 460px" onOpen={setPhoto} />
+              <p className={styles.note}>{t(copy.photos.demo)}</p>
+            </div>
 
             <p className={styles.description}>{t(shown.description)}</p>
 
@@ -212,6 +190,7 @@ export function AccommodationDialog({
               {t(copy.camp.explore)}
             </button>
           </div>
+          <PhotoViewer photos={shown.photos} start={photo} onClose={() => setPhoto(null)} />
         </div>
       )}
     </dialog>

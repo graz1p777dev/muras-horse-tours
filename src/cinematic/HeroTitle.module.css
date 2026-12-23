@@ -15,42 +15,24 @@
 
 .title {
   margin: 0;
-  font: 400 clamp(4rem, min(15.2vw, 34vh), 21rem) / 0.82 var(--font-display);
-  letter-spacing: -0.02em;
-  perspective: 1100px;
-  perspective-origin: 80% 40%;
 }
 
+/* The lettering drifts towards the viewer as the horse sets off. */
 .word {
-  position: relative;
   display: block;
-  transform-style: preserve-3d;
+  width: min(46vw, 118svh, max(28vw, 100vw - 85svh - var(--gutter)));
+  height: auto;
+  margin-left: -0.6%;
   transform-origin: 0 60%;
-  transform: rotateY(calc(17deg - var(--out) * 46deg)) rotateX(4deg) translateZ(calc(var(--out) * 240px));
+  transform: scale(calc(1 + var(--out) * 0.16));
+  animation: emerge 2200ms var(--ease) backwards;
 }
 
-.layer,
-.face {
-  display: block;
-}
-
-.layer {
-  position: absolute;
-  inset: 0;
-  color: color-mix(in oklab, var(--gold-deep), var(--brown-950) calc(100% - var(--i) * 6%));
-  transform: translateZ(calc((var(--i) - 14) * 2.2px));
-}
-
-.layer:first-child {
-  text-shadow: 0 0.06em 0.18em rgb(23 16 11 / 0.75);
-}
-
-.face {
-  position: relative;
-  color: #f7e6c4;
-  background: linear-gradient(176deg, #fff6e2 18%, #eccb8d 46%, #b9853f 62%, #f3dba8 84%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+@keyframes emerge {
+  from {
+    opacity: 0;
+    filter: brightness(0.2);
+  }
 }
 
 .lines {
@@ -77,17 +59,17 @@
     padding-bottom: 5rem;
     box-sizing: border-box;
   }
-  .title {
-    font-size: min(27.5vw, 13rem);
-  }
   .word {
-    transform: rotateY(calc(9deg - var(--out) * 30deg)) rotateX(4deg) translateZ(calc(var(--out) * 120px));
-  }
-  .layer {
-    transform: translateZ(calc((var(--i) - 14) * 1.2px));
+    width: 100%;
   }
   .lines {
     margin-top: 1.1rem;
     line-height: 1.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    animation: none;
   }
 }

@@ -1,0 +1,85 @@
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(14 9 6);
+  color: var(--ivory);
+  opacity: 0;
+  transition:
+    opacity 420ms var(--ease),
+    overlay 420ms allow-discrete,
+    display 420ms allow-discrete;
+}
+
+.viewer::backdrop {
+  background: none;
+}
+
+.stage {
+  box-sizing: border-box;
+  height: 100%;
+  padding: max(4.25rem, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  scale: 0.965;
+  transition: scale 620ms var(--ease);
+}
+
+.viewer[open] {
+  opacity: 1;
+}
+
+.viewer[open] .stage {
+  scale: 1;
+}
+
+@starting-style {
+  .viewer[open] {
+    opacity: 0;
+  }
+
+  .viewer[open] .stage {
+    scale: 0.965;
+  }
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(var(--gutter), env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 50%;
+  background: none;
+  color: var(--ivory);
+  cursor: pointer;
+  transition: border-color 300ms var(--ease);
+}
+
+.close:hover {
+  border-color: var(--gold);
+}
+
+@media (max-width: 700px) {
+  .stage {
+    padding-inline: 0.75rem;
+  }
+}
+
+/* Phones held sideways */
+@media (max-height: 480px) {
+  .stage {
+    padding-top: 0.75rem;
+  }
+}

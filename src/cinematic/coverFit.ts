@@ -6,6 +6,8 @@ export interface Focus {
   y: number;
   /** 1 = plain cover fit. */
   zoom?: number;
+  /** 1 = the whole picture but its margins fits the width; the renderer adds paper above and below. */
+  whole?: number;
 }
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
@@ -18,13 +20,15 @@ export function coverFit(
   viewportHeight: number,
   focus: Focus = { x: 0.5, y: 0.5 },
 ): CoverTransform {
-  const scale = Math.max(viewportWidth / sourceWidth, viewportHeight / sourceHeight) * (focus.zoom ?? 1);
+  const cover = Math.max(viewportWidth / sourceWidth, viewportHeight / sourceHeight);
+  const whole = Math.min(cover, (viewportWidth / sourceWidth) * 1.1);
+  const scale = cover * (whole / cover) ** (focus.whole ?? 0) * (focus.zoom ?? 1);
   const width = sourceWidth * scale;
   const height = sourceHeight * scale;
   return {
     scale,
     offsetX: clamp(viewportWidth / 2 - focus.x * width, viewportWidth - width, 0),
-    offsetY: clamp(viewportHeight / 2 - focus.y * height, viewportHeight - height, 0),
+    offsetY: height < viewportHeight ? (viewportHeight - height) / 2 : clamp(viewportHeight / 2 - focus.y * height, viewportHeight - height, 0),
     sourceWidth,
     sourceHeight,
   };

@@ -1,8 +1,8 @@
 export type Lang = "en" | "ru";
 export type Localized = Record<Lang, string>;
 
-export type SequenceId = "muras-horse" | "eye-to-arrow" | "song-kol";
-export type SceneId = "hero" | "gallop" | "eye" | "arrow" | "song-kol" | "camp";
+export type SequenceId = "muras-horse" | "eye-to-arrow" | "arrow-to-map" | "song-kol";
+export type SceneId = "hero" | "gallop" | "eye" | "arrow" | "map" | "song-kol" | "camp";
 /** Every in-page anchor. Navigate with plain `<a href="#id">`; smooth scrolling is handled globally. */
 export type SectionId = SceneId | "tours" | "reviews" | "about" | "location" | "contact";
 
@@ -70,8 +70,8 @@ export interface Accommodation {
   id: string;
   name: Localized;
   type: "yurt" | "clay-house";
-  /** Normalized 0..1 in the SOURCE FRAME of the song-kol sequence, never in the viewport. */
-  hotspot: { x: number; y: number };
+  /** Normalized 0..1 in the SOURCE FRAME of the song-kol sequence, never in the viewport. Absent for a stay outside the camp. */
+  hotspot?: { x: number; y: number };
   description: Localized;
   capacity: number;
   beds: number;

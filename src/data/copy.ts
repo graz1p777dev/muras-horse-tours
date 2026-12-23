@@ -36,7 +36,7 @@ export const copy = {
   camp: {
     open: { en: "Open", ru: "Открыть" },
     title: l("Choose where you sleep", "Выберите, где ночевать"),
-    hint: l("Tap a yurt or house", "Нажмите на юрту или дом"),
+    hint: l("Tap a yurt", "Нажмите на юрту"),
     pan: l("Drag sideways to look around", "Проведите вбок, чтобы осмотреться"),
     yurt: l("Yurt", "Юрта"),
     clayHouse: l("Clay house", "Глиняный дом"),
@@ -49,6 +49,14 @@ export const copy = {
     leaveExplore: l("Back to the camp", "Вернуться к лагерю"),
     close: l("Close", "Закрыть"),
     category: l("Each marker is a type of stay, not a fixed room.", "Каждая метка — тип жилья, а не конкретный номер."),
+  },
+  photos: {
+    photo: l("Photo", "Фото"),
+    previous: l("Previous photo", "Предыдущее фото"),
+    next: l("Next photo", "Следующее фото"),
+    enlarge: l("Enlarge", "Увеличить"),
+    close: l("Close", "Закрыть"),
+    demo: l("Demo photos, to be replaced with real ones", "Демо-фото, будут заменены настоящими"),
   },
   tours: {
     title: l("Horse riding tours", "Конные туры"),
@@ -66,7 +74,6 @@ export const copy = {
     title: l("From the saddle", "Из седла"),
     intro: l("Days on the pasture and evenings by the stove.", "Дни на джайлоо и вечера у печи."),
     demo: l("Demo content", "Демо-контент"),
-    demoPhotos: l("Demo photos, to be replaced with real ones", "Демо-фото, будут заменены настоящими"),
     links: l("Read more reviews", "Больше отзывов"),
   },
   about: {

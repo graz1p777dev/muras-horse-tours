@@ -55,24 +55,36 @@ export const SCENES: Scene[] = [
   },
   {
     id: "arrow",
-    length: 2.2,
+    length: 2.6,
     clips: [
-      { sequence: "eye-to-arrow", at: [0, 0.6], frames: [0.42, 1] },
-      { sequence: "song-kol", at: [0.6, 1], frames: [0, 0.42] },
+      { sequence: "eye-to-arrow", at: [0, 0.62], frames: [0.42, 1] },
+      { sequence: "arrow-to-map", at: [0.62, 1], frames: [0, 0.32] },
     ],
     portrait: [
-      // Travels along the arrow to its tip, follows it into the ground, then rests on the shaft.
+      // Travels along the arrow to its tip, follows it into the ground, then rests on the stain.
       { at: 0, x: 0.4, y: 0.5 },
       { at: 0.2, x: 0.6, y: 0.5 },
       { at: 0.78, x: 0.58, y: 0.5 },
-      { at: 0.9, x: 0.46, y: 0.5 },
-      { at: 1, x: 0.5, y: 0.5 },
+      { at: 1, x: 0.56, y: 0.5 },
+    ],
+  },
+  {
+    id: "map",
+    length: 3.2,
+    clips: [{ sequence: "arrow-to-map", at: [0, 1], frames: [0.32, 1] }],
+    portrait: [
+      { at: 0, x: 0.56, y: 0.5 },
+      { at: 0.24, x: 0.54, y: 0.5 },
+      // A narrow screen steps back to see the whole country.
+      { at: 0.38, x: 0.5, y: 0.5, whole: 1 },
+      { at: 0.64, x: 0.5, y: 0.5, whole: 1 },
+      { at: 0.84, x: 0.5, y: 0.5 },
     ],
   },
   {
     id: "song-kol",
-    length: 2.4,
-    clips: [{ sequence: "song-kol", at: [0, 1], frames: [0.42, 1] }],
+    length: 2.6,
+    clips: [{ sequence: "song-kol", at: [0, 1], frames: [0, 1] }],
     portrait: [{ at: 0, x: 0.5, y: 0.5 }],
   },
   {
@@ -126,7 +138,8 @@ export function portraitFocus(position: number): Focus {
   if (next === -1) return points[points.length - 1];
   const [a, b] = [points[next - 1], points[next]];
   const t = (progress - a.at) / (b.at - a.at);
-  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+  const [from, to] = [a.whole ?? 0, b.whole ?? 0];
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, whole: from + (to - from) * t * t * (3 - 2 * t) };
 }
 
 /** Where a sequence is on screen, in viewport heights. */

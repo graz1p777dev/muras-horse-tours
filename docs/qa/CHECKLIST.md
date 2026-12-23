@@ -8,7 +8,7 @@
 - [ ] Scroll slowly and rapidly through the full cinematic journey (`#hero` through `#camp`):
   - [ ] No blank/black edges around the canvas at any aspect ratio.
   - [ ] Sequence transitions from hero to gallop, eye to arrow, and arrow to Song-Kol play continuously without jumping backwards.
-  - [ ] At `#camp`, the final frame holds steady and every accommodation hotspot stays aligned with its yurt or clay house on window resize.
+  - [ ] At `#camp`, the final frame holds steady and every accommodation hotspot stays aligned with its yurt on window resize.
 - [ ] Click each accommodation hotspot to open the detail dialog; verify photos, capacity, beds, meals, amenities, price (with demo label when `price.demo` is true) and WhatsApp booking link.
 - [ ] Test every header navigation link (`#tours`, `#camp`, `#reviews`, `#about`, `#contact`) and confirm smooth scroll lands on the intended section without hiding headings behind the header.
 - [ ] Toggle language between **EN** and **RU**:

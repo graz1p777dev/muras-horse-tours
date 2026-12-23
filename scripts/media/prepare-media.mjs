@@ -241,16 +241,17 @@ async function swapStagedOutput(stagingDir, finalDir, posterStaging, posterFinal
  * @returns {Promise<{ manifest: SequenceManifestData; posterBytes: number; sourceLabel: string }>}
  */
 export async function prepareScene(scene, root = ROOT) {
-  const source = await resolveSource(scene.id, root);
+  // The finished clip (`npm run media:compose`), else the even 60 fps one (`npm run media:smooth`).
+  const [scened, smooth] = ["scenes", "smooth"].map((folder) => path.join(root, "media", folder, `${scene.id}.mp4`));
+  const drawn = (await exists(scened)) ? scened : (await exists(smooth)) ? smooth : null;
+  const source = (await resolveSource(scene.id, root)) ?? (drawn && { path: drawn, placeholder: false });
   if (!source) {
     throw new Error(
       `No source video found (expected media/raw/${scene.id}.{mp4,mov,webm} or media/placeholder/${scene.id}.mp4)`,
     );
   }
 
-  // The even 60 fps version of the clip, when it has been drawn (`npm run media:smooth`).
-  const smooth = path.join(root, "media", "smooth", `${scene.id}.mp4`);
-  const footage = !source.placeholder && (await exists(smooth)) ? smooth : source.path;
+  const footage = !source.placeholder && drawn ? drawn : source.path;
   const still = await probeVideo(source.path);
   const probe = await probeVideo(footage);
   const relSource = path.relative(root, footage);

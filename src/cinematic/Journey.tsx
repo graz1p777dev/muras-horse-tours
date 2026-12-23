@@ -203,7 +203,8 @@ function CinematicJourney({
               hiddenFrom={sequenceRange("eye-to-arrow")[0]}
               onReady={markReady}
             />
-            <ScrollImageSequence id="eye-to-arrow" focusAt={focusAt} hiddenFrom={sequenceRange("song-kol")[0]} />
+            <ScrollImageSequence id="eye-to-arrow" focusAt={focusAt} hiddenFrom={sequenceRange("arrow-to-map")[0]} />
+            <ScrollImageSequence id="arrow-to-map" focusAt={focusAt} hiddenFrom={sequenceRange("song-kol")[0]} />
             <ScrollImageSequence id="song-kol" focusAt={focusAt} />
           </>
         )}
@@ -226,7 +227,7 @@ function CinematicJourney({
           </p>
           <p className={styles.panHint}>{t(copy.camp.pan)}</p>
         </div>
-        <HotspotLayer fit={fit} active={atCamp && !exploring && !openId} onOpen={onOpen} onExplore={explore} />
+        <HotspotLayer fit={fit} active={atCamp && !exploring && !openId} covered={openId !== null} onOpen={onOpen} onExplore={explore} />
         {exploring && (
           <div className={styles.exploreBar}>
             <button type="button" className="button" onClick={() => onOpen(exploring)}>

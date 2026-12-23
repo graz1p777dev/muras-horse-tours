@@ -17,6 +17,8 @@
 
 ## 3. `song-kol.mp4`
 
+Сайт берёт из этого клипа только приземление стрелы (первые 2,9 секунды). Карту и юрточный лагерь рисует `npm run media:compose`.
+
 Первый кадр: `arrow-flight.jpg` (им кончается второй ролик, поэтому склейки нет). Последний кадр: `song-kol.jpg`.
 
 > One continuous cinematic shot, no cuts. The wooden arrow with feather fletching flies fast from left to right over a green mountain valley, the camera flying beside it. The arrow dips and strikes into the grass and trembles. Without stopping, the camera rises like a drone from the arrow over the meadow and reveals a wide alpine lake with snow-dusted mountains at sunset, then five white felt yurts, two clay houses and grazing horses on the shore. The movement slows down gently and the camera is completely still for the last second. Realistic, warm evening light, thin smoke from the yurt stoves, no people, no text.

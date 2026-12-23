@@ -11,6 +11,7 @@
     "test": "vitest run",
     "media:prepare": "node scripts/media/prepare-media.mjs",
     "media:smooth": "node scripts/media/prepare-smooth.mjs",
+    "media:compose": "node scripts/media/compose.mjs",
     "media:film": "node scripts/media/prepare-film.mjs",
     "media:placeholders": "node scripts/media/placeholder/render.mjs && node scripts/media/placeholder/masks.mjs",
     "media:photos": "node scripts/media/prepare-photos.mjs"
@@ -29,6 +30,8 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "flag-icons": "^7.9.0",
+    "playwright-core": "^1.66.1",
     "sharp": "^0.35.6",
     "typescript": "^5",
     "vitest": "^5.1.2"

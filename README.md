@@ -1,6 +1,6 @@
 # MURAS Horse Tours
 
-Two addresses: `/` plays the journey as a video up to the yurts, `/scroll` moves it with scrolling. One continuous page: the white horse Muras, a gallop, the eye, the arrow, Song-Kol, the yurt camp, then tours, guests, the story, the map and contact.
+Two addresses: `/` plays the journey as a video up to the yurts, `/scroll` moves it with scrolling. One continuous page: the white horse Muras, a gallop, the eye, the arrow, a map of Kyrgyzstan, Song-Kol, the yurt camp, then tours, guests, the story, the map and contact.
 
 Next.js, React, TypeScript, WebGL image sequences (Canvas 2D fallback), GSAP ScrollTrigger, Lenis. No 3D library.
 
@@ -18,6 +18,7 @@ npm run dev
 | `npm run build` / `npm start` | Production build and server |
 | `npm test` / `npm run typecheck` / `npm run lint` | Checks |
 | `npm run media:smooth` | 24 fps clips to even 60 fps clips (Apple silicon Mac) |
+| `npm run media:compose` | Draws the arrow, the map and the camp into the clips (needs Chrome) |
 | `npm run media:prepare [scene]` | Video to AVIF frames, posters and manifests |
 | `npm run media:film` | The clips joined into the video for the main address |
 | `npm run media:placeholders [scene]` | Re-render the temporary footage from `media/stills` |
@@ -25,7 +26,7 @@ npm run dev
 
 ## Replace the temporary footage
 
-Put the videos in `media/raw/` as `muras-horse.mp4`, `eye-to-arrow.mp4` and `song-kol.mp4`, then follow "Smooth 60 fps clips" in [docs/MEDIA.md](docs/MEDIA.md). No component changes. Real files win over the stand-ins. After replacing `song-kol`, re-measure the yurt hotspots. Details: [docs/MEDIA.md](docs/MEDIA.md).
+Put the videos in `media/raw/` as `muras-horse.mp4`, `eye-to-arrow.mp4` and `song-kol.mp4`, then follow "Smooth 60 fps clips" in [docs/MEDIA.md](docs/MEDIA.md). No component changes. Real files win over the stand-ins. The camp is the picture `media/stills/camp.jpg`: after replacing it, re-measure the yurt hotspots, the flagpoles and the masks. Details: [docs/MEDIA.md](docs/MEDIA.md).
 
 ## Settings
 
@@ -54,10 +55,11 @@ The page is static. On Vercel: import the repository, set the two variables abov
 ## Still needed from the owner
 
 - WhatsApp number, and an email if one should be shown
-- Real footage of Muras and Song-Kol (three clips above)
-- Real photographs: tours, yurts, clay house, guests. All current pictures are AI-generated stand-ins
+- Real footage of Muras (clips above) and a real 16:9 picture of the camp
+- Real photographs: tours, each type of yurt, clay house, guests. All current pictures are AI-generated stand-ins
 - Confirmed tours: length, route, group size, price
 - Confirmed stays: capacity, beds, amenities, meals, price
+- Which countries' flags to fly (now Kazakhstan, Germany, France, South Korea next to the Kyrgyz one)
 - Genuine reviews and links to review platforms
 - Guest house coordinates and route
 - Check of the family story in `src/data/copy.ts`

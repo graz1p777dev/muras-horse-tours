@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import type { SequenceId } from "@/types";
-import { AMBIENT } from "./ambient";
+import { AMBIENT, CAMP, campClock } from "./ambient";
 import { coverFit, type Focus } from "./coverFit";
 import { film, filmTime } from "./film";
 import { master } from "./master";
-import { createRenderer } from "./renderer";
+import { createRenderer, loadPicture } from "./renderer";
 import { sceneStart, sequencePosition, sequenceRange } from "./timeline";
 import styles from "./Journey.module.css";
 
@@ -20,10 +20,14 @@ interface Props {
   onReady: (placeholder: boolean) => void;
 }
 
-async function loadPicture(url: string, signal: AbortSignal) {
-  const response = await fetch(url, { signal });
-  if (!response.ok) throw new Error(`${url}: ${response.status}`);
-  return createImageBitmap(await response.blob());
+/** The sharper film where the hardware decodes it with ease and the screen has the pixels to show it. */
+async function pickFilm(small: boolean) {
+  if (small) return "/media/film/phone.mp4";
+  const hevc = { contentType: 'video/mp4; codecs="hvc1.1.6.L153.B0"', width: 2560, height: 1440, bitrate: 8_000_000, framerate: 60 };
+  const able =
+    window.innerWidth * window.devicePixelRatio > 1920 &&
+    (await navigator.mediaCapabilities?.decodingInfo({ type: "file", video: hevc }).catch(() => null));
+  return able && able.supported && able.smooth && able.powerEfficient ? "/media/film/desktop-hevc.mp4" : "/media/film/desktop.mp4";
 }
 
 /** One video for the whole journey, with sharp stills where the camera rests: the first screen and the camp. */
@@ -48,8 +52,9 @@ export function FilmVideo({ focusAt, onReady }: Props) {
     const small = Math.min(window.innerWidth, window.innerHeight) <= 820;
     const maxDpr = small ? 1.5 : 1.75;
     const abort = new AbortController();
-    const pictures: Partial<Record<"first" | "last" | SequenceId, ImageBitmap>> = {};
+    const pictures: Partial<Record<"first" | "last" | "flags" | SequenceId, ImageBitmap>> = {};
     let masked: SequenceId | null = null;
+    const clock = campClock();
     let ready = false;
     let onScreen = true;
     let raf = 0;
@@ -64,7 +69,7 @@ export function FilmVideo({ focusAt, onReady }: Props) {
         video.currentTime = Math.min(time, video.duration);
       }
 
-      const still = position >= CAMP_START ? pictures.last : !playing && time < SEEK_TOLERANCE ? pictures.first : undefined;
+      const still = position >= CAMP_START ? (renderer.live && pictures.flags ? pictures.last : undefined) : !playing && time < SEEK_TOLERANCE ? pictures.first : undefined;
       const source = still ?? (video.readyState >= 2 ? video : undefined);
       if (!source) return;
 
@@ -76,7 +81,8 @@ export function FilmVideo({ focusAt, onReady }: Props) {
         renderer.setMask(mask);
         masked = id;
       }
-      const strength = masked === id ? ambient.weight(sequencePosition(id, position)) : 0;
+      const life = clock(now, still !== undefined && still === pictures.last);
+      const strength = masked === id ? (life?.ambient ?? ambient.weight(sequencePosition(id, position))) : 0;
       const [width, height] = source === video ? [video.videoWidth, video.videoHeight] : [source.width, source.height];
       renderer.draw({
         from: source,
@@ -86,12 +92,13 @@ export function FilmVideo({ focusAt, onReady }: Props) {
         time: now / 1000,
         ambient: strength,
         rush: 0,
+        camp: life?.camp,
       });
       if (!ready) {
         ready = true;
         onReady(false);
       }
-      if (playing || strength > 0) schedule();
+      if (playing || life || strength > 0) schedule();
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(draw);
@@ -111,12 +118,13 @@ export function FilmVideo({ focusAt, onReady }: Props) {
     });
     viewer.observe(canvas);
 
-    const files = { first: "/media/film/first.webp", last: "/media/film/last.webp", "muras-horse": AMBIENT["muras-horse"]!.mask!, "song-kol": AMBIENT["song-kol"]!.mask! };
+    const files = { first: "/media/film/first.webp", last: CAMP.still, flags: CAMP.flags, "muras-horse": AMBIENT["muras-horse"]!.mask!, "song-kol": AMBIENT["song-kol"]!.mask! };
     for (const key of Object.keys(files) as (keyof typeof files)[]) {
       loadPicture(files[key], abort.signal)
         .then((picture) => {
           if (abort.signal.aborted) return picture.close();
           pictures[key] = picture;
+          if (key === "flags") renderer.setFlags(picture);
           schedule();
         })
         .catch((error: unknown) => {
@@ -126,7 +134,9 @@ export function FilmVideo({ focusAt, onReady }: Props) {
     }
 
     for (const event of ["loadeddata", "seeked"]) video.addEventListener(event, schedule, { signal: abort.signal });
-    video.src = small ? "/media/film/phone.mp4" : "/media/film/desktop.mp4";
+    void pickFilm(small).then((film) => {
+      if (!abort.signal.aborted) video.src = film;
+    });
     const removePlayer = film.setPlayer(video);
     const unsubscribe = master.subscribe(schedule);
 

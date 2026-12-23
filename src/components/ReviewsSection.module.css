@@ -52,6 +52,19 @@
   margin-top: clamp(0.75rem, 2.5vw, 2.25rem);
 }
 
+.enlarge {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.enlarge:focus-visible {
+  outline-offset: -4px;
+}
+
 .photo {
   width: 100%;
   height: auto;

@@ -1,0 +1,189 @@
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 0;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--brown-950);
+}
+
+.track {
+  display: flex;
+  height: 100%;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.enlarge {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.enlarge:focus-visible {
+  outline-offset: -4px;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 50%;
+  background: rgb(23 16 11 / 0.62);
+  color: var(--ivory);
+  translate: 0 -50%;
+  cursor: pointer;
+  transition:
+    opacity 300ms var(--ease),
+    background-color 300ms var(--ease),
+    border-color 300ms var(--ease);
+}
+
+.arrow[data-side="left"] {
+  left: 0.75rem;
+}
+
+.arrow[data-side="right"] {
+  right: 0.75rem;
+}
+
+.arrow:hover {
+  background: var(--brown-950);
+  border-color: var(--gold);
+}
+
+.arrow[aria-disabled="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.below {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marks {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.mark {
+  position: relative;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.mark::before {
+  content: "";
+  position: absolute;
+  inset: 15px 4px;
+  background: color-mix(in srgb, var(--cream) 34%, transparent);
+  transition: background-color 400ms var(--ease);
+}
+
+.mark[aria-current="true"]::before {
+  background: var(--gold);
+}
+
+.count {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- full screen ---------- */
+
+.slider[data-large="true"] {
+  height: 100%;
+}
+
+.slider[data-large="true"] .frame {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  background: none;
+}
+
+.slider[data-large="true"] .photo {
+  object-fit: contain;
+}
+
+.slider[data-large="true"] .below {
+  flex-wrap: wrap;
+  min-height: 3.5rem;
+  padding-inline: 0.25rem;
+}
+
+.slider[data-large="true"] .marks {
+  flex: 0 1 auto;
+  gap: 0;
+}
+
+.slider[data-large="true"] .count {
+  margin-left: 0.75rem;
+}
+
+/* On an upright phone the arrows stand under the photo, out of the way of a swipe. */
+@media (orientation: portrait) and (max-width: 700px) {
+  .slider[data-large="true"] .arrow {
+    top: auto;
+    bottom: 0.5rem;
+    translate: none;
+  }
+}
+
+.caption {
+  flex: 1 1 16rem;
+  font-size: var(--text-sm);
+  color: var(--cream);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
+  }
+}

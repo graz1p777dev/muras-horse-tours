@@ -19,7 +19,7 @@ const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const OUT = path.join(ROOT, "media/smooth");
 const SOURCE_FPS = 24;
 const FPS = 60;
-const [WIDTH, HEIGHT] = [1920, 1080];
+const [WIDTH, HEIGHT] = [2560, 1440];
 
 /** Frames used from each 192-frame clip. The horse freezes from frame 171; the arrow clip ends on a near-repeat. */
 const USED = {
@@ -29,7 +29,7 @@ const USED = {
 };
 
 /** Source frames of the arrow clip where the arrow races through the forest, and its head in the first of them, px. */
-const ARROW = { clip: 1, first: 78, last: 107, head: 610 };
+const ARROW = { clip: 1, first: 78, last: 107, head: 813 };
 
 /** Lays the aligned arrow over the drawn pictures as they pass by. */
 async function arrowRepair(plan, used) {
@@ -98,13 +98,13 @@ try {
     { stdio: ["ignore", "pipe", "inherit"] },
   );
   const drawer = spawn(tool, [String(WIDTH), String(HEIGHT), planFile], { stdio: ["pipe", "pipe", "inherit"] });
-  const split = parts.map(({ start, end }, i) => `[c${i}]trim=start_frame=${start}:end_frame=${end},setpts=PTS-STARTPTS,format=yuv420p[o${i}]`);
+  const split = parts.map(({ start, end }, i) => `[c${i}]trim=start_frame=${start}:end_frame=${end},setpts=PTS-STARTPTS,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[o${i}]`);
   const writer = spawn(
     "ffmpeg",
     [
       ...["-v", "error", "-y", ...raw, "-s", `${WIDTH}x${HEIGHT}`, "-r", String(FPS), "-i", "-"],
       ...["-filter_complex", `split=${parts.length}${parts.map((_, i) => `[c${i}]`).join("")};${split.join(";")}`],
-      ...parts.flatMap(({ id }, i) => ["-map", `[o${i}]`, "-c:v", "libx264", "-preset", "fast", "-crf", "10", path.join(OUT, `${id}.mp4`)]),
+      ...parts.flatMap(({ id }, i) => ["-map", `[o${i}]`, "-c:v", "libx264", "-preset", "fast", "-crf", "10", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", path.join(OUT, `${id}.mp4`)]),
     ],
     { stdio: ["pipe", "inherit", "inherit"] },
   );
