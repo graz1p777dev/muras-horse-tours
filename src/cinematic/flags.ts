@@ -65,7 +65,8 @@ vec3 flags(vec3 under, sampler2D atlas, vec2 uv, float time) {
 vec2 swing(vec2 uv, float time) {
   vec2 seat = vec2(0.1059, 0.8408);
   float hang = clamp((uv.y - 0.6955) / (seat.y - 0.6955), 0.0, 1.0);
-  float side = 1.0 - smoothstep(0.0150, 0.0185, abs(uv.x - seat.x));
+  // The legs of the frame stand close on both sides and must stay still.
+  float side = smoothstep(0.0898, 0.0930, uv.x) * (1.0 - smoothstep(0.1213, 0.1232, uv.x));
   float below = 1.0 - smoothstep(0.8507, 0.8579, uv.y);
   return uv - vec2(0.0026 * sin(time * 1.25) * hang * side * below, 0.0);
 }
