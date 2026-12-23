@@ -151,3 +151,11 @@ After replacing a clip, run in this order: `npm run media:smooth`, `npm run medi
 - The outline of the country is the Natural Earth border (`studio/border.json`, public domain). Mountains, rivers and the shape of Song-Kol on the closer sheet are drawn by hand and are not for navigation.
 - The flags are listed in `src/cinematic/flags.ts` (`FLAG_ORDER`), their pictures come from the `flag-icons` package through `node scripts/media/flags.mjs`. The same shader draws them in the film and on the page, so they keep waving when the film ends. After changing them, run `media:compose song-kol`, `media:prepare`, `media:film`.
 - On a narrow screen the camera steps back at the map (`whole` in `timeline.ts`) so that the whole country is visible.
+
+## 7. Sound
+
+`node scripts/media/prepare-sound.mjs` writes `public/media/sound/*.mp3`. What plays when, and how loud, is in `src/cinematic/sound.ts`, in seconds of the film; both addresses use it.
+
+- **Hoofbeats** are the sound recorded with `media/raw/muras-horse.mp4`. Each hit is tied to its picture, so they also fit when the visitor scrolls. New footage needs new times in `HOOVES`.
+- **Everything else** was generated with ElevenLabs on a paid plan and is kept in `media/raw/sound/` (git-ignored): `music` (solo komuz in the Kyrgyz folk style, not an existing song), `wind`, `birds`, `lake`, `flags` as loops; `bow`, `arrow`, `hit`, `paint`, `paper`, `neigh`, `breath`, `heart` as single sounds. A file of the same name replaces a sound. New music needs its own loop `length`.
+- Browsers allow sound only after a click. "Play the film" switches it on, starting with a swipe or the wheel does not; the button in the corner works everywhere. Nothing is downloaded before that (1.9 MB).

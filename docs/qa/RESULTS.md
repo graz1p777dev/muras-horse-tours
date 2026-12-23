@@ -18,6 +18,17 @@ Production build, Google Chrome (headless), local server. Phone checks use Chrom
 | Film files | 13 MB (HEVC, large sharp screens), 12 MB (desktop), 6 MB (phone); plays while it loads |
 | `/scroll` after opening | 12.5 MB desktop, 3.3 MB phone |
 
+Sound (added later the same day):
+
+| Check | Result |
+| --- | --- |
+| Unit tests with the new sound tests | 52 passed |
+| Sound of the page recorded while the film played | Hoofbeats 0.02 to 0.03 s behind their picture; loudest moment -1.2 dB, no clipping |
+| Button on and off, rest when off, silence below the journey, nothing downloaded before a click; desktop and phone size | Passed |
+| Film with sound, 1440 px, double pixel density | 60 fps, none of 1156 frames dropped |
+
+The sounds were checked by measurement; how they sound to the ear is for a person to judge.
+
 Speed was measured on a fast computer with a local server, not on a real phone or mobile network.
 
 On a phone held sideways the smallest click areas are 32 px wide, because all 20 yurts fit on the screen at once.

@@ -21,6 +21,7 @@ npm run dev
 | `npm run media:compose` | Draws the flight into the eye, the map and the camp (needs Chrome) |
 | `npm run media:prepare [scene]` | Video to AVIF frames, posters and manifests |
 | `npm run media:film` | The clips joined into the video for the main address |
+| `node scripts/media/prepare-sound.mjs` | Hoofbeats, nature, arrow and komuz music for the journey |
 | `npm run media:camp` | Builds the camp picture from the meadow, the yurts and the swing in `media/stills` |
 | `npm run media:masks` | Marks where wind and water move in the first and last pictures |
 | `npm run media:photos` | `media/photos/*.jpg` to `public/media/images/*.webp` |
@@ -60,6 +61,7 @@ The page is static. On Vercel: import the repository, set the two variables abov
 - Real photographs: tours, each type of yurt, clay house, guests. All current pictures are AI-generated stand-ins
 - Confirmed tours: length, route, group size, price
 - Confirmed stays: capacity, beds, amenities, meals, price
+- Real Kyrgyz music with permission to use it, if the generated komuz piece should be replaced
 - Which countries' flags to fly (now Kazakhstan, Germany, France, South Korea next to the Kyrgyz one)
 - Genuine reviews and links to review platforms
 - Guest house coordinates and route

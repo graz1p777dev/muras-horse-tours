@@ -28,6 +28,8 @@ export const copy = {
     play: l("Play the film", "Смотреть фильм"),
     resume: l("Continue", "Продолжить"),
     skip: l("Skip to the yurts", "Сразу к юртам"),
+    soundOn: l("Turn the sound on", "Включить звук"),
+    soundOff: l("Turn the sound off", "Выключить звук"),
     demoMedia: l("Temporary visuals", "Временная графика"),
     songKol: l("Song-Kol", "Сон-Куль"),
     songKolLine: l("3,016 metres above the sea", "3016 метров над уровнем моря"),

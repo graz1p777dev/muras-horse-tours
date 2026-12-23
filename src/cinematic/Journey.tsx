@@ -18,6 +18,7 @@ import { FilmVideo } from "./FilmVideo";
 import { HeroTitle } from "./HeroTitle";
 import { master } from "./master";
 import { ScrollImageSequence } from "./ScrollImageSequence";
+import { SoundButton } from "./SoundButton";
 import { StaticJourney } from "./StaticJourney";
 import { TourTeasers } from "./TourTeasers";
 import { SCENES, TOTAL_LENGTH, portraitFocus, sceneStart, sequenceRange } from "./timeline";
@@ -218,6 +219,7 @@ function CinematicJourney({
         <HeroTitle ready={ready} />
         <TourTeasers />
         {mode === "film" && <FilmButton ready={ready} />}
+        <SoundButton />
         {placeholder && !exploring && <p className={styles.standIn}>{t(copy.journey.demoMedia)}</p>}
 
         <div className={styles.reveal}>

@@ -68,6 +68,21 @@
   background-color: rgb(23 16 11 / 0.75);
 }
 
+.sound {
+  position: absolute;
+  z-index: 4;
+  right: var(--gutter);
+  top: 5rem;
+  width: 44px;
+  padding: 0;
+  color: var(--ivory);
+  background-color: rgb(23 16 11 / 0.55);
+}
+
+.sound:hover {
+  background-color: rgb(23 16 11 / 0.75);
+}
+
 .standIn {
   position: absolute;
   z-index: 3;
@@ -151,6 +166,10 @@
 @media (orientation: portrait) {
   .heroShade {
     background: linear-gradient(0deg, rgb(8 5 3) 0%, rgb(9 6 3 / 0.95) 20%, rgb(10 6 4 / 0.72) 34%, rgb(13 8 5 / 0.3) 46%, transparent 60%);
+  }
+  /* The sound button stands above the title. */
+  .campTitle {
+    padding-top: 8.5rem;
   }
   .panHint {
     display: block;
