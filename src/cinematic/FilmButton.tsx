@@ -1,0 +1,22 @@
+import { useSyncExternalStore } from "react";
+import { copy } from "@/data/copy";
+import { useLanguage } from "@/lib/language";
+import { film } from "./film";
+import styles from "./Journey.module.css";
+
+/** Play before the start or after a pause; jump to the yurts while the film runs. */
+export function FilmButton({ ready }: { ready: boolean }) {
+  const { t } = useLanguage();
+  const state = useSyncExternalStore(
+    film.subscribe,
+    () => film.state,
+    () => "ready",
+  );
+  if (state === "done" || !ready) return null;
+  const playing = state === "playing";
+  return (
+    <button type="button" className={`button-quiet ${styles.film}`} onClick={playing ? film.skip : film.play}>
+      {t(playing ? copy.journey.skip : state === "ready" ? copy.journey.play : copy.journey.resume)}
+    </button>
+  );
+}

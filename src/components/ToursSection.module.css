@@ -1,0 +1,170 @@
+.section {
+  background-color: var(--brown-950);
+  color: var(--ivory);
+  padding-block: var(--section);
+  scroll-margin-top: 4rem;
+}
+
+.inner {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.header {
+  max-width: 44rem;
+  margin-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+
+.title {
+  font-size: var(--text-title);
+  color: var(--ivory);
+}
+
+.intro {
+  margin-top: 1.25rem;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--cream) 86%, transparent);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent);
+  scroll-margin-top: 5.5rem;
+}
+
+.rowReverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.rowReverse .media {
+  order: 2;
+}
+
+.rowReverse .content {
+  order: 1;
+}
+
+.media {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--brown-900);
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.name {
+  font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.75rem);
+  color: var(--ivory);
+}
+
+.summary {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ivory) 88%, transparent);
+}
+
+.details {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent);
+}
+
+.detailRow {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 8.5rem) minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
+  align-items: baseline;
+}
+
+.term {
+  font-size: var(--text-sm);
+  color: color-mix(in srgb, var(--cream) 72%, transparent);
+}
+
+.value {
+  font-size: var(--text-base);
+  color: var(--ivory);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.priceLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.amount {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.unit {
+  font-size: var(--text-sm);
+  color: color-mix(in srgb, var(--cream) 82%, transparent);
+}
+
+.demo {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: color-mix(in srgb, var(--cream) 76%, transparent);
+}
+
+@media (max-width: 860px) {
+  .row,
+  .rowReverse {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .rowReverse .media,
+  .rowReverse .content {
+    order: 0;
+  }
+
+  .detailRow {
+    grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+  }
+}

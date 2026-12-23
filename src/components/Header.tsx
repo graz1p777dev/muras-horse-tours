@@ -1,0 +1,155 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { WhatsAppLink } from "@/booking/WhatsAppLink";
+import { copy } from "@/data/copy";
+import { navigation } from "@/data/site";
+import { useLanguage } from "@/lib/language";
+import styles from "./Header.module.css";
+
+export function Header() {
+  const { lang, setLang, t } = useLanguage();
+  const [solid, setSolid] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const target = document.getElementById("tours");
+    if (!target) return;
+
+    // The tall top margin keeps #tours "intersecting" however far past it the visitor jumps.
+    const observer = new IntersectionObserver(([entry]) => setSolid(entry.isIntersecting), {
+      rootMargin: "100000px 0px -92% 0px",
+    });
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
+  const openMenu = () => {
+    dialogRef.current?.showModal();
+    setMenuOpen(true);
+  };
+
+  const closeMenu = () => {
+    dialogRef.current?.close();
+    setMenuOpen(false);
+  };
+
+  return (
+    <>
+      <a href="#tours" className={styles.skip}>
+        {t(copy.header.skip)}
+      </a>
+
+      <header className={`${styles.header} ${solid ? styles.solid : ""}`}>
+        <div className={styles.inner}>
+          <a href="#hero" className={styles.wordmark}>
+            MURAS
+          </a>
+
+          <nav className={styles.nav} aria-label={t(copy.header.menu)}>
+            {navigation.map((item) => (
+              <a key={item.id} href={`#${item.id}`} className={styles.navLink}>
+                {t(item.label)}
+              </a>
+            ))}
+          </nav>
+
+          <div className={styles.actions}>
+            <div className={styles.lang} role="group" aria-label={t(copy.header.language)}>
+              <button
+                type="button"
+                className={styles.langButton}
+                aria-pressed={lang === "en"}
+                onClick={() => setLang("en")}
+              >
+                EN
+              </button>
+              <span className={styles.langDivider} aria-hidden="true">
+                |
+              </span>
+              <button
+                type="button"
+                className={styles.langButton}
+                aria-pressed={lang === "ru"}
+                onClick={() => setLang("ru")}
+              >
+                RU
+              </button>
+            </div>
+
+            <WhatsAppLink service="general" source="header" className={`button ${styles.whatsapp}`}>
+              {t(copy.header.book)}
+            </WhatsAppLink>
+
+            <button
+              type="button"
+              className={styles.menuButton}
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              onClick={openMenu}
+            >
+              {t(copy.header.menu)}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <dialog
+        ref={dialogRef}
+        id="site-menu"
+        className={styles.dialog}
+        aria-label={t(copy.header.menu)}
+        onClose={() => setMenuOpen(false)}
+      >
+        <div className={styles.dialogTop}>
+          <a href="#hero" className={styles.wordmark} onClick={closeMenu}>
+            MURAS
+          </a>
+          <button type="button" className={styles.closeButton} onClick={closeMenu}>
+            {t(copy.header.close)}
+          </button>
+        </div>
+
+        <div className={styles.dialogBody}>
+          <nav className={styles.dialogNav} aria-label={t(copy.header.menu)}>
+            {navigation.map((item) => (
+              <a key={item.id} href={`#${item.id}`} className={styles.dialogLink} onClick={closeMenu}>
+                {t(item.label)}
+              </a>
+            ))}
+          </nav>
+
+          <div className={styles.dialogFoot}>
+            <div className={styles.lang} role="group" aria-label={t(copy.header.language)}>
+              <button
+                type="button"
+                className={styles.langButton}
+                aria-pressed={lang === "en"}
+                onClick={() => setLang("en")}
+              >
+                EN
+              </button>
+              <span className={styles.langDivider} aria-hidden="true">
+                |
+              </span>
+              <button
+                type="button"
+                className={styles.langButton}
+                aria-pressed={lang === "ru"}
+                onClick={() => setLang("ru")}
+              >
+                RU
+              </button>
+            </div>
+
+            <WhatsAppLink service="general" source="header-menu" className="button">
+              {t(copy.header.book)}
+            </WhatsAppLink>
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}

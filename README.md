@@ -1,0 +1,61 @@
+# MURAS Horse Tours
+
+One continuous, scroll-driven page: the white horse Muras, a gallop, the eye, the arrow, Song-Kol, the yurt camp, then tours, guests, the story, the map and contact.
+
+Next.js, React, TypeScript, WebGL image sequences (Canvas 2D fallback), GSAP ScrollTrigger, Lenis. No 3D library.
+
+## Run
+
+Needs Node 22+ and, for media only, `ffmpeg`.
+
+```bash
+npm install
+npm run dev
+```
+
+| Command | Purpose |
+| --- | --- |
+| `npm run build` / `npm start` | Production build and server |
+| `npm test` / `npm run typecheck` / `npm run lint` | Checks |
+| `npm run media:prepare [scene]` | Video to WebP frames, posters and manifests |
+| `npm run media:placeholders [scene]` | Re-render the temporary footage from `media/stills` |
+| `npm run media:photos` | `media/photos/*.jpg` to `public/media/images/*.webp` |
+
+## Replace the temporary footage
+
+Put the videos in `media/raw/` as `muras-horse.mp4`, `eye-to-arrow.mp4` and `song-kol.mp4`, then run `npm run media:prepare`. No component changes. Real files win over the stand-ins. After replacing `song-kol`, re-measure the yurt hotspots. Details: [docs/MEDIA.md](docs/MEDIA.md).
+
+## Settings
+
+Copy `.env.example` to `.env.local`.
+
+- `NEXT_PUBLIC_WHATSAPP_NUMBER`: owner's number, digits only. While empty, WhatsApp asks the visitor to pick a contact.
+- `NEXT_PUBLIC_SITE_URL`: public address, used for link previews.
+
+## Where things are
+
+| Path | Contents |
+| --- | --- |
+| `src/cinematic/timeline.ts` | The one timeline: scene order, lengths, which frames play when |
+| `src/cinematic/` | Scroll master, frame loader, canvas, hero title, teasers |
+| `src/cinematic/coverFit.ts` | The transform shared by the canvas and the hotspots |
+| `src/interaction/`, `src/environment/` | Yurt markers, info card, panning, phone strip |
+| `src/booking/` | WhatsApp links, enquiry form, analytics events |
+| `src/data/` | All copy (EN and RU), tours, stays, reviews, contacts |
+
+Analytics events (`whatsapp_click`, `service_selected`, `enquiry_submitted`, `accommodation_interest`) are pushed to `window.dataLayer`. No analytics provider is connected and no names, dates or messages are included.
+
+## Deploy
+
+The page is static. On Vercel: import the repository, set the two variables above, deploy. Anywhere else: `npm run build && npm start`. The frames in `public/media/generated` must be committed, because `ffmpeg` is not needed at build time.
+
+## Still needed from the owner
+
+- WhatsApp number, and an email if one should be shown
+- Real footage of Muras and Song-Kol (three clips above)
+- Real photographs: tours, yurts, clay house, guests. All current pictures are AI-generated stand-ins
+- Confirmed tours: length, route, group size, price
+- Confirmed stays: capacity, beds, amenities, meals, price
+- Genuine reviews and links to review platforms
+- Guest house coordinates and route
+- Check of the family story in `src/data/copy.ts`

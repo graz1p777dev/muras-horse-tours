@@ -1,0 +1,53 @@
+.teaser {
+  --span: calc(var(--to) - var(--from));
+  --local: clamp(0, (var(--p) - var(--from)) / var(--span), 1);
+  /* fades in over the first fifth and out over the last fifth */
+  --show: min(clamp(0, var(--local) * 5, 1), clamp(0, (1 - var(--local)) * 5, 1));
+  position: absolute;
+  z-index: 3;
+  bottom: 14svh;
+  width: min(19rem, 72vw);
+  box-sizing: border-box;
+  padding: 1.35rem 1.5rem 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+  color: var(--ivory);
+  text-decoration: none;
+  background: rgb(23 16 11 / 0.66);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  opacity: var(--show);
+  /* a fully faded card is moved off the stage, so it can never catch a tap */
+  translate: calc((1 - min(1, var(--show) * 1000)) * 300vw) calc((0.5 - var(--local)) * 9rem);
+}
+
+.teaser[data-side="left"] {
+  left: var(--gutter);
+}
+
+.teaser[data-side="right"] {
+  right: var(--gutter);
+}
+
+.name {
+  font: 400 1.7rem / 1.1 var(--font-display);
+}
+
+.meta {
+  font-size: var(--text-sm);
+  color: var(--cream);
+}
+
+.more {
+  margin-top: 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.teaser:focus-visible {
+  opacity: 1;
+  translate: none;
+}

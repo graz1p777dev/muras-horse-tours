@@ -1,0 +1,84 @@
+.cursor {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 200ms;
+}
+
+.cursor[data-state="native"] {
+  opacity: 0;
+}
+
+.ring,
+.dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* The outer element is moved by script, the drawn circle only changes size. */
+.ring::before {
+  content: "";
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  margin: -42px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  scale: 0.42;
+  transition:
+    scale 420ms var(--ease),
+    background-color 300ms var(--ease);
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: var(--ivory);
+  box-shadow: 0 0 0 1px rgb(23 16 11 / 0.45);
+  transition: scale 260ms var(--ease);
+}
+
+.label {
+  position: absolute;
+  translate: -50% -50%;
+  color: var(--brown-950);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 180ms;
+}
+
+.cursor[data-state="link"] .ring::before {
+  scale: 0.72;
+  background: rgb(198 154 85 / 0.2);
+}
+
+.cursor[data-state="label"] .ring::before {
+  scale: 1;
+  background: var(--gold);
+}
+
+.cursor[data-state="label"] .label {
+  opacity: 1;
+}
+
+.cursor[data-state="label"] .dot::before {
+  scale: 0;
+}
+
+.cursor[data-down] .ring::before {
+  scale: 0.34;
+}

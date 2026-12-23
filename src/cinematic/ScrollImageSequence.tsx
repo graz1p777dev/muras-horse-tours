@@ -1,0 +1,185 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { SequenceId, SequenceManifest } from "@/types";
+import { AMBIENT } from "./ambient";
+import { coverFit, type Focus } from "./coverFit";
+import { FrameStore } from "./FrameStore";
+import { master } from "./master";
+import { createRenderer } from "./renderer";
+import { sequencePosition, sequenceRange } from "./timeline";
+import styles from "./Journey.module.css";
+
+/** Start loading this many viewport heights before the sequence appears, and release as far after it. */
+const LOAD_MARGIN = 1.6;
+/** Length of the dissolve into a sequence, in viewport heights. */
+const DISSOLVE = 0.14;
+
+interface Props {
+  id: SequenceId;
+  /** Framing for a scroll position. Shared with the hotspots. */
+  focusAt: (position: number) => Focus;
+  /** Bumped when the framing changes without scrolling (panning, exploring). */
+  focusVersion?: number;
+  /** Position at which the next sequence fully covers this one. */
+  hiddenFrom?: number;
+  /** First frame is on screen; tells whether the footage is a stand-in. */
+  onReady?: (placeholder: boolean) => void;
+}
+
+export function ScrollImageSequence({ id, focusAt, focusVersion, hiddenFrom = Infinity, onReady }: Props) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const drawRef = useRef<() => void>(() => {});
+  const focusRef = useRef(focusAt);
+  const readyRef = useRef(onReady);
+  const [start, end] = sequenceRange(id);
+  const [near, setNear] = useState(start === 0);
+
+  useEffect(() => {
+    focusRef.current = focusAt;
+    readyRef.current = onReady;
+    drawRef.current();
+  }, [focusAt, onReady, focusVersion]);
+
+  useEffect(
+    () =>
+      master.subscribe((position) => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        setNear(position > start - LOAD_MARGIN && position < Math.min(hiddenFrom, end + LOAD_MARGIN) + DISSOLVE);
+        const opacity = start === 0 ? 1 : Math.min(1, Math.max(0, (position - start) / DISSOLVE));
+        canvas.style.opacity = String(opacity);
+        canvas.style.visibility = opacity === 0 || position > hiddenFrom + DISSOLVE ? "hidden" : "visible";
+      }),
+    [start, end, hiddenFrom],
+  );
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!near || !canvas) return;
+    const renderer = createRenderer(canvas);
+    if (!renderer) return;
+
+    const controller = new AbortController();
+    const small = Math.min(window.innerWidth, window.innerHeight) <= 820;
+    const maxDpr = small ? 1.5 : 1.75;
+    let store: FrameStore | null = null;
+    let raf = 0;
+    let ready = false;
+    let placeholder = false;
+    const ambient = AMBIENT[id];
+    let ambientReady = false;
+    let onScreen = true;
+    let movedAt = 0;
+    let shown = 0;
+
+    const draw = (now: number) => {
+      raf = 0;
+      if (!store || !onScreen || canvas.style.visibility === "hidden") return;
+      const position = sequencePosition(id, master.position);
+      const exact = position * (store.count - 1);
+      // Legs in motion look doubled between two frames, so footage settles on a whole frame at rest.
+      const moving = placeholder || now - movedAt < 120;
+      const goal = moving ? exact : Math.round(exact);
+      shown = moving || Math.abs(goal - shown) < 0.01 || Math.abs(goal - shown) > 1 ? goal : shown + (goal - shown) * 0.2;
+      // Between two frames both are mixed, so slow scrolling moves on every screen refresh.
+      const pair = store.around(shown);
+      if (!pair) return;
+      const { from, to, blend } = pair;
+      const rush = placeholder ? (ambient?.rush?.(position) ?? 0) : 0;
+      const strength = ambient && ambientReady ? ambient.weight(position) : 0;
+      renderer.draw({
+        from,
+        to,
+        blend,
+        fit: coverFit(from.width, from.height, canvas.width, canvas.height, focusRef.current(master.position)),
+        time: now / 1000,
+        ambient: strength,
+        rush,
+      });
+      if (!ready) {
+        ready = true;
+        readyRef.current?.(placeholder);
+      }
+      // Only a living or settling scene keeps the loop running; otherwise wait for the next scroll.
+      if (strength > 0 || rush > 0 || shown !== Math.round(exact)) schedule();
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    /** Scroll updates already arrive once per screen refresh: draw at once instead of one refresh later. */
+    const drawNow = () => {
+      cancelAnimationFrame(raf);
+      draw(performance.now());
+    };
+    drawRef.current = schedule;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      schedule();
+    };
+    const resizer = new ResizeObserver(resize);
+    resizer.observe(canvas);
+    const viewer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      schedule();
+    });
+    viewer.observe(canvas);
+
+    const loadAmbient = async () => {
+      if (!ambient?.mask || typeof createImageBitmap !== "function") return;
+      const response = await fetch(ambient.mask, { signal: controller.signal });
+      if (!response.ok) return;
+      const mask = await createImageBitmap(await response.blob());
+      if (!controller.signal.aborted) {
+        renderer.setMask(mask);
+        ambientReady = true;
+        schedule();
+      }
+      mask.close();
+    };
+
+    let unsubscribe = () => {};
+    fetch(`/media/generated/${id}/manifest.json`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Manifest for ${id}: ${response.status}`);
+        return response.json() as Promise<SequenceManifest>;
+      })
+      .then((manifest) => {
+        placeholder = manifest.placeholder;
+        if (ambient) renderer.setMode(ambient.mode);
+        const set = small ? manifest.mobile : manifest;
+        store = new FrameStore(set, small ? 14 : 22, small ? 5 : 8, schedule);
+        let last = -1;
+        unsubscribe = master.subscribe((position) => {
+          const index = Math.floor(sequencePosition(id, position) * (set.frameCount - 1));
+          if (index !== last) store?.seek(index);
+          last = index;
+          movedAt = performance.now();
+          drawNow();
+        });
+        return loadAmbient();
+      })
+      .catch((error: unknown) => {
+        // The poster behind the canvas stays visible.
+        if (!controller.signal.aborted) console.warn(error);
+      });
+
+    return () => {
+      controller.abort();
+      unsubscribe();
+      resizer.disconnect();
+      viewer.disconnect();
+      cancelAnimationFrame(raf);
+      store?.dispose();
+      renderer.dispose();
+      drawRef.current = () => {};
+      canvas.width = 0;
+      canvas.height = 0;
+    };
+  }, [id, near]);
+
+  return <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />;
+}

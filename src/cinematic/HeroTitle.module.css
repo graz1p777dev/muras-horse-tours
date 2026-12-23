@@ -1,0 +1,93 @@
+.hero {
+  --out: clamp(0, var(--hero, 0) * 1.25, 1);
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: calc(1 - var(--out));
+  visibility: visible;
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+  font: 400 clamp(4rem, min(15.2vw, 34vh), 21rem) / 0.82 var(--font-display);
+  letter-spacing: -0.02em;
+  perspective: 1100px;
+  perspective-origin: 80% 40%;
+}
+
+.word {
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+  transform-origin: 0 60%;
+  transform: rotateY(calc(17deg - var(--out) * 46deg)) rotateX(4deg) translateZ(calc(var(--out) * 240px));
+}
+
+.layer,
+.face {
+  display: block;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  color: color-mix(in oklab, var(--gold-deep), var(--brown-950) calc(100% - var(--i) * 6%));
+  transform: translateZ(calc((var(--i) - 14) * 2.2px));
+}
+
+.layer:first-child {
+  text-shadow: 0 0.06em 0.18em rgb(23 16 11 / 0.75);
+}
+
+.face {
+  position: relative;
+  color: #f7e6c4;
+  background: linear-gradient(176deg, #fff6e2 18%, #eccb8d 46%, #b9853f 62%, #f3dba8 84%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lines {
+  margin: clamp(1.6rem, 3.4vh, 2.6rem) 0 0;
+  padding: 0;
+  list-style: none;
+  font: 400 clamp(1.2rem, 1.75vw, 1.9rem) / 1.4 var(--font-display);
+  color: var(--ivory);
+}
+
+.scroll {
+  position: absolute;
+  bottom: clamp(1.25rem, 4vh, 2.5rem);
+  margin: 0;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  color: var(--cream);
+}
+
+@media (orientation: portrait) {
+  .hero {
+    right: var(--gutter);
+    justify-content: flex-end;
+    padding-bottom: 5rem;
+    box-sizing: border-box;
+  }
+  .title {
+    font-size: min(27.5vw, 13rem);
+  }
+  .word {
+    transform: rotateY(calc(9deg - var(--out) * 30deg)) rotateX(4deg) translateZ(calc(var(--out) * 120px));
+  }
+  .layer {
+    transform: translateZ(calc((var(--i) - 14) * 1.2px));
+  }
+  .lines {
+    margin-top: 1.1rem;
+    line-height: 1.3;
+  }
+}

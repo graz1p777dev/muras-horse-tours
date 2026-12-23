@@ -1,0 +1,25 @@
+:root {
+  --brown-950: #17100b;
+  --brown-900: #21170f;
+  --brown-700: #46321f;
+  --brown-500: #7a5c3e;
+  --gold: #c69a55;
+  --gold-deep: #8a6229;
+  --ivory: #f5eddd;
+  --cream: #e9dcc3;
+  --green: #3d5638;
+  --sunset: #d98149;
+
+  --font-display: var(--font-forum), "Times New Roman", serif;
+  --font-body: var(--font-golos), system-ui, sans-serif;
+
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  --text-title: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(5rem, 11vw, 10rem);
+  --radius: 4px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

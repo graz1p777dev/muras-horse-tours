@@ -1,0 +1,259 @@
+.skip {
+  position: fixed;
+  top: 0.75rem;
+  left: var(--gutter);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: var(--radius);
+  background-color: var(--gold);
+  color: var(--brown-950);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 160ms var(--ease);
+}
+
+.skip:focus-visible {
+  transform: translateY(0);
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 40;
+  color: var(--ivory);
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--brown-950) 78%, transparent),
+    color-mix(in srgb, var(--brown-950) 52%, transparent) 60%,
+    transparent
+  );
+  transition: background-color 280ms var(--ease);
+}
+
+.solid {
+  background-color: var(--brown-950);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 0.625rem var(--gutter);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: var(--ivory);
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font-size: var(--text-sm);
+  color: color-mix(in srgb, var(--ivory) 88%, transparent);
+  text-decoration: none;
+  transition: color 180ms var(--ease);
+}
+
+.navLink:hover {
+  color: var(--gold);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+}
+
+.langButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  background: transparent;
+  border: 0;
+  color: color-mix(in srgb, var(--ivory) 88%, transparent);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: color 180ms var(--ease);
+}
+
+.langButton:hover {
+  color: var(--ivory);
+}
+
+.langButton[aria-pressed="true"] {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.langDivider {
+  color: color-mix(in srgb, var(--ivory) 35%, transparent);
+  user-select: none;
+}
+
+.whatsapp {
+  padding-inline: 1.125rem;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.875rem;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--ivory) 42%, transparent);
+  border-radius: var(--radius);
+  color: var(--ivory);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  border-color: var(--ivory);
+}
+
+.dialog {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--brown-950);
+  color: var(--ivory);
+}
+
+.dialog::backdrop {
+  background-color: var(--brown-950);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialogTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem var(--gutter);
+  border-bottom: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent);
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.875rem;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--ivory) 42%, transparent);
+  border-radius: var(--radius);
+  color: var(--ivory);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  border-color: var(--ivory);
+}
+
+.dialogBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2rem var(--gutter) 2.5rem;
+  overflow-y: auto;
+}
+
+.dialogNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dialogLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  font-weight: 400;
+  color: var(--ivory);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--ivory) 12%, transparent);
+}
+
+.dialogLink:hover {
+  color: var(--gold);
+}
+
+.dialogFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent);
+}
+
+@media (max-width: 860px) {
+  .inner {
+    gap: 0.5rem;
+  }
+
+  .actions {
+    gap: 0.375rem;
+  }
+
+  .nav,
+  .whatsapp {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}

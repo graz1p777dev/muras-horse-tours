@@ -1,0 +1,36 @@
+"use client";
+
+import { copy } from "@/data/copy";
+import { navigation, site } from "@/data/site";
+import { useLanguage } from "@/lib/language";
+import styles from "./Footer.module.css";
+
+export function Footer() {
+  const { t } = useLanguage();
+
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.inner}>
+        <div className={styles.brand}>
+          <a href="#hero" className={styles.wordmark}>
+            MURAS
+          </a>
+          <p className={styles.line}>{t(copy.footer.line)}</p>
+          {site.email ? (
+            <a href={`mailto:${site.email}`} className={styles.email}>
+              {site.email}
+            </a>
+          ) : null}
+        </div>
+
+        <nav className={styles.nav} aria-label={t(copy.header.menu)}>
+          {navigation.map((item) => (
+            <a key={item.id} href={`#${item.id}`} className={styles.navLink}>
+              {t(item.label)}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </footer>
+  );
+}

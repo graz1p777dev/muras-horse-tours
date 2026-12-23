@@ -1,0 +1,10 @@
+# Only the site itself is uploaded: no source video, stills, docs or tests.
+node_modules
+.next
+.vercel
+.env*
+/media
+/docs
+/tests
+*.tsbuildinfo
+.DS_Store
