@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CoverTransform, SceneId } from "@/types";
 import { accommodations } from "@/data/accommodations";
+import { CAMP_YURTS } from "@/data/camp";
 import { copy } from "@/data/copy";
 import { AccommodationStrip } from "@/environment/AccommodationStrip";
 import { AccommodationDialog } from "@/interaction/AccommodationDialog";
@@ -27,8 +28,8 @@ import styles from "./Journey.module.css";
 /** Every sequence is prepared at this aspect ratio; hotspots only need the ratio, not the pixel size. */
 const SOURCE = { width: 1600, height: 900 };
 const CAMP_START = sceneStart("camp");
-/** Extra magnification when fully moved in. */
-const ZOOM = 1.3;
+/** Extra magnification when fully moved in: more for the small yurts far away. */
+const zoomTo = (width: number) => Math.min(2.2, Math.max(1.2, 0.11 / width - 1));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** "film" plays by itself up to the yurts, "scroll" moves with the visitor's scrolling. */
@@ -77,8 +78,10 @@ function CinematicJourney({
   const [placeholder, setPlaceholder] = useState(false);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [exploring, setExploring] = useState<string | null>(null);
-  /** 0 = the whole camp, 1 = fully moved in on `target`. */
-  const [closeUp, setCloseUp] = useState({ amount: 0, x: 0.5, y: 0.5 });
+  /** The yurt pressed last. */
+  const [yurt, setYurt] = useState(0);
+  /** 0 = the whole camp, 1 = fully moved in on a yurt. */
+  const [closeUp, setCloseUp] = useState({ amount: 0, x: 0.5, y: 0.5, zoom: 1 });
   const markReady = useCallback((standIn: boolean) => {
     setReady(true);
     setPlaceholder(standIn);
@@ -106,7 +109,7 @@ function CinematicJourney({
       return {
         x: mix(focusX, closeUp.x, closeUp.amount),
         y: mix(base.y, closeUp.y, closeUp.amount),
-        zoom: 1 + ZOOM * closeUp.amount,
+        zoom: 1 + closeUp.zoom * closeUp.amount,
       };
     },
     [focusX, closeUp],
@@ -121,15 +124,18 @@ function CinematicJourney({
   );
 
   // The camera leans towards an opened stay and moves right up to an explored one.
-  const camera = useRef({ amount: 0, x: 0.5, y: 0.5 });
+  const camera = useRef({ amount: 0, x: 0.5, y: 0.5, zoom: 1 });
   const { width } = size;
   useEffect(() => {
-    const target = accommodations.find((item) => item.id === (exploring ?? openId))?.hotspot;
+    const yurts = accommodations.find((item) => item.id === (exploring ?? openId))?.yurts;
+    // A type opened from the list shows its first yurt.
+    const target = yurts && CAMP_YURTS[yurts.includes(yurt) ? yurt : yurts[0]];
     const view = camera.current;
     const amount = exploring ? 1 : target ? 0.5 : 0;
     // Keep the stay in the part of the screen that the open card leaves free.
-    const panel = !exploring && width > 700 ? 230 / (width * (1 + ZOOM * amount)) : 0;
-    const goal = target && { x: target.x + panel, y: target.y };
+    const zoom = target && zoomTo(target.width);
+    const panel = zoom && !exploring && width > 700 ? 230 / (width * (1 + zoom * amount)) : 0;
+    const goal = target && { x: target.x + panel, y: target.base - target.width * 0.6, zoom };
     if (goal && view.amount < 0.01) Object.assign(view, goal);
     gsap.to(view, {
       amount,
@@ -139,7 +145,7 @@ function CinematicJourney({
       overwrite: true,
       onUpdate: () => setCloseUp({ ...view }),
     });
-  }, [exploring, openId, width]);
+  }, [exploring, openId, yurt, width]);
 
   const explore = useCallback(
     (id: string) => {
@@ -200,11 +206,10 @@ function CinematicJourney({
             <ScrollImageSequence
               id="muras-horse"
               focusAt={focusAt}
-              hiddenFrom={sequenceRange("eye-to-arrow")[0]}
+              hiddenFrom={sequenceRange("eye-to-map")[0]}
               onReady={markReady}
             />
-            <ScrollImageSequence id="eye-to-arrow" focusAt={focusAt} hiddenFrom={sequenceRange("arrow-to-map")[0]} />
-            <ScrollImageSequence id="arrow-to-map" focusAt={focusAt} hiddenFrom={sequenceRange("song-kol")[0]} />
+            <ScrollImageSequence id="eye-to-map" focusAt={focusAt} hiddenFrom={sequenceRange("song-kol")[0]} />
             <ScrollImageSequence id="song-kol" focusAt={focusAt} />
           </>
         )}
@@ -227,7 +232,7 @@ function CinematicJourney({
           </p>
           <p className={styles.panHint}>{t(copy.camp.pan)}</p>
         </div>
-        <HotspotLayer fit={fit} active={atCamp && !exploring && !openId} covered={openId !== null} onOpen={onOpen} onExplore={explore} />
+        <HotspotLayer fit={fit} active={atCamp && !exploring && !openId} covered={openId !== null} onSelect={setYurt} onOpen={onOpen} onExplore={explore} />
         {exploring && (
           <div className={styles.exploreBar}>
             <button type="button" className="button" onClick={() => onOpen(exploring)}>

@@ -41,8 +41,8 @@ try {
   // The first screen and the camp stay on these, so they come from the full-size pictures.
   const first = path.join(temp, "first.png");
   await execFile("ffmpeg", ["-v", "error", "-y", "-i", path.join(ROOT, "media/raw/muras-horse.mp4"), "-frames:v", "1", first]);
-  for (const [file, picture] of [["first", first], ["last", path.join(ROOT, "media/stills/camp.jpg")]]) {
-    await sharp(picture).resize(3072).webp({ quality: 76 }).toFile(path.join(out, `${file}.webp`));
+  for (const [file, picture, width] of [["first", first, 3072], ["last", path.join(ROOT, "media/stills/camp.jpg"), 3840]]) {
+    await sharp(picture).resize(width).webp({ quality: 76 }).toFile(path.join(out, `${file}.webp`));
   }
 } finally {
   await rm(temp, { recursive: true, force: true });

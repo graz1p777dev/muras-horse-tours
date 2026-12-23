@@ -40,36 +40,35 @@ const price = (amount: number) => ({ amount, currency: "USD" as const, unit: per
 
 /**
  * Demo content: capacities, amenities, meals and prices need the owner's confirmation.
- * `hotspot` is measured on the last frame of the song-kol sequence. Re-measure it when
- * the real footage replaces the stand-in (see docs/MEDIA.md).
+ * How the yurts of the picture are shared between the types is a placeholder too.
  */
 export const accommodations: Accommodation[] = [
   {
-    id: "family-yurt", name: l("Family yurt", "Семейная юрта"), type: "yurt", hotspot: { x: 0.270, y: 0.624 },
+    id: "family-yurt", name: l("Family yurt", "Семейная юрта"), type: "yurt", yurts: [3, 2, 1, 0],
     description: l("The widest circle, with room for children and grandparents under one roof.", "Самый широкий круг: под одной крышей хватит места и детям, и бабушке с дедушкой."),
     capacity: 6, beds: 6, amenities: [amenities.stove, amenities.bedding, amenities.washroom], meals, price: price(25),
     photos: [camp, interior, beds, tunduk], bookingCategory: "family-yurt",
   },
   {
-    id: "shared-yurt", name: l("Shared yurt", "Общая юрта"), type: "yurt", hotspot: { x: 0.372, y: 0.582 },
+    id: "shared-yurt", name: l("Shared yurt", "Общая юрта"), type: "yurt", yurts: [6, 7, 5, 4],
     description: l("A bed among fellow riders, tea on the table and stories until the stove goes quiet.", "Кровать рядом с другими всадниками, чай на столе и истории, пока не догорит печь."),
     capacity: 5, beds: 5, amenities: [amenities.stove, amenities.bedding, amenities.washroom], meals, price: price(18),
     photos: [beds, interior, tunduk, evening], bookingCategory: "shared-yurt",
   },
   {
-    id: "couple-yurt", name: l("Yurt for two", "Юрта для двоих"), type: "yurt", hotspot: { x: 0.501, y: 0.565 },
+    id: "couple-yurt", name: l("Yurt for two", "Юрта для двоих"), type: "yurt", yurts: [9, 10, 8, 11],
     description: l("A yurt to yourselves in the middle of camp, nearest to the water.", "Юрта только для вас, в центре лагеря, ближе всех к воде."),
     capacity: 2, beds: 1, amenities: [amenities.stove, amenities.bedding, amenities.lakeView], meals, price: price(35),
     photos: [evening, interior, tunduk], bookingCategory: "couple-yurt",
   },
   {
-    id: "group-yurt", name: l("Group yurt", "Юрта для группы"), type: "yurt", hotspot: { x: 0.632, y: 0.582 },
+    id: "group-yurt", name: l("Group yurt", "Юрта для группы"), type: "yurt", yurts: [13, 12, 14, 15],
     description: l("For a riding party that wants to stay together.", "Для компании, которая хочет держаться вместе."),
     capacity: 8, beds: 8, amenities: [amenities.stove, amenities.bedding, amenities.power], meals, price: price(16),
     photos: [interior, beds, tunduk, camp], bookingCategory: "group-yurt",
   },
   {
-    id: "triple-yurt", name: l("Yurt for three", "Юрта для троих"), type: "yurt", hotspot: { x: 0.734, y: 0.622 },
+    id: "triple-yurt", name: l("Yurt for three", "Юрта для троих"), type: "yurt", yurts: [16, 17, 18, 19],
     description: l("A small yurt at the edge of camp, next to the flags.", "Небольшая юрта на краю лагеря, рядом с флагами."),
     capacity: 3, beds: 3, amenities: [amenities.stove, amenities.bedding, amenities.washroom], meals, price: price(22),
     photos: [camp, beds, tunduk, evening], bookingCategory: "triple-yurt",

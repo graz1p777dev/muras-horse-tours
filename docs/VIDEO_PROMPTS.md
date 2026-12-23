@@ -1,4 +1,4 @@
-# Промпты для трёх видео
+# Промпты для видео
 
 Инструмент: Google Flow (Veo) или любой генератор «картинка → видео». Формат 16:9, 1080p, 8 секунд, без звука.
 Стартовые кадры лежат в `media/stills/`. Загружайте их как первый (и, где указано, последний) кадр: тогда лошадь и озеро останутся теми же, что на сайте.
@@ -11,20 +11,14 @@
 
 ## 2. `eye-to-arrow.mp4`
 
-Первый кадр: `face.jpg`. Последний кадр: `arrow-flight.jpg`.
+Первый кадр: `face.jpg`. Имя файла осталось от прежней версии; сайт берёт только путь до глаза (первые 2,9 секунды).
 
-> One continuous cinematic shot, no cuts. The camera pushes smoothly from the white horse's face into its dark brown eye. Mountains are reflected on the wet surface of the eye. The camera passes into the horizontal pupil; inside the darkness a wooden arrow with feather fletching appears and flies from left to right, lit by warm sun. The darkness opens into a green mountain valley rushing past behind the arrow in motion blur. Realistic, macro detail, golden hour, no people, no text.
+> One continuous cinematic shot, no cuts. The camera pushes smoothly from the white horse's face into its dark brown eye. Mountains are reflected on the wet surface of the eye. The horse keeps moving with the rhythm of its gallop until the dark pupil fills the whole frame. Realistic, macro detail, golden hour, no people, no text.
 
-## 3. `song-kol.mp4`
-
-Сайт берёт из этого клипа только приземление стрелы (первые 2,9 секунды). Карту и юрточный лагерь рисует `npm run media:compose`.
-
-Первый кадр: `arrow-flight.jpg` (им кончается второй ролик, поэтому склейки нет). Последний кадр: `song-kol.jpg`.
-
-> One continuous cinematic shot, no cuts. The wooden arrow with feather fletching flies fast from left to right over a green mountain valley, the camera flying beside it. The arrow dips and strikes into the grass and trembles. Without stopping, the camera rises like a drone from the arrow over the meadow and reveals a wide alpine lake with snow-dusted mountains at sunset, then five white felt yurts, two clay houses and grazing horses on the shore. The movement slows down gently and the camera is completely still for the last second. Realistic, warm evening light, thin smoke from the yurt stoves, no people, no text.
+Карту и юрточный лагерь рисует `npm run media:compose`, отдельное видео для них не нужно.
 
 ## После генерации
 
 1. Положите файлы с этими именами в `media/raw/`.
-2. Запустите `npm run media:prepare`.
-3. Проверьте метки юрт: если последний кадр `song-kol` отличается от `song-kol.jpg`, обновите `hotspot` в `src/data/accommodations.ts`.
+2. Запустите `npm run media:smooth`.
+3. Порядок остальных команд описан в [MEDIA.md](MEDIA.md).

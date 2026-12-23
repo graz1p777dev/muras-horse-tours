@@ -1,29 +1,31 @@
 #!/usr/bin/env node
 /**
  * Finishes the film: media/smooth in, media/scenes out.
- * The arrow turns and cuts a vine, lands, and its stain grows into the map that opens on the camp.
+ * The camera flies from the running horse into its eye; the pupil runs out as paint, dries into the map and opens on the camp.
  * Needs the installed Chrome. Run after `media:smooth`.
  *
  *   node scripts/media/compose.mjs                          all clips
- *   node scripts/media/compose.mjs arrow-to-map             one clip
- *   node scripts/media/compose.mjs arrow-to-map 150,200 DIR single frames as JPEG
+ *   node scripts/media/compose.mjs eye-to-map             one clip
+ *   node scripts/media/compose.mjs eye-to-map 150,200 DIR single frames as JPEG
  */
 import { spawn } from "node:child_process";
-import { copyFile, mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { CAMP_GLSL, FLAGS_AT_FILM_END } from "../../src/cinematic/flags.ts";
 import { ROOT, openStudio } from "./chrome.mjs";
-import { FOREST_FIRST, flight } from "./flight.mjs";
+import { RIDE, SPLIT, camera } from "./gallop.mjs";
 
 const [WIDTH, HEIGHT, FPS] = [2560, 1440, 60];
-const SIZE = WIDTH * HEIGHT * 4;
+/** The ride comes in full size, because the camera moves into it. */
+const [WIDE, HIGH] = [3840, 2160];
+const SIZE = WIDE * HIGH * 4;
 
-/** Clip: its footage, the last frame used of it, and its new length in frames. */
+/** Clip: the first frame of the ride it needs, how many of them, and its length in frames. */
 export const CLIPS = {
-  "eye-to-arrow": { footage: "eye-to-arrow", used: 478, length: 478 },
-  "arrow-to-map": { footage: "song-kol", used: 173, length: 540 },
-  "song-kol": { footage: null, used: 0, length: 330 },
+  "muras-horse": { from: 0, used: SPLIT, length: SPLIT },
+  "eye-to-map": { from: SPLIT, used: RIDE - SPLIT, length: 440 },
+  "song-kol": { from: 0, used: 0, length: 330 },
 };
 
 const [only, wanted, folder] = process.argv.slice(2);
@@ -32,19 +34,14 @@ const names = only ? [only] : Object.keys(CLIPS);
 const out = path.join(ROOT, "media/scenes");
 await mkdir(out, { recursive: true });
 
-const steer = ({ nock, tip }) => {
-  const length = Math.hypot(tip[0] - nock[0], tip[1] - nock[1]);
-  return { x: nock[0], y: nock[1], dx: (tip[0] - nock[0]) / length, dy: (tip[1] - nock[1]) / length, length };
-};
-const { forest, meadow, landed } = await flight();
-const track = { first: FOREST_FIRST, forest, meadow, landed: landed.map(steer), flagsAtEnd: FLAGS_AT_FILM_END };
+const cameras = Array.from({ length: RIDE }, (_, frame) => camera(frame));
 const { country } = JSON.parse(await readFile(path.join(ROOT, "scripts/media/studio/border.json"), "utf8"));
 
 /** Frames of the footage as raw pictures, one after another. */
-async function* footage({ footage: name, used }) {
-  if (!name) return;
+async function* footage({ from, used }) {
+  if (!used) return;
   const chosen = picked ? `select='${picked.map((frame) => `eq(n,${Math.min(frame, used - 1)})`).join("+")}',` : "";
-  const reader = spawn("ffmpeg", ["-nostdin", "-v", "error", "-i", path.join(ROOT, `media/smooth/${name}.mp4`), "-vf", `trim=end_frame=${used},${chosen}scale=${WIDTH}:${HEIGHT}`, "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgba", "-"], { stdio: ["ignore", "pipe", "inherit"] });
+  const reader = spawn("ffmpeg", ["-nostdin", "-v", "error", "-i", path.join(ROOT, "media/smooth/ride.mp4"), "-vf", `trim=start_frame=${from}:end_frame=${from + used},setpts=PTS-STARTPTS,${chosen}scale=${WIDE}:${HIGH}`, "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgba", "-"], { stdio: ["ignore", "pipe", "inherit"] });
   let picture = Buffer.allocUnsafe(SIZE);
   let filled = 0;
   for await (const chunk of reader.stdout) {
@@ -112,7 +109,7 @@ async function compose(name) {
           await fetch("/frame", { method: "POST", body: studio.draw(scene, frame, length, picture) });
         }
       },
-      [name, frames, clip.length, { track, border: country, campCode: CAMP_GLSL }],
+      [name, frames, clip.length, { cameras, split: SPLIT, flagsAtEnd: FLAGS_AT_FILM_END, border: country, campCode: CAMP_GLSL }],
     );
     await finished;
     if (encoder) {
@@ -126,4 +123,3 @@ async function compose(name) {
 }
 
 await Promise.all(names.map(compose));
-if (!only) await copyFile(path.join(ROOT, "media/smooth/muras-horse.mp4"), path.join(out, "muras-horse.mp4"));

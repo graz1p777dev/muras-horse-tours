@@ -8,7 +8,7 @@ import { FLAGS_AT_FILM_END } from "./flags";
  */
 interface Ambient {
   /** Shader branch. */
-  mode: 1 | 2 | 3;
+  mode: 1 | 2;
   mask?: string;
   /** Strength at a position in the sequence (0..1). */
   weight: (sequencePosition: number) => number;
@@ -23,7 +23,6 @@ const ease = (t: number) => {
 
 export const AMBIENT: Partial<Record<SequenceId, Ambient>> = {
   "muras-horse": { mode: 1, mask: "/media/masks/muras-horse.webp", weight: (p) => 1 - ease(p / 0.05), rush: (p) => ease((p - 0.18) / 0.1) * (1 - ease((p - 0.8) / 0.16)) },
-  "eye-to-arrow": { mode: 3, weight: () => 0, rush: (p) => ease((p - 0.56) / 0.1) * (1 - ease((p - 0.88) / 0.1)) },
   "song-kol": { mode: 2, mask: "/media/masks/song-kol.webp", weight: () => 0 },
 };
 

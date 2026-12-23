@@ -79,8 +79,8 @@ void main() {
   vec2 px = vec2(gl_FragCoord.x, view.y - gl_FragCoord.y);
   vec2 uv = (px - offset) / size, still = uv;
   if (camp >= 0.0) uv = swing(uv, camp);
-  float beat = time * (mode == 3 ? 3.0 : 8.5);
-  uv += rush * vec2(sin(beat * 0.5) * 0.0016, abs(sin(beat)) * (mode == 3 ? 0.0012 : 0.0036));
+  float beat = time * 8.5;
+  uv += rush * vec2(sin(beat * 0.5) * 0.0016, abs(sin(beat)) * 0.0036);
   vec3 c = frame(uv);
   if (mode > 0 && ambient > 0.0) {
     vec3 m = texture(mask, uv).rgb, l = c;
@@ -106,10 +106,7 @@ void main() {
     l += vec3(1.0, 0.84, 0.56) * motes(uv) * (mode == 1 ? 0.1 : 0.24);
     c = mix(c, l, ambient);
   }
-  if (rush > 0.0 && mode == 3) {
-    float streak = noise(vec2(uv.x * 1.4 + time * 3.2, uv.y * 34.0)) * noise(vec2(uv.x * 3.0 + time * 5.0, uv.y * 90.0));
-    c += vec3(1.0, 0.95, 0.7) * smoothstep(0.35, 0.9, streak) * rush * 0.13;
-  } else if (rush > 0.0) {
+  if (rush > 0.0) {
     float cloud = fbm(vec2(uv.x * 2.6 - time * 0.55, uv.y * 4.0 + time * 0.35));
     c = mix(c, vec3(0.90, 0.75, 0.55), smoothstep(0.42, 0.85, cloud) * smoothstep(0.35, 1.0, uv.y) * rush * 0.5);
     c += vec3(1.0, 0.84, 0.56) * motes(uv + vec2(-time * 0.12, 0.0)) * rush * 0.12;

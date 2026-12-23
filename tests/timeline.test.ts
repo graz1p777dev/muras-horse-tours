@@ -1,3 +1,5 @@
+import { CAMP_YURTS, zoneWidth } from "@/data/camp";
+import { accommodations } from "@/data/accommodations";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { coverFit } from "@/cinematic/coverFit";
@@ -83,7 +85,7 @@ describe("timeline", () => {
 
 describe("film clock", () => {
   it("turns video time into a scroll position and back", () => {
-    for (const time of [0.5, 4, 9, 13, 17, 21, 25, 29]) expect(filmTime(advance(0, time))).toBeCloseTo(time, 5);
+    for (const time of [0.5, 4, 7, 9, 12, 15, 19]) expect(filmTime(advance(0, time))).toBeCloseTo(time, 5);
   });
 
   it("ends at the camp", () => {
@@ -96,10 +98,10 @@ describe("map on a narrow screen", () => {
   const at = (progress: number) => portraitFocus(sceneStart("map") + map.length * progress);
 
   it("steps back to show the whole country and returns to the lake", () => {
-    const phone = coverFit(1600, 900, 390, 844, at(0.5));
+    const phone = coverFit(1600, 900, 390, 844, at(0.4));
     expect(1600 * phone.scale).toBeCloseTo(390 * 1.1, 5);
     expect(phone.offsetY).toBeCloseTo((844 - 900 * phone.scale) / 2, 5);
-    for (const progress of [0, 0.2, 0.85, 1]) expect(900 * coverFit(1600, 900, 390, 844, at(progress)).scale).toBeCloseTo(844, 5);
+    for (const progress of [0, 0.06, 0.85, 1]) expect(900 * coverFit(1600, 900, 390, 844, at(progress)).scale).toBeCloseTo(844, 5);
   });
 
   it("changes nothing on a wide screen", () => {
@@ -108,9 +110,32 @@ describe("map on a narrow screen", () => {
 });
 
 describe("prepared frames", () => {
-  it.each(["muras-horse", "eye-to-arrow", "arrow-to-map", "song-kol"])("%s covers its clip and belongs to the real footage", (id) => {
+  it.each(["muras-horse", "eye-to-map", "song-kol"])("%s covers its clip and belongs to the real footage", (id) => {
     const manifest = JSON.parse(readFileSync(`public/media/generated/${id}/manifest.json`, "utf8"));
     expect(manifest.placeholder).toBe(false);
     expect(manifest.files).toHaveLength(manifest.frameCount);
+  });
+});
+
+describe("yurts of the camp", () => {
+  it("gives every yurt exactly one type", () => {
+    const shared = accommodations.flatMap((item) => item.yurts ?? []);
+    expect(CAMP_YURTS).toHaveLength(20);
+    expect([...shared].sort((a, b) => a - b)).toEqual(CAMP_YURTS.map((_, i) => i));
+  });
+
+  it("keeps the click areas apart", () => {
+    const zones = CAMP_YURTS.map(({ x, base, width }, i) => {
+      const half = zoneWidth(i) / 2;
+      const bottom = base * 9 / 16 + width * 0.04;
+      return { left: x - half, right: x + half, top: bottom - width * 0.86, bottom };
+    });
+    zones.forEach((a, i) =>
+      zones.slice(i + 1).forEach((b) => {
+        const wide = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const high = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        expect(Math.min(wide, high)).toBeLessThan(0.0005);
+      }),
+    );
   });
 });

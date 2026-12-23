@@ -1,6 +1,6 @@
 # MURAS Horse Tours
 
-Two addresses: `/` plays the journey as a video up to the yurts, `/scroll` moves it with scrolling. One continuous page: the white horse Muras, a gallop, the eye, the arrow, a map of Kyrgyzstan, Song-Kol, the yurt camp, then tours, guests, the story, the map and contact.
+Two addresses: `/` plays the journey as a video up to the yurts, `/scroll` moves it with scrolling. One continuous page: the white horse Muras, a gallop into its eye, a map of Kyrgyzstan, Song-Kol, the yurt camp, then tours, guests, the story, the map and contact.
 
 Next.js, React, TypeScript, WebGL image sequences (Canvas 2D fallback), GSAP ScrollTrigger, Lenis. No 3D library.
 
@@ -18,15 +18,16 @@ npm run dev
 | `npm run build` / `npm start` | Production build and server |
 | `npm test` / `npm run typecheck` / `npm run lint` | Checks |
 | `npm run media:smooth` | 24 fps clips to even 60 fps clips (Apple silicon Mac) |
-| `npm run media:compose` | Draws the arrow, the map and the camp into the clips (needs Chrome) |
+| `npm run media:compose` | Draws the flight into the eye, the map and the camp (needs Chrome) |
 | `npm run media:prepare [scene]` | Video to AVIF frames, posters and manifests |
 | `npm run media:film` | The clips joined into the video for the main address |
-| `npm run media:placeholders [scene]` | Re-render the temporary footage from `media/stills` |
+| `npm run media:camp` | Builds the camp picture from the meadow, the yurts and the swing in `media/stills` |
+| `npm run media:masks` | Marks where wind and water move in the first and last pictures |
 | `npm run media:photos` | `media/photos/*.jpg` to `public/media/images/*.webp` |
 
 ## Replace the temporary footage
 
-Put the videos in `media/raw/` as `muras-horse.mp4`, `eye-to-arrow.mp4` and `song-kol.mp4`, then follow "Smooth 60 fps clips" in [docs/MEDIA.md](docs/MEDIA.md). No component changes. Real files win over the stand-ins. The camp is the picture `media/stills/camp.jpg`: after replacing it, re-measure the yurt hotspots, the flagpoles and the masks. Details: [docs/MEDIA.md](docs/MEDIA.md).
+Put the videos in `media/raw/` as `muras-horse.mp4` and `eye-to-arrow.mp4`, then follow "Smooth 60 fps clips" in [docs/MEDIA.md](docs/MEDIA.md). No component changes. Real files win over the stand-ins. The camp is the picture `media/stills/camp.jpg`: after replacing it, re-measure the yurts (`src/data/camp.ts`), the flagpoles and the masks. Details: [docs/MEDIA.md](docs/MEDIA.md).
 
 ## Settings
 

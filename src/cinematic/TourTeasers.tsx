@@ -6,10 +6,10 @@ import styles from "./TourTeasers.module.css";
 
 /** When each teaser is on screen: scene and the part of its progress. */
 const CUES: { scene: SceneId; from: number; to: number; side: "left" | "right" }[] = [
-  { scene: "gallop", from: 0.08, to: 0.4, side: "left" },
-  { scene: "gallop", from: 0.46, to: 0.8, side: "right" },
-  { scene: "arrow", from: 0.04, to: 0.3, side: "left" },
-  { scene: "arrow", from: 0.32, to: 0.58, side: "right" },
+  { scene: "gallop", from: 0.06, to: 0.3, side: "left" },
+  { scene: "gallop", from: 0.32, to: 0.56, side: "right" },
+  { scene: "gallop", from: 0.58, to: 0.82, side: "left" },
+  { scene: "map", from: 0.3, to: 0.62, side: "right" },
 ];
 
 export function TourTeasers() {

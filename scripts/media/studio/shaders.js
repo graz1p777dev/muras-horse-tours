@@ -23,190 +23,31 @@ vec3 paper(vec2 p) {
 }
 `;
 
-/** Axis coordinates of the arrow: x from nock 0 to tip 1, y across, both in arrow lengths. */
-const ARROW = /* glsl */ `
-uniform vec4 arrow; // nock x y, direction x y
-uniform float arrowLength;
-vec2 along(vec2 p) {
-  vec2 q = p - arrow.xy;
-  return vec2(dot(q, arrow.zw), dot(q, vec2(-arrow.w, arrow.z))) / arrowLength;
-}
-vec2 back(vec2 a) { return arrow.xy + arrowLength * (a.x * arrow.zw + a.y * vec2(-arrow.w, arrow.z)); }
-`;
-
-export const COPY = `${HEAD}
+/** The camera of the ride: a window that moves over the footage, soft towards the edges while it rushes in. */
+export const RIDE = `${HEAD}
 uniform sampler2D source;
-void main() { color = vec4(texture(source, gl_FragCoord.xy / SIZE).rgb, 1.0); }`;
-
-/** The footage without its own arrow: the landscape above and below closes over it. */
-export const PLATE = `${HEAD}${ARROW}
-uniform sampler2D source;
-uniform float amount;
-/** Closes a strip of half width r along the axis with what lies above and below it. */
-vec3 close(vec3 base, vec2 a, float r) {
-  if (abs(a.y) > r) return base;
-  vec3 above = texture(source, back(vec2(a.x, -2.0 * r - a.y)) / SIZE).rgb;
-  vec3 below = texture(source, back(vec2(a.x, 2.0 * r - a.y)) / SIZE).rgb;
-  return mix(base, mix(above, below, smoothstep(-r, r, a.y)), 1.0 - smoothstep(0.80, 1.0, abs(a.y) / r));
-}
-float span(float s, float from, float to) { return smoothstep(from - 0.02, from, s) * (1.0 - smoothstep(to, to + 0.06, s)); }
+uniform vec3 view; // left, top and size of the window, shares of the footage
+uniform vec2 eye; // on the screen
+uniform float rate; // growth of the picture per frame
 void main() {
-  vec2 p = gl_FragCoord.xy;
-  vec3 base = texture(source, p / SIZE).rgb;
-  vec2 a = along(p);
-  vec3 bare = close(base, a, 0.0185);
-  bare = mix(bare, close(bare, a, 0.062), span(a.x, -0.03, 0.29));
-  bare = mix(bare, close(bare, a, 0.042), span(a.x, 0.875, 1.03));
-  color = vec4(mix(base, bare, amount * span(a.x, -0.05, 1.12)), 1.0);
-}`;
-
-/** The arrow itself, turning about its long axis: three vanes, a flat iron head, wood grain that travels round the shaft. */
-export const SPIN = `${HEAD}${ARROW}
-uniform sampler2D cutout; // 2560x429, nock at 176, tip at 2053, axis at 222.5
-uniform float angle;
-uniform float turn; // radians during one exposure
-uniform float time;
-uniform float amount;
-const float R = 0.0112;
-vec4 look(float s, float d) {
-  vec4 t = texture(cutout, vec2(176.0 + s * 1877.0, 222.5 + d * 1877.0) / vec2(2560.0, 429.0));
-  float solid = smoothstep(0.42, 0.92, t.a);
-  return vec4(t.rgb * solid, solid);
-}
-vec4 over(vec4 below, vec4 top) { return top + below * (1.0 - top.a); }
-vec4 vane(vec2 a, float phi, float kind) {
-  float side = sin(phi);
-  float shown = sign(side) * max(abs(side), 0.07);
-  float e = a.y / -shown;
-  if (e < R * 0.7 || e > 0.052 || a.x < 0.03 || a.x > 0.262) return vec4(0);
-  // The loose ends of the feather tremble in the wind.
-  float free = smoothstep(R, 0.045, e);
-  float s = a.x + free * (0.0016 * sin(a.x * 160.0 - time * 41.0 + kind) + 0.0011 * sin(time * 67.0 + kind * 2.0));
-  vec4 t = look(s, kind > 1.5 ? e : -e);
-  t.rb = min(t.rb, t.gg * vec2(1.32, 0.95)); // No rest of the backdrop.
-  float face = abs(cos(phi - 0.7));
-  return vec4(t.rgb * (0.66 + 0.5 * face), t.a);
-}
-vec4 draw(vec2 a, float turned) {
-  vec4 sum = vec4(0);
-  for (int pass = 0; pass < 2; pass++) {
-    for (int k = 0; k < 3; k++) {
-      float phi = turned + 1.5708 + float(k) * 2.0944;
-      if ((cos(phi) > 0.0) == (pass == 1)) sum = over(sum, vane(a, phi, float(k)));
-    }
-    if (pass == 0) {
-      if (a.x < 0.875 && abs(a.y) < R * 1.25) {
-        if (a.x < 0.034) sum = over(sum, look(a.x, a.y / mix(0.8, 1.0, abs(cos(turned)))));
-        else {
-          float d = clamp(a.y / R, -1.0, 1.0);
-          float q = asin(d);
-          float round = abs(fract((q + turned) / 6.2832) * 2.0 - 1.0) * 2.0 - 1.0;
-          vec3 wood = look(a.x, round * R * 0.8).rgb;
-          float light = 0.58 + 0.66 * max(0.0, cos(q + 0.55)) + 0.16 * pow(max(0.0, cos(q + 0.75)), 18.0);
-          float px = 1.0 / (arrowLength * R);
-          float solid = 1.0 - smoothstep(1.0 - px * 0.5, 1.0 + px, abs(a.y / R));
-          sum = over(sum, vec4(wood * light * vec3(1.0, 1.07, 1.03), 1.0) * solid);
-        }
-      }
-      if (a.x >= 0.862) {
-        float blade = smoothstep(0.893, 0.915, a.x);
-        float wide = mix(1.0, max(abs(cos(turned)), 0.2), blade);
-        vec4 iron = look(a.x, a.y / wide);
-        iron.rb = min(iron.rb, iron.gg * vec2(1.10, 0.98));
-        float glint = pow(max(0.0, cos(2.0 * (turned - 0.55))), 10.0);
-        float half_ = cos(turned) * a.y > 0.0 ? 1.0 : 0.0;
-        iron.rgb *= mix(1.0, 0.72 + 0.35 * abs(cos(turned - 0.5)) + 0.5 * glint * (0.4 + 0.6 * half_), blade);
-        iron.rgb += iron.a * blade * glint * vec3(0.12, 0.10, 0.07);
-        sum = over(sum, iron);
-      }
-    }
+  vec2 screen = gl_FragCoord.xy / SIZE;
+  vec3 sum = vec3(0.0);
+  for (int i = 0; i < 9; i++) {
+    vec2 at = eye + (screen - eye) * (1.0 - rate * 0.55 * (float(i) / 8.0 - 0.5));
+    sum += texture(source, view.xy + clamp(at, 0.0, 1.0) * view.z).rgb;
   }
-  return sum;
-}
-void main() {
-  vec2 a = along(gl_FragCoord.xy);
-  color = vec4(0);
-  if (a.x < -0.01 || a.x > 1.01 || abs(a.y) > 0.06) return;
-  for (int i = 0; i < 6; i++) color += draw(a, angle + turn * (float(i) / 5.0 - 0.5)) / 6.0;
-  color *= amount;
+  color = vec4(sum / 9.0, 1.0);
 }`;
 
-/** One exposure step of the vine. */
-export const VINE_VERTEX = `#version 300 es
-in vec4 place; // px, texture px
-uniform vec2 shift;
-out vec2 spot;
-void main() {
-  spot = place.zw;
-  gl_Position = vec4((place.xy + shift) / vec2(1280.0, 720.0) - 1.0, 0.0, 1.0);
-}`;
-export const VINE = `${HEAD}
-in vec2 spot;
-uniform sampler2D vine;
-uniform float side; // Upper part 1, lower part -1, uncut 0.
-uniform float cut;
-void main() {
-  float y = spot.y < 0.0 ? spot.y + 510.0 : spot.y;
-  vec4 t = texture(vine, vec2(spot.x, y) / vec2(756.0, 1344.0));
-  float solid = smoothstep(0.5, 0.95, t.a);
-  // A slanted cut through the stem, pale where the wood is open.
-  float past = (spot.y - cut - (spot.x - 378.0) * 0.5) * side;
-  if (side != 0.0) {
-    solid *= 1.0 - smoothstep(-0.7, 0.7, past);
-    float fresh = smoothstep(-9.0, -1.0, past) * step(abs(spot.x - 378.0), 11.0);
-    t.rgb = mix(t.rgb, vec3(0.80, 0.74, 0.50), fresh * 0.85);
-  }
-  color = vec4(t.rgb * vec3(1.0, 0.95, 0.80) * 0.92 * solid, solid);
-}`;
-
-export const LAYER = `${HEAD}
+/** The pupil runs out as paint, floods the picture and dries into the map. */
+export const STAIN = `${HEAD}
 uniform sampler2D source;
-uniform float amount;
-uniform vec2 shift;
-void main() { color = texture(source, (gl_FragCoord.xy - shift) / SIZE) * amount; }`;
-
-/** The landing: the shaft shivers after the blow, dust rises, grass bends away. */
-export const LANDING = `${HEAD}${ARROW}
-uniform sampler2D source;
-uniform sampler2D bits; // clods and leaves, premultiplied
-uniform float since; // frames after the blow
-uniform float time;
-uniform float calm; // 1 when the footage is held still and only the wind moves
-void main() {
-  vec2 p = gl_FragCoord.xy;
-  vec2 a = along(p);
-  vec2 from = p;
-  vec2 tip = arrow.xy + arrow.zw * arrowLength;
-  if (since > 0.0) {
-    float near = smoothstep(0.075, 0.028, abs(a.y)) * smoothstep(-0.06, 0.0, a.x);
-    float bend = pow(clamp(1.0 - a.x, 0.0, 1.0), 1.3);
-    float shiver = 13.0 * exp(-since / 15.0) * sin(since * 1.02);
-    from -= vec2(-arrow.w, arrow.z) * shiver * bend * near;
-    vec2 q = (p - tip) * vec2(1.0, 1.9);
-    float ring = length(q) - since * 13.0;
-    from -= normalize(q + 0.01) * 9.0 * exp(-ring * ring / 5000.0) * exp(-since / 16.0) * smoothstep(20.0, 90.0, length(q)) * smoothstep(0.012, 0.03, abs(a.y));
-  }
-  float ground = smoothstep(330.0, 700.0, p.y) * smoothstep(0.014, 0.05, max(abs(a.y), a.x - 1.0));
-  from.x += calm * ground * (p.y / 1440.0) * 7.0 * (fbm(vec2(p.x * 0.006 - time * 1.1, p.y * 0.01 + time * 0.2)) - 0.5);
-  vec3 base = texture(source, from / SIZE).rgb;
-  if (since > 0.0) {
-    vec2 q = p - tip - vec2(since * 1.6, -since * 1.1);
-    float wide = 60.0 + since * 5.5;
-    float cloud = exp(-dot(q * vec2(1.0, 1.7), q * vec2(1.0, 1.7)) / (wide * wide));
-    float dust = cloud * smoothstep(0.28, 0.85, fbm(q * 0.011 + vec2(-since * 0.012, since * 0.016))) * 0.62 * exp(-since / 26.0);
-    base = mix(base, vec3(0.56, 0.44, 0.29), dust);
-  }
-  vec4 loose = texture(bits, p / SIZE);
-  color = vec4(base * (1.0 - loose.a) + loose.rgb, 1.0);
-}`;
-
-/** Spilled paint grows from the arrow, floods the picture and dries into the map. */
-export const STAIN = `${HEAD}${ARROW}
-uniform sampler2D source;
+uniform vec2 pupil; // on the screen, px
 uniform sampler2D country; // the map
 uniform sampler2D lake; // Song-Kol close up
 uniform sampler2D shape; // r inside the border, g the same with a wide soft edge
 uniform float frame;
+uniform float spill; // frames since the pupil began to run
 uniform vec3 view; // centre of the view on the map, and zoom
 const vec2 SONG = vec2(0.53422, 0.40153);
 const float NESTED = 11.936;
@@ -231,38 +72,29 @@ vec3 map(vec2 p, out float inside, out float soft) {
 void main() {
   vec2 p = gl_FragCoord.xy;
   vec3 ground = texture(source, p / SIZE).rgb;
-  vec2 a = along(p);
-  vec2 tip = arrow.xy + arrow.zw * arrowLength;
 
-  // At first the paint lies on the meadow, so it is seen at a low angle; then it covers the lens like a sheet.
-  float flatness = mix(2.3, 1.0, ease(at(196.0, 262.0)));
-  vec2 q = (p - tip - vec2(0.0, 6.0)) * vec2(1.0, flatness);
-  float grow = at(150.0, 205.0);
-  float radius = 150.0 * (1.0 - pow(1.0 - grow, 2.2)) + 2900.0 * pow(at(196.0, 292.0), 2.1);
+  // The paint begins as the pupil itself, runs out along the fibres of the iris and then floods the lens.
+  vec2 q = p - pupil;
+  float flood = clamp((spill - 12.0) / 70.0, 0.0, 1.0);
+  float grow = ease(clamp(spill / 26.0, 0.0, 1.0));
+  float radius = 250.0 * grow + 3300.0 * pow(flood, 1.9);
   vec2 way = normalize(q + 0.001);
-  float lobes = fbm(way * 2.3 + 7.0) - 0.5 + 0.55 * (fbm(way * 6.5 + 2.0) - 0.5);
-  float fine = fbm(p * 0.012) - 0.5;
-  float blades = fbm(vec2(p.x * 0.05, p.y * 0.012)) - 0.5;
-  float front = radius * (1.0 + 0.62 * lobes) + min(radius, 260.0) * 0.30 * fine + min(radius, 90.0) * 0.28 * blades - length(q);
-  // A few drops land around the first spill.
-  for (int i = 0; i < 7; i++) {
-    float turn = float(i) * 2.399 + 0.4;
-    float far = 175.0 + 95.0 * hash(vec2(float(i), 3.0));
-    vec2 c = vec2(cos(turn), sin(turn)) * far;
-    float size = (7.0 + 17.0 * hash(vec2(float(i), 8.0))) * ease(at(153.0 + float(i) * 3.0, 172.0 + float(i) * 3.0));
-    front = max(front, size - length(q - c) * (1.0 + 0.3 * (noise(p * 0.08) - 0.5)) - (size > 0.0 ? 0.0 : 1e4));
-  }
-  // Blades that catch the light stand above the wet ground for a while.
+  float lobes = fbm(way * 2.3 + 7.0) - 0.5 + 0.35 * (fbm(way * 5.0 + 2.0) - 0.5);
+  float fibres = (fbm(way * 15.0 + 5.0) - 0.5) * (1.0 - ease(clamp(flood * 3.0, 0.0, 1.0)));
+  float liquid = fbm(q * 0.0052 + 3.0 + fbm(q * 0.0031) * 0.8) - 0.5;
+  float fine = fbm(p * 0.016) - 0.5;
+  float front = radius * (1.0 + mix(0.10, 0.42, flood) * lobes) + min(radius, 300.0) * 0.30 * fibres + min(radius, 520.0) * (0.75 * liquid + 0.10 * fine) - length(q);
   float bright = dot(ground, vec3(0.3, 0.6, 0.1));
-  float early = 1.0 - at(222.0, 262.0);
-  front -= early * min(radius, 60.0) * smoothstep(0.22, 0.62, bright);
-  float cover = grow > 0.0 ? smoothstep(-3.0, 14.0, front) : 0.0;
+  float cover = smoothstep(0.0, 0.25, grow) * smoothstep(-mix(46.0, 6.0, flood), mix(40.0, 20.0, flood), front);
 
   // Thick wet paint: darker rim, light on its shoulder.
   float body = smoothstep(0.0, 34.0, front);
   float swirl = fbm(p * 0.0042 + vec2(0.0, frame * 0.004) + fbm(p * 0.0021) * 1.6);
   vec3 paint = mix(vec3(0.185, 0.098, 0.045), vec3(0.440, 0.262, 0.125), smoothstep(0.28, 0.78, swirl) * (0.4 + 0.6 * body));
-  // Where the layer is thin the ground still shows.
+  // Dark as the pupil at first; it warms up as it spreads.
+  float warm = clamp((spill - 16.0) / 46.0, 0.0, 1.0);
+  paint *= mix(vec3(0.05, 0.04, 0.045), mix(vec3(1.0, 0.74, 0.62), vec3(1.0), flood), ease(warm));
+  // Where the layer is thin the eye still shows.
   paint = mix(paint * (0.55 + 1.1 * bright), paint, smoothstep(10.0, 240.0, front));
   float slope = smoothstep(4.0, 16.0, front) * (1.0 - smoothstep(16.0, 44.0, front));
   float wet = 1.0 - at(262.0, 320.0);
@@ -292,18 +124,9 @@ void main() {
   sheet = mix(sheet, sheet * vec3(0.62, 0.48, 0.34), tide * 0.7 * (1.0 - at(338.0, 350.0)));
 
   vec3 stained = mix(paint, sheet, at(268.0, 276.0));
-  // Thin at the very edge, where the soil shows through.
+  // Thin at the very edge, where the eye shows through.
   vec3 result = mix(ground, mix(ground * vec3(0.46, 0.31, 0.20), stained, smoothstep(0.0, 26.0, front)), cover);
 
-  // The arrow keeps standing in the paint until it runs up the shaft.
-  if (frame < 292.0) {
-    float zone = max(smoothstep(0.0135, 0.0105, abs(a.y)), 0.0);
-    float greenish = smoothstep(0.0, 0.05, ground.g * 1.03 - ground.r);
-    float feather = smoothstep(0.05, 0.043, abs(a.y)) * smoothstep(0.02, 0.04, a.x) * smoothstep(0.27, 0.245, a.x) * (1.0 - greenish);
-    float standing = max(zone, feather) * smoothstep(-0.006, 0.0, a.x) * smoothstep(1.0, 0.985, a.x);
-    float climb = (1.0 - a.x) + 0.10 * (fbm(vec2(a.x * 22.0, a.y * 190.0)) - 0.5) - 1.12 * pow(at(212.0, 268.0), 1.5);
-    result = mix(result, ground, standing * cover * smoothstep(-0.004, 0.012, climb));
-  }
   color = vec4(result, 1.0);
 }`;
 

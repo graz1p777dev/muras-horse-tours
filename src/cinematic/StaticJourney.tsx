@@ -34,7 +34,7 @@ export function StaticJourney({ onOpen }: { onOpen: (id: string) => void }) {
         <HeroTitle />
       </section>
       <section id="eye" className={styles.still}>
-        <Still id="eye-to-arrow" alt="" />
+        <Still id="eye-to-map" alt="" />
         <div className={styles.stillCaption}>
           <p>{t(copy.about.lead)}</p>
         </div>

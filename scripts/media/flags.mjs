@@ -8,7 +8,7 @@ import { ROOT } from "./chrome.mjs";
 
 const [TILE, HEIGHT] = [512, 320];
 /** Width that gives a 960 px high drawing its true shape; the emblems are not stretched. */
-const WIDE = { kg: 1600, kz: 1440, kr: 1440 };
+const WIDE = { kg: 1440, kz: 1440, kr: 1440 };
 
 async function flag(code) {
   const svg = await readFile(path.join(ROOT, `node_modules/flag-icons/flags/4x3/${code}.svg`));

@@ -5,7 +5,7 @@
  * or environment variables (MEDIA_WIDTH, MEDIA_QUALITY, MEDIA_MAX_FRAMES).
  */
 
-/** @typedef {"muras-horse" | "eye-to-arrow" | "arrow-to-map" | "song-kol"} SequenceId */
+/** @typedef {"muras-horse" | "eye-to-map" | "song-kol"} SequenceId */
 
 /**
  * @typedef {object} DesktopProfile
@@ -44,23 +44,16 @@ export const DEFAULTS = {
 export const SCENES = [
   {
     id: "muras-horse",
-    maxFrames: 288,
+    maxFrames: 258,
     poster: "first",
     stillWidth: 3072,
     desktop: { width: 1600, quality: 40 },
     mobile: { ...DEFAULTS.mobile },
   },
   {
-    id: "eye-to-arrow",
-    maxFrames: 288,
+    id: "eye-to-map",
+    maxFrames: 294,
     poster: "first",
-    desktop: { width: 1600, quality: 40 },
-    mobile: { ...DEFAULTS.mobile },
-  },
-  {
-    id: "arrow-to-map",
-    maxFrames: 324,
-    poster: "last",
     desktop: { width: 1600, quality: 40 },
     mobile: { ...DEFAULTS.mobile },
   },

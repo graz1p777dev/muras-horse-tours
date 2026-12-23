@@ -25,60 +25,43 @@ export const SCENES: Scene[] = [
   {
     id: "hero",
     length: 0.7,
-    clips: [{ sequence: "muras-horse", at: [0, 1], frames: [0, 0.14] }],
+    clips: [{ sequence: "muras-horse", at: [0, 1], frames: [0, 0.16] }],
     portrait: [
       { at: 0, x: 0.665, y: 0.5 },
       { at: 1, x: 0.6, y: 0.5 },
     ],
   },
   {
+    // The horse runs up to the camera, which is already on its way to the eye.
     id: "gallop",
-    length: 2.8,
-    clips: [{ sequence: "muras-horse", at: [0, 1], frames: [0.14, 1] }],
+    length: 3.2,
+    clips: [{ sequence: "muras-horse", at: [0, 1], frames: [0.16, 1] }],
     portrait: [
       { at: 0, x: 0.6, y: 0.5 },
       { at: 0.12, x: 0.55, y: 0.5 },
-      { at: 0.7, x: 0.52, y: 0.5 },
-      { at: 0.9, x: 0.43, y: 0.5 },
+      { at: 0.7, x: 0.54, y: 0.5 },
+      { at: 0.9, x: 0.48, y: 0.5 },
+      { at: 1, x: 0.5, y: 0.5 },
     ],
   },
   {
+    // Into the eye, until the pupil runs out as paint and covers the screen.
     id: "eye",
-    length: 2,
-    clips: [{ sequence: "eye-to-arrow", at: [0, 1], frames: [0, 0.42] }],
-    portrait: [
-      { at: 0, x: 0.43, y: 0.5 },
-      { at: 0.4, x: 0.5, y: 0.5 },
-      { at: 0.8, x: 0.5, y: 0.5 },
-      { at: 1, x: 0.4, y: 0.5 },
-    ],
-  },
-  {
-    id: "arrow",
-    length: 2.6,
-    clips: [
-      { sequence: "eye-to-arrow", at: [0, 0.62], frames: [0.42, 1] },
-      { sequence: "arrow-to-map", at: [0.62, 1], frames: [0, 0.32] },
-    ],
-    portrait: [
-      // Travels along the arrow to its tip, follows it into the ground, then rests on the stain.
-      { at: 0, x: 0.4, y: 0.5 },
-      { at: 0.2, x: 0.6, y: 0.5 },
-      { at: 0.78, x: 0.58, y: 0.5 },
-      { at: 1, x: 0.56, y: 0.5 },
-    ],
+    length: 1.7,
+    clips: [{ sequence: "eye-to-map", at: [0, 1], frames: [0, 0.37] }],
+    portrait: [{ at: 0, x: 0.5, y: 0.5 }],
   },
   {
     id: "map",
     length: 3.2,
-    clips: [{ sequence: "arrow-to-map", at: [0, 1], frames: [0.32, 1] }],
+    clips: [{ sequence: "eye-to-map", at: [0, 1], frames: [0.37, 1] }],
     portrait: [
-      { at: 0, x: 0.56, y: 0.5 },
-      { at: 0.24, x: 0.54, y: 0.5 },
+      { at: 0, x: 0.5, y: 0.5 },
+      { at: 0.07, x: 0.5, y: 0.5 },
       // A narrow screen steps back to see the whole country.
-      { at: 0.38, x: 0.5, y: 0.5, whole: 1 },
-      { at: 0.64, x: 0.5, y: 0.5, whole: 1 },
-      { at: 0.84, x: 0.5, y: 0.5 },
+      { at: 0.16, x: 0.5, y: 0.5, whole: 1 },
+      { at: 0.56, x: 0.5, y: 0.5, whole: 1 },
+      { at: 0.8, x: 0.5, y: 0.5 },
     ],
   },
   {

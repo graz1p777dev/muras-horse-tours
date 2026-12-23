@@ -7,9 +7,9 @@
 - [ ] Verify layout at `1280x800`, `1440x900`, `1920x1080` and `2560x1440` with zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`).
 - [ ] Scroll slowly and rapidly through the full cinematic journey (`#hero` through `#camp`):
   - [ ] No blank/black edges around the canvas at any aspect ratio.
-  - [ ] Sequence transitions from hero to gallop, eye to arrow, and arrow to Song-Kol play continuously without jumping backwards.
+  - [ ] Sequence transitions from hero to gallop, gallop to eye, eye to paint, and map to Song-Kol play continuously without jumping backwards.
   - [ ] At `#camp`, the final frame holds steady and every accommodation hotspot stays aligned with its yurt on window resize.
-- [ ] Click each accommodation hotspot to open the detail dialog; verify photos, capacity, beds, meals, amenities, price (with demo label when `price.demo` is true) and WhatsApp booking link.
+- [ ] Click each of the twenty yurts to open the detail dialog; verify photos, capacity, beds, meals, amenities, price (with demo label when `price.demo` is true) and WhatsApp booking link.
 - [ ] Test every header navigation link (`#tours`, `#camp`, `#reviews`, `#about`, `#contact`) and confirm smooth scroll lands on the intended section without hiding headings behind the header.
 - [ ] Toggle language between **EN** and **RU**:
   - [ ] All visible copy switches immediately with no untranslated remnants or layout clipping.
