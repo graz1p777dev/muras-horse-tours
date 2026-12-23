@@ -155,9 +155,9 @@ describe("parseCliArgs & applyOverrides", () => {
 describe("config & manifest", () => {
   it("matches expected scene definitions", () => {
     expect(SCENES.map((s) => [s.id, s.maxFrames, s.poster])).toEqual([
-      ["muras-horse", 192, "first"],
-      ["eye-to-arrow", 192, "first"],
-      ["song-kol", 192, "last"],
+      ["muras-horse", 288, "first"],
+      ["eye-to-arrow", 288, "first"],
+      ["song-kol", 288, "last"],
     ]);
     expect(POSTER_QUALITY).toBe(80);
     expect(RAW_EXTENSIONS).toEqual([".mp4", ".mov", ".webm"]);

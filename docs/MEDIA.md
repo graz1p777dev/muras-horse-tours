@@ -1,8 +1,8 @@
 # Media Pipeline
 
-The cinematic journey plays three scroll-driven WebP frame sequences (`muras-horse`, `eye-to-arrow`, `song-kol`) instead of streaming raw video files.
+The cinematic journey plays three scroll-driven AVIF frame sequences (`muras-horse`, `eye-to-arrow`, `song-kol`) instead of streaming raw video files.
 
-**Source video files in `media/raw/` and `media/placeholder/` are git-ignored and are never served by Next.js.** Only the optimized WebP frames, posters, and manifests generated under `public/media/` are committed and served.
+**Source video files in `media/raw/` and `media/placeholder/` are git-ignored and are never served by Next.js.** Only the optimized AVIF frames, posters, and manifests generated under `public/media/` are committed and served.
 
 ---
 
@@ -34,7 +34,7 @@ Prompts for generating the three clips are in [VIDEO_PROMPTS.md](VIDEO_PROMPTS.m
 
 ## 2. Running the pipeline
 
-Requires Node 24+ and system `ffmpeg` + `ffprobe` on `PATH` (no WebP encoder in `ffmpeg` is needed; `ffmpeg` extracts temporary PNG frames into `os.tmpdir()` and `sharp` encodes WebP).
+Requires Node 24+ and system `ffmpeg` + `ffprobe` on `PATH` (`ffmpeg` extracts temporary PNG frames into `os.tmpdir()` and `sharp` encodes them).
 
 Prepare all three sequences:
 
@@ -55,8 +55,8 @@ Each sequence writes into a temporary sibling folder and swaps it in only after 
 
 For each scene `<id>`:
 
-- `public/media/generated/<id>/frame_000001.webp` … (desktop sequence)
-- `public/media/generated/<id>/mobile/frame_000001.webp` … (mobile sequence, every 2nd desktop frame plus the final frame, contiguously numbered)
+- `public/media/generated/<id>/frame_000001.avif` … (desktop sequence)
+- `public/media/generated/<id>/mobile/frame_000001.avif` … (mobile sequence, every 2nd desktop frame plus the final frame, contiguously numbered)
 - `public/media/generated/<id>/manifest.json` (matches `SequenceManifest` in `src/types/index.ts`)
 - `public/media/posters/<id>.webp` (quality 80; first frame for `muras-horse` and `eye-to-arrow`, last frame for `song-kol`)
 
@@ -68,10 +68,10 @@ For each scene `<id>`:
 
 Edit `scripts/media/config.mjs`:
 
-- `maxFrames`: `192` (`muras-horse`), `192` (`eye-to-arrow`), `192` (`song-kol`). Output frame rate is `min(sourceFps, maxFrames / duration)`.
-- `desktop`: `{ width: 1600, quality: 72 }`; the three scenes use `{ width: 1600, quality: 50 }`
+- `maxFrames`: `288` for all three scenes. Output frame rate is `min(sourceFps, maxFrames / duration)`.
+- `desktop`: `{ width: 1600, quality: 40 }`
 - `stillWidth`: `3072` (`muras-horse`, `song-kol`). The poster frame, where the scene stands still, is stored at this width so it stays sharp on large screens.
-- `mobile`: `{ width: 1120, quality: 48, frameStep: 2 }`
+- `mobile`: `{ width: 1120, quality: 38, frameStep: 2 }`
 - `POSTER_QUALITY`: `80`
 
 ### One-off CLI or environment overrides
@@ -85,7 +85,7 @@ MEDIA_QUALITY=65 MEDIA_MAX_FRAMES=100 npm run media:prepare
 ```
 
 - `--width`: overrides desktop max width (mobile width is capped at desktop width, and neither ever upscales past the source).
-- `--quality`: overrides WebP quality (`1`–`100`) for desktop and mobile frames.
+- `--quality`: overrides the quality (`1`–`100`) for desktop and mobile frames.
 - `--max-frames`: overrides `maxFrames` for all selected scenes.
 
 ---
@@ -117,7 +117,7 @@ The scroll journey is driven by one timeline in `src/cinematic/timeline.ts`. Eac
 - `clips`: one or more slices mapping scene progress to a sequence:
   - `sequence`: which prepared sequence plays (`"muras-horse"`, `"eye-to-arrow"`, or `"song-kol"`).
   - `at: [start, end]`: sub-range (`0..1`) of the scene's own scroll progress during which this clip is active.
-  - `frames: [start, end]`: normalized slice (`0..1`) of that sequence's frames to scrub through (`0` is `frame_000001.webp`, `1` is the final frame).
+  - `frames: [start, end]`: normalized slice (`0..1`) of that sequence's frames to scrub through (`0` is `frame_000001.avif`, `1` is the final frame).
 - `portrait`: start and end focal points (`0..1` source coordinates) used by `coverFit()` on narrow viewports so the subject stays centred.
 
 Current mapping across the six scenes:
@@ -139,4 +139,11 @@ If your real footage transitions earlier or later than the stand-in (for example
 - `/` plays one video (`public/media/film/desktop.mp4`, `phone.mp4`) up to the yurts. The page follows the video's clock (`src/cinematic/film.ts`, `FilmVideo.tsx`).
 - `/scroll` moves the same journey with the visitor's scrolling, using the frame sequences.
 
-After replacing a clip in `media/raw/`, run both: `npm run media:prepare`, then `npm run media:film`.
+## Smooth 60 fps clips
+
+`npm run media:smooth` turns the 24 fps clips of `media/raw/` into 60 fps clips in `media/smooth/` (git-ignored). It draws the pictures in between with the frame interpolation model built into macOS, so it needs an Apple silicon Mac and the Swift compiler. Two parts of the script are measured from the current footage and must be checked when a clip is replaced:
+
+- `USED` in `prepare-smooth.mjs`: frames where the footage stands still by mistake are left out.
+- `ARROW` in `prepare-smooth.mjs`: the stretch where the model doubles the arrowhead and `arrow.mjs` lays the real arrow over it.
+
+After replacing a clip, run in this order: `npm run media:smooth`, `npm run media:prepare`, `npm run media:film`. Copy the printed clip lengths into `CLIP_SECONDS` in `src/cinematic/film.ts`. Without `media/smooth/`, `media:prepare` uses the raw clips.

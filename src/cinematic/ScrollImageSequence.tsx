@@ -151,7 +151,7 @@ export function ScrollImageSequence({ id, focusAt, focusVersion, hiddenFrom = In
         placeholder = manifest.placeholder;
         if (ambient) renderer.setMode(ambient.mode);
         const set = small ? manifest.mobile : manifest;
-        store = new FrameStore(set, small ? 14 : 22, small ? 5 : 8, schedule);
+        store = new FrameStore(set, small ? 20 : 28, small ? 7 : 10, schedule);
         let last = -1;
         unsubscribe = master.subscribe((position) => {
           const index = Math.floor(sequencePosition(id, position) * (set.frameCount - 1));

@@ -1,5 +1,5 @@
 /**
- * Media pipeline configuration for scroll-driven WebP sequences and posters.
+ * Media pipeline configuration for scroll-driven AVIF sequences and posters.
  *
  * Per-run overrides can be supplied via CLI flags (--width, --quality, --max-frames)
  * or environment variables (MEDIA_WIDTH, MEDIA_QUALITY, MEDIA_MAX_FRAMES).
@@ -36,33 +36,33 @@ export const ENCODE_CONCURRENCY = 6;
 
 /** @type {{ desktop: DesktopProfile; mobile: MobileProfile }} */
 export const DEFAULTS = {
-  desktop: { width: 1600, quality: 72 },
-  mobile: { width: 1120, quality: 48, frameStep: 2 },
+  desktop: { width: 1600, quality: 40 },
+  mobile: { width: 1120, quality: 38, frameStep: 2 },
 };
 
 /** @type {readonly SceneConfig[]} */
 export const SCENES = [
   {
     id: "muras-horse",
-    maxFrames: 192,
+    maxFrames: 288,
     poster: "first",
     stillWidth: 3072,
-    desktop: { width: 1600, quality: 50 },
+    desktop: { width: 1600, quality: 40 },
     mobile: { ...DEFAULTS.mobile },
   },
   {
     id: "eye-to-arrow",
-    maxFrames: 192,
+    maxFrames: 288,
     poster: "first",
-    desktop: { width: 1600, quality: 50 },
+    desktop: { width: 1600, quality: 40 },
     mobile: { ...DEFAULTS.mobile },
   },
   {
     id: "song-kol",
-    maxFrames: 192,
+    maxFrames: 288,
     poster: "last",
     stillWidth: 3072,
-    desktop: { width: 1600, quality: 50 },
+    desktop: { width: 1600, quality: 40 },
     mobile: { ...DEFAULTS.mobile },
   },
 ];

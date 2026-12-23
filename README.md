@@ -1,6 +1,6 @@
 # MURAS Horse Tours
 
-One continuous, scroll-driven page: the white horse Muras, a gallop, the eye, the arrow, Song-Kol, the yurt camp, then tours, guests, the story, the map and contact.
+Two addresses: `/` plays the journey as a video up to the yurts, `/scroll` moves it with scrolling. One continuous page: the white horse Muras, a gallop, the eye, the arrow, Song-Kol, the yurt camp, then tours, guests, the story, the map and contact.
 
 Next.js, React, TypeScript, WebGL image sequences (Canvas 2D fallback), GSAP ScrollTrigger, Lenis. No 3D library.
 
@@ -17,13 +17,15 @@ npm run dev
 | --- | --- |
 | `npm run build` / `npm start` | Production build and server |
 | `npm test` / `npm run typecheck` / `npm run lint` | Checks |
-| `npm run media:prepare [scene]` | Video to WebP frames, posters and manifests |
+| `npm run media:smooth` | 24 fps clips to even 60 fps clips (Apple silicon Mac) |
+| `npm run media:prepare [scene]` | Video to AVIF frames, posters and manifests |
+| `npm run media:film` | The clips joined into the video for the main address |
 | `npm run media:placeholders [scene]` | Re-render the temporary footage from `media/stills` |
 | `npm run media:photos` | `media/photos/*.jpg` to `public/media/images/*.webp` |
 
 ## Replace the temporary footage
 
-Put the videos in `media/raw/` as `muras-horse.mp4`, `eye-to-arrow.mp4` and `song-kol.mp4`, then run `npm run media:prepare`. No component changes. Real files win over the stand-ins. After replacing `song-kol`, re-measure the yurt hotspots. Details: [docs/MEDIA.md](docs/MEDIA.md).
+Put the videos in `media/raw/` as `muras-horse.mp4`, `eye-to-arrow.mp4` and `song-kol.mp4`, then follow "Smooth 60 fps clips" in [docs/MEDIA.md](docs/MEDIA.md). No component changes. Real files win over the stand-ins. After replacing `song-kol`, re-measure the yurt hotspots. Details: [docs/MEDIA.md](docs/MEDIA.md).
 
 ## Settings
 

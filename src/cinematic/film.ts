@@ -2,8 +2,8 @@ import type Lenis from "lenis";
 import { master } from "./master";
 import { SCENES, sceneStart, sequencePosition } from "./timeline";
 
-/** Every clip is eight seconds long, so this is its natural speed. */
-const CLIP_SECONDS = 8;
+/** Length of each clip in the film, as printed by `npm run media:smooth`. */
+const CLIP_SECONDS = { "muras-horse": 430 / 60, "eye-to-arrow": 478 / 60, "song-kol": 8 };
 const FILM_END = sceneStart("camp");
 /** Smallest finger movement that counts as a swipe, px. */
 const SWIPE = 8;
@@ -45,7 +45,7 @@ function setState(next: FilmState) {
 /** Time in the video for a scroll position. A sequence that has not begun counts as 0, a finished one as 1. */
 export function filmTime(position: number): number {
   const order = ["muras-horse", "eye-to-arrow", "song-kol"] as const;
-  return order.reduce((sum, id) => sum + sequencePosition(id, position) * CLIP_SECONDS, 0);
+  return order.reduce((sum, id) => sum + sequencePosition(id, position) * CLIP_SECONDS[id], 0);
 }
 
 /** Moves a scroll position forward by some seconds of footage. */
@@ -57,7 +57,7 @@ export function advance(position: number, seconds: number): number {
     for (const clip of scene.clips) {
       const from = start + clip.at[0] * scene.length;
       const to = start + clip.at[1] * scene.length;
-      const duration = (clip.frames[1] - clip.frames[0]) * CLIP_SECONDS;
+      const duration = (clip.frames[1] - clip.frames[0]) * CLIP_SECONDS[clip.sequence];
       if (at >= to || duration === 0) continue;
       const speed = (to - from) / duration;
       const needed = (to - at) / speed;

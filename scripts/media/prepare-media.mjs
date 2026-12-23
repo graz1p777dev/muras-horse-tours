@@ -181,18 +181,20 @@ async function extractFrames(sourcePath, extractDir, fps, maxWidth) {
 }
 
 /**
- * Encode one frame PNG to WebP, optionally resizing to exact target dimensions.
+ * Encode one frame PNG in the format its name asks for (AVIF for frames, WebP for posters), optionally resizing to exact target dimensions.
  * @param {string} inputPath
  * @param {string} outputPath
  * @param {{ width: number; height: number; resize: boolean; quality: number }} options
  * @returns {Promise<{ width: number; height: number; size: number }>}
  */
-async function encodeWebp(inputPath, outputPath, options) {
+async function encodeImage(inputPath, outputPath, options) {
   let pipeline = sharp(inputPath);
   if (options.resize) {
     pipeline = pipeline.resize(options.width, options.height, { fit: "fill" });
   }
-  const info = await pipeline.webp({ quality: options.quality }).toFile(outputPath);
+  const { quality } = options;
+  pipeline = outputPath.endsWith(".avif") ? pipeline.avif({ quality, effort: 4, chromaSubsampling: "4:2:0" }) : pipeline.webp({ quality });
+  const info = await pipeline.toFile(outputPath);
   return { width: info.width, height: info.height, size: info.size };
 }
 
@@ -246,8 +248,12 @@ export async function prepareScene(scene, root = ROOT) {
     );
   }
 
-  const probe = await probeVideo(source.path);
-  const relSource = path.relative(root, source.path);
+  // The even 60 fps version of the clip, when it has been drawn (`npm run media:smooth`).
+  const smooth = path.join(root, "media", "smooth", `${scene.id}.mp4`);
+  const footage = !source.placeholder && (await exists(smooth)) ? smooth : source.path;
+  const still = await probeVideo(source.path);
+  const probe = await probeVideo(footage);
+  const relSource = path.relative(root, footage);
   const sourceTag = source.placeholder ? "placeholder" : "raw";
   console.log(
     `[${scene.id}] source: ${relSource} (${probe.width}x${probe.height}, ${probe.duration.toFixed(2)}s, ${roundFps(probe.sourceFps)} fps, ${sourceTag})`,
@@ -268,7 +274,7 @@ export async function prepareScene(scene, root = ROOT) {
   const extractDir = await mkdtemp(path.join(os.tmpdir(), `muras-media-${scene.id}-`));
 
   try {
-    const extractedPaths = await extractFrames(source.path, extractDir, targetFps, scene.desktop.width);
+    const extractedPaths = await extractFrames(footage, extractDir, targetFps, scene.desktop.width);
 
     // Read actual post-autorotation dimensions from the first extracted frame.
     const firstMeta = await sharp(extractedPaths[0]).metadata();
@@ -285,8 +291,8 @@ export async function prepareScene(scene, root = ROOT) {
     await mkdir(mobileStagingDir, { recursive: true });
 
     const desktopResults = await mapConcurrent(extractedPaths, ENCODE_CONCURRENCY, async (framePath, i) => {
-      const file = frameName(i + 1);
-      const info = await encodeWebp(framePath, path.join(stagingDir, file), {
+      const file = frameName(i + 1, "avif");
+      const info = await encodeImage(framePath, path.join(stagingDir, file), {
         width: desktopDims.width,
         height: desktopDims.height,
         resize: desktopNeedsResize,
@@ -296,20 +302,20 @@ export async function prepareScene(scene, root = ROOT) {
     });
 
     if (scene.stillWidth) {
-      const still = path.join(extractDir, "still.png");
+      const stillPath = path.join(extractDir, "still.png");
       const seek = scene.poster === "last" ? ["-sseof", "-0.5"] : [];
       const take = scene.poster === "last" ? ["-update", "1"] : ["-frames:v", "1"];
-      await execFile("ffmpeg", ["-v", "error", "-y", ...seek, "-i", source.path, ...take, still]);
+      await execFile("ffmpeg", ["-v", "error", "-y", ...seek, "-i", source.path, ...take, stillPath]);
       const entry = desktopResults[scene.poster === "last" ? desktopResults.length - 1 : 0];
-      const dims = fitDimensions(probe.width, probe.height, scene.stillWidth);
-      const info = await encodeWebp(still, path.join(stagingDir, entry.file), { ...dims, resize: true, quality: 76 });
+      const dims = fitDimensions(still.width, still.height, scene.stillWidth);
+      const info = await encodeImage(stillPath, path.join(stagingDir, entry.file), { ...dims, resize: true, quality: 62 });
       entry.size = info.size;
     }
 
     const selectedMobile = mobileIndices(extractedPaths.length, scene.mobile.frameStep);
     const mobileResults = await mapConcurrent(selectedMobile, ENCODE_CONCURRENCY, async (srcIndex, i) => {
-      const file = frameName(i + 1);
-      const info = await encodeWebp(extractedPaths[srcIndex], path.join(mobileStagingDir, file), {
+      const file = frameName(i + 1, "avif");
+      const info = await encodeImage(extractedPaths[srcIndex], path.join(mobileStagingDir, file), {
         width: mobileDims.width,
         height: mobileDims.height,
         resize: mobileNeedsResize,
@@ -320,7 +326,7 @@ export async function prepareScene(scene, root = ROOT) {
 
     const posterSource =
       scene.poster === "last" ? extractedPaths[extractedPaths.length - 1] : extractedPaths[0];
-    const posterInfo = await encodeWebp(posterSource, posterStaging, {
+    const posterInfo = await encodeImage(posterSource, posterStaging, {
       width: desktopDims.width,
       height: desktopDims.height,
       resize: desktopNeedsResize,

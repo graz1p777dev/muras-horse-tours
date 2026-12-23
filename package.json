@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "media:prepare": "node scripts/media/prepare-media.mjs",
+    "media:smooth": "node scripts/media/prepare-smooth.mjs",
     "media:film": "node scripts/media/prepare-film.mjs",
     "media:placeholders": "node scripts/media/placeholder/render.mjs && node scripts/media/placeholder/masks.mjs",
     "media:photos": "node scripts/media/prepare-photos.mjs"
