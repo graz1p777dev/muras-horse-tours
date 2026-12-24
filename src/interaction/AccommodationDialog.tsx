@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type MouseEvent, type PointerEvent, type SyntheticEvent } from "react";
-import type { Lang, Price } from "@/types";
 import { track } from "@/booking/analytics";
 import { WhatsAppLink } from "@/booking/WhatsAppLink";
 import { accommodations } from "@/data/accommodations";
@@ -14,14 +13,6 @@ import styles from "./AccommodationDialog.module.css";
 
 const ACCOMMODATION_SERVICE = services.find((item) => item.id === "accommodation");
 
-function formatPrice(amount: number, currency: Price["currency"], lang: Lang) {
-  return new Intl.NumberFormat(lang, {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
-
 export function AccommodationDialog({
   id,
   onClose,
@@ -31,7 +22,7 @@ export function AccommodationDialog({
   onClose: () => void;
   onExplore: (id: string) => void;
 }) {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -108,7 +99,7 @@ export function AccommodationDialog({
                 {t(shown.name)}
               </h2>
               <p className={styles.type}>
-                {shown.type === "yurt" ? t(copy.camp.yurt) : t(copy.camp.clayHouse)}
+                {t(copy.camp.yurt)}
               </p>
             </div>
             <button
@@ -137,23 +128,17 @@ export function AccommodationDialog({
             <p className={styles.description}>{t(shown.description)}</p>
 
             <div className={styles.priceRow}>
-              <span className={styles.amount}>
-                {formatPrice(shown.price.amount, shown.price.currency, lang)}
-              </span>
-              <span className={styles.unit}>{t(shown.price.unit)}</span>
-              {shown.price.demo && (
-                <span className={styles.demoLabel}>{t(copy.tours.demoPrice)}</span>
-              )}
+              <span className={styles.amount}>{t(copy.camp.onRequest)}</span>
             </div>
 
             <dl className={styles.facts}>
               <div>
-                <dt>{t(copy.camp.guests)}</dt>
-                <dd>{shown.capacity}</dd>
+                <dt>{t(copy.camp.places)}</dt>
+                <dd>{shown.places}</dd>
               </div>
               <div>
-                <dt>{t(copy.camp.beds)}</dt>
-                <dd>{shown.beds}</dd>
+                <dt>{t(copy.camp.rooms)}</dt>
+                <dd>{shown.rooms}</dd>
               </div>
               <div className={styles.factWide}>
                 <dt>{t(copy.camp.meals)}</dt>
@@ -170,7 +155,7 @@ export function AccommodationDialog({
               </ul>
             </div>
 
-            <p className={styles.note}>{t(copy.camp.category)}</p>
+            <p className={styles.note}>{t(copy.camp.sample)}</p>
           </div>
 
           <div className={styles.actions}>

@@ -17,9 +17,9 @@ const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const out = path.join(ROOT, "public/media/film");
 const VERSIONS = [
   // Sharper and lighter, for devices that decode HEVC in hardware.
-  { file: "desktop-hevc.mp4", width: 2560, crf: 27, codec: ["libx265", "-tag:v", "hvc1", "-x265-params", "log-level=error"] },
-  { file: "desktop.mp4", width: 1920, crf: 26, codec: ["libx264"] },
-  { file: "phone.mp4", width: 1440, crf: 28, codec: ["libx264"] },
+  { file: "desktop-hevc.mp4", width: 2560, crf: 23, codec: ["libx265", "-tag:v", "hvc1", "-x265-params", "log-level=error"] },
+  { file: "desktop.mp4", width: 1920, crf: 22, codec: ["libx264"] },
+  { file: "phone.mp4", width: 1440, crf: 25, codec: ["libx264"] },
 ];
 const COLOUR = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"];
 
@@ -41,8 +41,8 @@ try {
   // The first screen and the camp stay on these, so they come from the full-size pictures.
   const first = path.join(temp, "first.png");
   await execFile("ffmpeg", ["-v", "error", "-y", "-i", path.join(ROOT, "media/raw/muras-horse.mp4"), "-frames:v", "1", first]);
-  for (const [file, picture, width] of [["first", first, 3072], ["last", path.join(ROOT, "media/stills/camp.jpg"), 3840]]) {
-    await sharp(picture).resize(width).webp({ quality: 76 }).toFile(path.join(out, `${file}.webp`));
+  for (const [file, picture, width] of [["first", first, 3840], ["last", path.join(ROOT, "media/stills/camp.jpg"), 3840]]) {
+    await sharp(picture).resize(width).webp({ quality: 84 }).toFile(path.join(out, `${file}.webp`));
   }
 } finally {
   await rm(temp, { recursive: true, force: true });

@@ -9,7 +9,6 @@ const CUES: { scene: SceneId; from: number; to: number; side: "left" | "right" }
   { scene: "gallop", from: 0.06, to: 0.3, side: "left" },
   { scene: "gallop", from: 0.32, to: 0.56, side: "right" },
   { scene: "gallop", from: 0.58, to: 0.82, side: "left" },
-  { scene: "map", from: 0.3, to: 0.62, side: "right" },
 ];
 
 export function TourTeasers() {
@@ -25,9 +24,7 @@ export function TourTeasers() {
         style={{ "--p": `var(--${scene}, 0)`, "--from": from, "--to": to } as React.CSSProperties}
       >
         <span className={styles.name}>{t(tour.name)}</span>
-        <span className={styles.meta}>
-          {t(tour.duration)}. {t(tour.capacity)}
-        </span>
+        <span className={styles.meta}>{t(tour.duration)}</span>
         <span className={styles.more}>{t(copy.journey.tourTeaser)}</span>
       </a>
     );

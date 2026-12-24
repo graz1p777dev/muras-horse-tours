@@ -1,0 +1,10 @@
+/* From the upper edge of the screen, behind the menu, to about 2.5 cm below it. */
+.ribbon {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  width: 100%;
+  height: calc(4.1rem + 2.6cm);
+  -webkit-mask: linear-gradient(#000 55%, transparent);
+  mask: linear-gradient(#000 55%, transparent);
+}

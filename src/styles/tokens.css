@@ -1,14 +1,45 @@
+/* Colours of the page. They change with the theme; anything on paper uses only these. */
 :root {
-  --brown-950: #17100b;
-  --brown-900: #21170f;
-  --brown-700: #46321f;
-  --brown-500: #7a5c3e;
+  color-scheme: light;
+  --paper: #ffffff;
+  --paper-2: #f7f4ed;
+  --ink: #232427;
+  --ink-2: #5a5852;
+  --line: rgb(35 36 39 / 0.16);
+  /* Gold that is readable as text on paper. */
+  --accent: #85601f;
+  /* The red of felt carpets, for the main action. */
+  --felt: #9c3427;
+  --felt-deep: #7d2619;
+  --alert: #a8321f;
+  /* Ochre of the rock drawings and how much of it shows behind a section. */
+  --rock: #7b4a24;
+  --drawing: 0.18;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17181b;
+  --paper-2: #1f2125;
+  --ink: #f3eee4;
+  --ink-2: #bbb5a9;
+  --line: rgb(243 238 228 / 0.17);
+  --accent: #d6b172;
+  --felt: #b8432f;
+  --felt-deep: #96321f;
+  --alert: #f0917c;
+  --rock: #c9976a;
+  --drawing: 0.18;
+}
+
+:root {
+  /* Colours over photos and the film: the same in both themes. */
+  --night: #141517;
+  --night-2: #1f2125;
+  --night-3: #3a3a3c;
   --gold: #c69a55;
-  --gold-deep: #8a6229;
   --ivory: #f5eddd;
   --cream: #e9dcc3;
-  --green: #3d5638;
-  --sunset: #d98149;
 
   --font-display: var(--font-forum), "Times New Roman", serif;
   --font-body: var(--font-golos), system-ui, sans-serif;

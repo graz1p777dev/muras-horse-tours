@@ -24,8 +24,12 @@ export interface Scene {
 export const SCENES: Scene[] = [
   {
     id: "hero",
-    length: 0.7,
-    clips: [{ sequence: "muras-horse", at: [0, 1], frames: [0, 0.16] }],
+    length: 0.85,
+    // The horse sets off gently: the first steps pass at half the speed of the gallop.
+    clips: [
+      { sequence: "muras-horse", at: [0, 0.45], frames: [0, 0.045] },
+      { sequence: "muras-horse", at: [0.45, 1], frames: [0.045, 0.16] },
+    ],
     portrait: [
       { at: 0, x: 0.665, y: 0.5 },
       { at: 1, x: 0.6, y: 0.5 },

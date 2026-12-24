@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Builds the resting picture of the camp, media/stills/camp.jpg, from an empty meadow and cut-out parts:
- * twenty yurts in a half circle, the swing and five equal flag poles. Where each yurt stands
+ * twenty yurts in a half circle, five equal flag poles and, in the middle, the gazebo, the swing, felt carpets and the fireplace. Where each yurt stands
  * is decided in src/data/camp.ts, which the markers of the site use as well.
  *
  *   node scripts/media/camp.mjs [other output file]
@@ -9,13 +9,13 @@
 import path from "node:path";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import sharp from "sharp";
-import { FLAG_POLES, SWING_BOX } from "../../src/cinematic/flags.ts";
+import { CAMP_THINGS, FLAG_POLES } from "../../src/cinematic/flags.ts";
 import { CAMP_YURTS } from "../../src/data/camp.ts";
 import { ROOT } from "./chrome.mjs";
 
 const [W, H] = [3840, 2160];
 const still = (name) => loadImage(path.join(ROOT, "media/stills", name));
-const [meadow, left, front, right, swing] = await Promise.all(["meadow.jpg", "yurt-left.png", "yurt-front.png", "yurt-right.png", "swing.png"].map(still));
+const [meadow, left, front, right, ...things] = await Promise.all(["meadow.jpg", "yurt-left.png", "yurt-front.png", "yurt-right.png", ...CAMP_THINGS.map(({ picture }) => `${picture}.png`)].map(still));
 
 const canvas = createCanvas(W, H);
 const pen = canvas.getContext("2d");
@@ -86,19 +86,28 @@ yurts.forEach(({ x, base, width, picture }, i) => {
   pen.restore();
 });
 
-const box = { x: SWING_BOX.x * W, y: SWING_BOX.y * H, width: SWING_BOX.width * W, height: (SWING_BOX.width * W * swing.height) / swing.width };
-shade((brush) => {
-  const foot = (fx, fy, length) => {
-    brush.lineWidth = 13;
-    brush.strokeStyle = "rgb(26 32 8)";
-    brush.beginPath();
-    brush.moveTo(box.x + fx * box.width, box.y + fy * box.height);
-    brush.lineTo(box.x + fx * box.width - length, box.y + fy * box.height - 14);
-    brush.stroke();
-  };
-  for (const [fx, fy] of [[0.02, 0.985], [0.19, 0.845], [0.465, 0.965], [0.93, 0.81], [0.985, 0.7]]) foot(fx, fy, 330);
-  ellipse(brush, box.x + 0.54 * box.width, box.y + 0.9 * box.height, 90, 13);
-}, 4, 0.5);
-pen.drawImage(swing, box.x, box.y, box.width, box.height);
+CAMP_THINGS.forEach((thing, i) => {
+  const picture = things[i];
+  const [x, base, width] = [thing.x * W, thing.base * H, thing.width * W];
+  const height = (width * picture.height) / picture.width;
+  const small = resized(picture, width);
+  const outline = createCanvas(Math.ceil(width), Math.ceil(height));
+  const brush = outline.getContext("2d");
+  brush.drawImage(small, 0, 0, outline.width, outline.height);
+  brush.globalCompositeOperation = "source-in";
+  brush.fillStyle = "rgb(26 32 8)";
+  brush.fillRect(0, 0, outline.width, outline.height);
+  // The shape itself laid on the grass, away from the sun.
+  pen.save();
+  pen.globalAlpha = 0.5;
+  pen.setTransform(1, 0, 1.3, 0.2, x - width / 2 - 1.3 * height, base - 0.2 * height - width * 0.02);
+  pen.drawImage(outline, 0, 0);
+  pen.restore();
+  shade((layer) => ellipse(layer, x - width * 0.02, base - width * 0.05, width * 0.44, width * 0.06), width * 0.02, thing.picture === "gazebo" ? 0.8 : 0.3);
+  pen.save();
+  pen.filter = "brightness(0.95) saturate(0.86)";
+  pen.drawImage(small, x - width / 2, base - height, width, height);
+  pen.restore();
+});
 
 await sharp(await canvas.encode("png")).jpeg({ quality: 93, chromaSubsampling: "4:4:4" }).toFile(process.argv[2] ?? path.join(ROOT, "media/stills/camp.jpg"));

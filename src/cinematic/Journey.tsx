@@ -8,6 +8,7 @@ import { accommodations } from "@/data/accommodations";
 import { CAMP_YURTS } from "@/data/camp";
 import { copy } from "@/data/copy";
 import { AccommodationStrip } from "@/environment/AccommodationStrip";
+import { FlagRibbon } from "@/environment/FlagRibbon";
 import { AccommodationDialog } from "@/interaction/AccommodationDialog";
 import { HotspotLayer } from "@/interaction/HotspotLayer";
 import { usePan } from "@/interaction/panning";
@@ -228,6 +229,7 @@ function CinematicJourney({
         </div>
 
         <div className={styles.campTitle} data-active={atCamp && !exploring && !openId}>
+          <FlagRibbon active={atCamp} />
           <h2>{t(copy.camp.title)}</h2>
           <p>
             {t(copy.camp.hint)}. {t(copy.camp.category)}

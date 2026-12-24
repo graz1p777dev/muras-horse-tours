@@ -5,6 +5,8 @@ import { SCENES, sceneStart, sequencePosition } from "./timeline";
 /** Length of each clip in the film, as printed by `npm run media:compose`. */
 const CLIP_SECONDS = { "muras-horse": 386 / 60, "eye-to-map": 440 / 60, "song-kol": 5.5 };
 const FILM_END = sceneStart("camp");
+/** The film sets off at this speed and reaches the full one after some seconds of footage. */
+const SLOW_START = { rate: 0.6, seconds: 1.3 };
 /** Smallest finger movement that counts as a swipe, px. */
 const SWIPE = 8;
 
@@ -88,6 +90,7 @@ export function connectFilm(lenis: Lenis) {
     if (state === "playing" || !player || !before()) return;
     const time = filmTime(master.position);
     if (Math.abs(player.currentTime - time) > 0.1) player.currentTime = time;
+    player.playbackRate = time < SLOW_START.seconds ? SLOW_START.rate : 1;
     setState("playing");
     // Some phones refuse to start a video from a swipe; the button then offers to continue.
     player.play().catch(pause);
@@ -164,6 +167,7 @@ export function connectFilm(lenis: Lenis) {
     /** Called once per screen refresh: the page follows the video, so waiting for the network pauses both. */
     tick() {
       if (state !== "playing" || !player) return;
+      player.playbackRate = Math.min(1, SLOW_START.rate + ((1 - SLOW_START.rate) * player.currentTime) / SLOW_START.seconds);
       const position = player.ended ? FILM_END : advance(0, player.currentTime);
       if (position >= FILM_END) {
         endedAt = performance.now();

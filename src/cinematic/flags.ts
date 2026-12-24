@@ -13,8 +13,17 @@ export const FLAGS_AT_FILM_END = 5.5;
 /** Five equal poles in one line: Kyrgyzstan stands in the middle at the height of the others. */
 export const FLAG_POLES = [0.768, 0.805, 0.842, 0.879, 0.916].map((x) => ({ x, top: 0.345, foot: 0.548 }));
 
-/** Place of the swing: left and top edge and width. */
-export const SWING_BOX = { x: 0.024, y: 0.672, width: 0.15 };
+/** What stands in the middle of the camp, from the back to the front: middle, ground line and width. */
+export const CAMP_THINGS = [
+  { picture: "carpets", x: 0.402, base: 0.688, width: 0.058 },
+  { picture: "gazebo", x: 0.492, base: 0.706, width: 0.112 },
+  { picture: "altybakan", x: 0.592, base: 0.728, width: 0.084 },
+  { picture: "fireplace", x: 0.478, base: 0.79, width: 0.084 },
+] as const;
+
+/** The swing: its box in the picture, for the seat that keeps moving. */
+const SWING = CAMP_THINGS[2];
+const SWING_HEIGHT = (SWING.width * (16 / 9) * 721) / 981;
 
 export const CAMP_GLSL = /* glsl */ `
 const float CAMP_ASPECT = 16.0 / 9.0;
@@ -63,11 +72,11 @@ vec3 flags(vec3 under, sampler2D atlas, vec2 uv, float time) {
 
 /** Where to read the picture so that the seat of the swing drifts to and fro. */
 vec2 swing(vec2 uv, float time) {
-  vec2 seat = vec2(0.1059, 0.8408);
-  float hang = clamp((uv.y - 0.6955) / (seat.y - 0.6955), 0.0, 1.0);
+  vec2 at = (uv - vec2(${(SWING.x - SWING.width / 2).toFixed(5)}, ${(SWING.base - SWING_HEIGHT).toFixed(5)})) / vec2(${SWING.width.toFixed(5)}, ${SWING_HEIGHT.toFixed(5)});
+  float hang = clamp((at.y - 0.14) / 0.62, 0.0, 1.0);
   // The legs of the frame stand close on both sides and must stay still.
-  float side = smoothstep(0.0898, 0.0930, uv.x) * (1.0 - smoothstep(0.1213, 0.1232, uv.x));
-  float below = 1.0 - smoothstep(0.8507, 0.8579, uv.y);
-  return uv - vec2(0.0026 * sin(time * 1.25) * hang * side * below, 0.0);
+  float side = smoothstep(0.30, 0.33, at.x) * (1.0 - smoothstep(0.67, 0.70, at.x));
+  float below = 1.0 - smoothstep(0.84, 0.88, at.y);
+  return uv - vec2(${(SWING.width * 0.017).toFixed(5)} * sin(time * 1.25) * hang * side * below, 0.0);
 }
 `;

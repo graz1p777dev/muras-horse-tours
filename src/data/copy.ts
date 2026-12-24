@@ -1,3 +1,4 @@
+import type { Figure } from "@/components/Heritage";
 import type { Localized } from "@/types";
 
 const l = (en: string, ru: string): Localized => ({ en, ru });
@@ -9,9 +10,11 @@ export const copy = {
   },
   header: {
     skip: l("Skip to tours", "Перейти к турам"),
+    skipToContent: l("Skip to content", "Перейти к содержанию"),
     menu: l("Menu", "Меню"),
     close: l("Close", "Закрыть"),
     language: l("Language", "Язык"),
+    dark: l("Dark theme", "Тёмная тема"),
     book: l("WhatsApp", "WhatsApp"),
   },
   hero: {
@@ -40,17 +43,18 @@ export const copy = {
     title: l("Choose where you sleep", "Выберите, где ночевать"),
     hint: l("Tap a yurt", "Нажмите на юрту"),
     pan: l("Drag sideways to look around", "Проведите вбок, чтобы осмотреться"),
-    yurt: l("Yurt", "Юрта"),
-    clayHouse: l("Clay house", "Глиняный дом"),
-    guests: l("Guests", "Гостей"),
-    beds: l("Beds", "Кроватей"),
+    yurt: l("Yurt by the lake", "Юрта у озера"),
+    places: l("Sleeping places", "Спальных мест"),
+    rooms: l("Rooms", "Комнат"),
+    sample: l("Places and amenities are sample values until the family confirms them.", "Места и удобства указаны для примера, пока семья их не подтвердит."),
+    onRequest: l("Price on request", "Цена по запросу"),
     meals: l("Meals", "Питание"),
     amenities: l("Included", "Включено"),
     book: l("Book on WhatsApp", "Забронировать в WhatsApp"),
     explore: l("Look closer", "Рассмотреть ближе"),
     leaveExplore: l("Back to the camp", "Вернуться к лагерю"),
     close: l("Close", "Закрыть"),
-    category: l("Each marker is a type of stay, not a fixed room.", "Каждая метка — тип жилья, а не конкретный номер."),
+    category: l("Three kinds of yurt, twenty in the camp.", "Три вида юрт, всего в лагере двадцать."),
   },
   photos: {
     photo: l("Photo", "Фото"),
@@ -58,24 +62,30 @@ export const copy = {
     next: l("Next photo", "Следующее фото"),
     enlarge: l("Enlarge", "Увеличить"),
     close: l("Close", "Закрыть"),
-    demo: l("Demo photos, to be replaced with real ones", "Демо-фото, будут заменены настоящими"),
+    demo: l("Sample photos, to be replaced with our own", "Фото для примера, скоро заменим своими"),
   },
   tours: {
     title: l("Horse riding tours", "Конные туры"),
     intro: l(
-      "Four ways to reach the lake. Every ride is arranged directly with the family.",
-      "Четыре способа добраться до озера. Каждую поездку вы согласуете напрямую с семьёй.",
+      "Three journeys on horseback. Choose the one that suits you, and we will agree the dates and the details in a message.",
+      "Три путешествия верхом. Выберите своё, а даты и детали согласуем в переписке.",
     ),
-    duration: l("Duration", "Длительность"),
-    route: l("Route", "Маршрут"),
-    capacity: l("Group", "Группа"),
-    demoPrice: l("demo price", "демо-цена"),
-    book: l("Book on WhatsApp", "Забронировать в WhatsApp"),
+    onRequest: l("Price on request", "Цена по запросу"),
+    onRequestNote: l("It depends on whether you join a group or ride privately.", "Зависит от того, едете вы в группе или индивидуально."),
+    /** {tour} is replaced with the name of the tour. */
+    message: l("Hello! I would like to know more about this tour: {tour}.", "Здравствуйте! Расскажите, пожалуйста, подробнее о туре: {tour}."),
+    book: l("Write on WhatsApp", "Написать в WhatsApp"),
   },
   reviews: {
     title: l("From the saddle", "Из седла"),
     intro: l("Days on the pasture and evenings by the stove.", "Дни на джайлоо и вечера у печи."),
-    demo: l("Demo content", "Демо-контент"),
+    turn: l("Turn over", "Перевернуть"),
+    turnBack: l("Back to the photo", "Вернуться к фото"),
+    wordsTitle: l("Guests' words", "Слова гостей"),
+    empty: l(
+      "There is nothing here yet, and we would rather leave it empty than make something up. Our guests' words appear only after their stay and with their permission.",
+      "Пока здесь пусто, и мы не станем ничего придумывать. Слова гостей появляются только после поездки и с их разрешения.",
+    ),
     links: l("Read more reviews", "Больше отзывов"),
   },
   about: {
@@ -85,6 +95,10 @@ export const copy = {
       "«Мурас» по-кыргызски — наследие. Так зовут и нашу белую лошадь.",
     ),
     paragraphs: [
+      l(
+        "Heritage is what parents hand down to their children: how to saddle a horse, how to put up a yurt, how to welcome a guest. We are a Kyrgyz family, and this is the life we would like to share with you.",
+        "Наследие родители передают детям: как оседлать коня, как поставить юрту, как встретить гостя. Мы кыргызская семья, и этой жизнью нам хочется поделиться с вами.",
+      ),
       l(
         "Here a horse is not an attraction. It is how you reach the summer pasture, how you visit a neighbour, how a child learns patience.",
         "Здесь лошадь — не аттракцион. На ней едут на летнее пастбище, к соседям в гости, на ней ребёнок учится терпению.",
@@ -98,6 +112,49 @@ export const copy = {
         "А потом мы седлаем лошадей, и остальное делает Сон-Куль.",
       ),
     ],
+    valuesTitle: l("What we hold dear", "Чем мы дорожим"),
+    values: [
+      {
+        sign: "family",
+        title: l("Family", "Семья"),
+        text: l(
+          "The house, the yurts and the horses are the work of one family. You come to stay with people, and that is how we try to receive you.",
+          "Домом, юртами и лошадьми занимается одна семья. Вы приезжаете в гости к людям, так мы и стараемся вас встречать.",
+        ),
+      },
+      {
+        sign: "horse",
+        title: l("Horses", "Лошади"),
+        text: l(
+          "A horse feels when its rider is calm. So we begin without hurry and give the two of you time to get used to each other.",
+          "Лошадь чувствует, когда всадник спокоен. Поэтому мы начинаем без спешки и даём вам время привыкнуть друг к другу.",
+        ),
+      },
+      {
+        sign: "sun",
+        title: l("Hospitality", "Гостеприимство"),
+        text: l(
+          "In a Kyrgyz home the guest is given the tör, the place of honour opposite the door. The best of the table goes there too.",
+          "В кыргызском доме гостя сажают на төр, почётное место напротив входа. Туда же ставят и лучшее угощение.",
+        ),
+      },
+      {
+        sign: "yurt",
+        title: l("The yurt", "Юрта"),
+        text: l(
+          "A home of wood and felt that travels with its people. Its crown, the tunduk, is on the flag of Kyrgyzstan.",
+          "Дом из дерева и войлока, который кочует вместе с людьми. Его венец, тундук, изображён на флаге Кыргызстана.",
+        ),
+      },
+      {
+        sign: "ibex",
+        title: l("Mountains", "Горы"),
+        text: l(
+          "People carved ibex like this one on the rocks of Kyrgyzstan long before us. In the mountains we are guests too, and we try to behave like it.",
+          "Таких козерогов люди высекали на скалах Кыргызстана задолго до нас. В горах мы тоже гости и стараемся об этом помнить.",
+        ),
+      },
+    ] as { sign: Figure; title: Localized; text: Localized }[],
   },
   location: {
     title: l("Where to find us", "Где нас найти"),

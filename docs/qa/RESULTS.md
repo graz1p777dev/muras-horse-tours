@@ -1,4 +1,23 @@
-# Test results, 23 December 2026 (final refinement V5)
+# Test results, 24 December 2026 (redesign)
+
+Production build, Google Chrome (headless), local server; phones only as Chrome's emulation.
+
+| Check | Result |
+| --- | --- |
+| Unit tests, types, lint | 63 passed, clean |
+| `/scroll` and `/guesthouse` at 1440, 820, 390 and 360 px, both themes, EN and RU (six combinations) | No sideways overflow, no errors |
+| Each of the 20 yurts opens its kind (family, shared, group), three screen sizes | 20 of 20 on each |
+| Cards, close-up, keyboard, menu, language, form, WhatsApp text, touch | All passed |
+| Tour galleries: arrows change the photo, no enlarging, same size; saddle card turns over | Passed, desktop and phone |
+| Film: start, pause, continue, skip, menu link, stop at the camp | Passed |
+| Film and the camp with the ribbon of flags, 1440 px | 60 fps, no dropped frames |
+| Sound: loads only after a click, on and off, silent below the journey | Passed |
+| Reduced motion | Still version with the new camp, no errors |
+| Film files | 22 MB (HEVC), 20 MB (desktop), 9 MB (phone); plays while it loads |
+
+Not tested: Safari, Firefox, a real iPhone or Android phone, a slow network.
+
+## Earlier: 23 December 2026 (final refinement V5)
 
 Production build, Google Chrome (headless), local server. Phone checks use Chrome's phone emulation (390 x 844 and 844 x 390, touch).
 

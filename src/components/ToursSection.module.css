@@ -1,6 +1,10 @@
+/* `clip`, not `hidden`: the drawings are cut by the edge and the photos can still stay in view. */
 .section {
-  background-color: var(--brown-950);
-  color: var(--ivory);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: var(--paper);
+  color: var(--ink);
   padding-block: var(--section);
   scroll-margin-top: 4rem;
 }
@@ -12,172 +16,319 @@
 }
 
 .header {
-  max-width: 44rem;
-  margin-bottom: clamp(3rem, 7vw, 5.5rem);
+  max-width: 40rem;
+  margin-bottom: clamp(4rem, 13vw, 12rem);
 }
 
 .title {
   font-size: var(--text-title);
-  color: var(--ivory);
 }
 
 .intro {
   margin-top: 1.25rem;
   font-size: var(--text-lg);
   line-height: 1.5;
-  color: color-mix(in srgb, var(--cream) 86%, transparent);
+  color: var(--ink-2);
 }
 
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(3.5rem, 8vw, 6.5rem);
+/* ---------- one tour ---------- */
+
+.divider {
+  margin-block: clamp(4rem, 9vw, 8rem);
 }
 
 .row {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  padding-top: clamp(2.5rem, 5vw, 4rem);
-  border-top: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent);
-  scroll-margin-top: 5.5rem;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  scroll-margin-top: 6.5rem;
 }
 
-.rowReverse {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-}
-
-.rowReverse .media {
-  order: 2;
-}
-
-.rowReverse .content {
-  order: 1;
-}
-
+/* The photos stay beside the programme while it is being read. */
 .media {
-  overflow: hidden;
-  border-radius: var(--radius);
-  background-color: var(--brown-900);
+  position: sticky;
+  top: 6.5rem;
 }
 
-.enlarge {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: zoom-in;
-}
-
-.enlarge:focus-visible {
-  outline-offset: -4px;
-}
-
-.photo {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+.note {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
 }
 
 .content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  display: grid;
+  text-wrap: pretty;
+  gap: clamp(2rem, 3.2vw, 2.75rem);
 }
 
 .name {
-  font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.75rem);
-  color: var(--ivory);
+  font-size: clamp(2rem, 1.4rem + 1.9vw, 3.1rem);
+  text-wrap: balance;
+}
+
+.duration {
+  margin-top: 0.6rem;
+  font-size: var(--text-lg);
+  color: var(--accent);
 }
 
 .summary {
+  margin-top: 1.1rem;
   font-size: var(--text-lg);
   line-height: 1.5;
-  color: color-mix(in srgb, var(--ivory) 88%, transparent);
+  color: var(--ink-2);
 }
 
-.details {
+/* ---------- the programme ---------- */
+
+.days {
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  position: relative;
   display: grid;
-  gap: 0.75rem;
-  padding-block: 1.25rem;
-  border-top: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent);
+  grid-template-columns: 6rem minmax(0, 1fr);
+  column-gap: 3rem;
 }
 
-.detailRow {
+/* The path from day to day, with a stop at each. */
+.day::before,
+.day::after {
+  content: "";
+  position: absolute;
+  left: 7.5rem;
+}
+
+.day::before {
+  top: 1.05rem;
+  bottom: -0.35rem;
+  width: 1px;
+  background: var(--line);
+}
+
+.day:last-child::before {
+  display: none;
+}
+
+.day::after {
+  top: 0.55rem;
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.dayLabel {
+  line-height: 1.45rem;
+  padding-top: 0.15rem;
+  text-align: right;
+  color: var(--accent);
+}
+
+.dayBody {
+  padding-bottom: 2rem;
+  color: var(--ink-2);
+}
+
+.day:last-child .dayBody {
+  padding-bottom: 0;
+}
+
+.dayTitle {
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1.75rem;
+  color: var(--ink);
+}
+
+.points {
   display: grid;
-  grid-template-columns: minmax(6.5rem, 8.5rem) minmax(0, 1fr);
-  gap: 0.75rem 1.25rem;
-  align-items: baseline;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.5rem;
+  margin-top: 0.6rem;
+  padding: 0;
+  list-style: none;
 }
 
-.term {
-  font-size: var(--text-sm);
-  color: color-mix(in srgb, var(--cream) 72%, transparent);
+.points li {
+  position: relative;
+  padding-left: 1.1rem;
+  line-height: 1.45;
 }
 
-.value {
-  font-size: var(--text-base);
-  color: var(--ivory);
+.points li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 0.55rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* ---------- facts, price ---------- */
+
+.facts {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  column-gap: 3rem;
+}
+
+.fact dt {
+  text-align: right;
+  color: var(--ink-2);
 }
 
 .footer {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 1.25rem 2rem;
+  gap: 1.5rem 2rem;
+  padding-top: clamp(1.75rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--line);
 }
 
-.priceBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+.prices {
+  flex: 1 1 15rem;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
 }
 
-.priceLine {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem;
+.priceLabel {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
 }
 
 .amount {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.4rem + 1.1vw, 2.25rem);
-  font-weight: 400;
-  line-height: 1;
-  color: var(--gold);
+  font-size: clamp(1.65rem, 1.4rem + 0.8vw, 2.1rem);
+  line-height: 1.1;
 }
 
 .unit {
   font-size: var(--text-sm);
-  color: color-mix(in srgb, var(--cream) 82%, transparent);
+  line-height: 1.5;
+  color: var(--ink-2);
 }
 
-.demo {
-  font-size: var(--text-sm);
-  font-style: italic;
-  color: color-mix(in srgb, var(--cream) 76%, transparent);
+/* ---------- rock drawings ---------- */
+
+/* The hunt runs in from under the heading and out over the right edge. */
+.hunt {
+  top: clamp(9rem, 15vw, 15rem);
+  right: -9vw;
+  width: 84vw;
 }
 
-@media (max-width: 860px) {
-  .row,
-  .rowReverse {
+.rider {
+  right: calc(-1 * var(--gutter) - 7rem);
+  bottom: 22%;
+  width: 34rem;
+}
+
+.caravan {
+  left: calc(50% - 50vw - 9vw);
+  bottom: -7rem;
+  width: 84vw;
+}
+
+.deer {
+  right: calc(-1 * var(--gutter) - 4rem);
+  top: -2rem;
+  width: 30rem;
+}
+
+.ibex {
+  left: calc(-1 * var(--gutter) - 5rem);
+  bottom: -9rem;
+  width: 20rem;
+}
+
+@media (max-width: 900px) {
+  .row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
+    gap: 2.25rem;
   }
 
-  .rowReverse .media,
-  .rowReverse .content {
-    order: 0;
+  .media {
+    position: static;
   }
 
-  .detailRow {
-    grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
-    gap: 0.5rem 1rem;
+  .ibex {
+    display: none;
+  }
+
+  .hunt {
+    top: 7rem;
+    right: -30vw;
+    width: 130vw;
+  }
+
+  .rider {
+    width: 24rem;
+  }
+
+  .caravan {
+    left: calc(-1 * var(--gutter) - 20vw);
+    bottom: -3.25rem;
+    width: 150vw;
+  }
+
+  .deer {
+    top: auto;
+    bottom: -3rem;
+    width: 20rem;
+  }
+}
+
+/* On a phone the label stands above its day and the path runs along the left edge. */
+@media (max-width: 560px) {
+  .day {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 1.75rem;
+  }
+
+  .day::before,
+  .day::after {
+    left: 4px;
+  }
+
+  .dayLabel {
+    text-align: left;
+  }
+
+  .dayTitle {
+    margin-top: 0.15rem;
+  }
+
+  .fact {
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+
+  .fact dt {
+    text-align: left;
+  }
+
+  .points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer :global(.button) {
+    width: 100%;
   }
 }

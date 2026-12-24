@@ -1,23 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import { copy } from "@/data/copy";
-import { photos, reviews } from "@/data/reviews";
+import { reviews } from "@/data/reviews";
 import { site } from "@/data/site";
-import { PhotoViewer } from "@/interaction/PhotoViewer";
 import { useLanguage } from "@/lib/language";
+import { SaddleSection } from "./SaddleSection";
 import styles from "./ReviewsSection.module.css";
 
-const FRAMES = [
-  { className: styles.frameLead, sizes: "(max-width: 760px) 100vw, 42vw" },
-  { className: styles.frameMiddle, sizes: "(max-width: 760px) 50vw, 28vw" },
-  { className: styles.frameEnd, sizes: "(max-width: 760px) 50vw, 33vw" },
-];
+const published = reviews.filter((review) => review.published);
 
 export function ReviewsSection() {
   const { t } = useLanguage();
-  const [photo, setPhoto] = useState<number | null>(null);
 
   return (
     <section id="reviews" className={styles.section} aria-labelledby="reviews-heading">
@@ -29,70 +23,48 @@ export function ReviewsSection() {
           <p className={styles.intro}>{t(copy.reviews.intro)}</p>
         </header>
 
-        <div className={styles.gallery}>
-          {photos.map((item, index) => (
-            <div key={item.src} className={FRAMES[index].className} data-reveal="image">
-              <button type="button" className={styles.enlarge} data-cursor={t(copy.photos.enlarge)} onClick={() => setPhoto(index)}>
-                <Image src={item.src} alt={t(item.alt)} width={item.width} height={item.height} sizes={FRAMES[index].sizes} className={styles.photo} />
-                <span className="visually-hidden">{t(copy.photos.enlarge)}</span>
-              </button>
-            </div>
-          ))}
-        </div>
+        <SaddleSection />
 
-        <p className={`${styles.demo} ${styles.galleryNote}`}>{t(copy.photos.demo)}</p>
+        <div className={styles.words} data-reveal="text">
+          <h3 className={styles.wordsTitle}>{t(copy.reviews.wordsTitle)}</h3>
 
-        <div className={styles.quotes} data-reveal="text">
-          {reviews.map((review, index) => (
-            <figure
-              key={review.id}
-              className={`${styles.quoteItem} ${index % 2 === 1 ? styles.quoteOffset : ""}`}
-            >
-              <blockquote className={styles.quoteText}>
-                <p>{t(review.quote)}</p>
-              </blockquote>
-
-              <figcaption className={styles.caption}>
-                <div className={styles.authorGroup}>
-                  <span className={styles.author}>{t(review.author)}</span>
-                  {review.source ? (
-                    <a
-                      href={review.source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.sourceLink}
-                    >
-                      {review.source.label}
-                    </a>
-                  ) : null}
-                </div>
-                {review.demo ? <span className={styles.demo}>{t(copy.reviews.demo)}</span> : null}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {site.reviewLinks.length > 0 ? (
-          <div className={styles.linksBlock} data-reveal="text">
-            <h3 className={styles.linksHeading}>{t(copy.reviews.links)}</h3>
-            <ul className={styles.linksList}>
-              {site.reviewLinks.map((link) => (
-                <li key={link.url}>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.platformLink}
-                  >
-                    {link.label}
-                  </a>
-                </li>
+          {published.length === 0 ? (
+            <p className={styles.empty}>{t(copy.reviews.empty)}</p>
+          ) : (
+            <div className={styles.quotes}>
+              {published.map((review) => (
+                <figure key={review.id}>
+                  <blockquote className={styles.quote}>
+                    <p>{t(review.text)}</p>
+                  </blockquote>
+                  <figcaption className={styles.caption}>
+                    {review.photo && <Image src={review.photo} alt="" width={56} height={56} className={styles.face} />}
+                    <span>
+                      {review.name}, {t(review.country)}
+                    </span>
+                    {review.source && (
+                      <a href={review.source.url} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                        {review.source.label}
+                      </a>
+                    )}
+                  </figcaption>
+                </figure>
               ))}
-            </ul>
-          </div>
-        ) : null}
+            </div>
+          )}
+
+          {site.reviewLinks.length > 0 && (
+            <p className={styles.links}>
+              {t(copy.reviews.links)}:
+              {site.reviewLinks.map((link) => (
+                <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                  {link.label}
+                </a>
+              ))}
+            </p>
+          )}
+        </div>
       </div>
-      <PhotoViewer photos={photos} start={photo} onClose={() => setPhoto(null)} />
     </section>
   );
 }

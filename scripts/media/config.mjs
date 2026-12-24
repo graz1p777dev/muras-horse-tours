@@ -36,8 +36,8 @@ export const ENCODE_CONCURRENCY = 6;
 
 /** @type {{ desktop: DesktopProfile; mobile: MobileProfile }} */
 export const DEFAULTS = {
-  desktop: { width: 1600, quality: 40 },
-  mobile: { width: 1120, quality: 38, frameStep: 2 },
+  desktop: { width: 1920, quality: 46 },
+  mobile: { width: 1280, quality: 42, frameStep: 2 },
 };
 
 /** @type {readonly SceneConfig[]} */
@@ -46,22 +46,22 @@ export const SCENES = [
     id: "muras-horse",
     maxFrames: 258,
     poster: "first",
-    stillWidth: 3072,
-    desktop: { width: 1600, quality: 40 },
+    stillWidth: 3840,
+    desktop: { ...DEFAULTS.desktop },
     mobile: { ...DEFAULTS.mobile },
   },
   {
     id: "eye-to-map",
     maxFrames: 294,
     poster: "first",
-    desktop: { width: 1600, quality: 40 },
+    desktop: { ...DEFAULTS.desktop },
     mobile: { ...DEFAULTS.mobile },
   },
   {
     id: "song-kol",
     maxFrames: 220,
     poster: "last",
-    desktop: { width: 1600, quality: 40 },
+    desktop: { ...DEFAULTS.desktop },
     mobile: { ...DEFAULTS.mobile },
   },
 ];

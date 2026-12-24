@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { SequenceId } from "@/types";
 import { copy } from "@/data/copy";
+import { FlagRibbon } from "@/environment/FlagRibbon";
 import { HotspotLayer } from "@/interaction/HotspotLayer";
 import { useLanguage } from "@/lib/language";
 import { coverFit } from "./coverFit";
@@ -42,6 +43,7 @@ export function StaticJourney({ onOpen }: { onOpen: (id: string) => void }) {
       <section id="camp" ref={campRef} className={styles.still}>
         <Still id="song-kol" alt={t(copy.journey.songKol)} />
         <div className={styles.campTitle} data-active="true">
+          <FlagRibbon active />
           <h2>{t(copy.camp.title)}</h2>
           <p>{t(copy.camp.hint)}</p>
         </div>

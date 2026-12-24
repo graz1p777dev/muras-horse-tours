@@ -13,7 +13,7 @@
   gap: 0.35rem;
   color: var(--ivory);
   text-decoration: none;
-  background: rgb(23 16 11 / 0.66);
+  background: rgb(20 21 23 / 0.66);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-radius: var(--radius);

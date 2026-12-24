@@ -1,7 +1,7 @@
 {
   "id": "eye-to-map",
-  "width": 1600,
-  "height": 900,
+  "width": 1920,
+  "height": 1080,
   "fps": 40.093,
   "sourceFps": 60,
   "frameCount": 294,
@@ -302,12 +302,12 @@
     "frame_000293.avif",
     "frame_000294.avif"
   ],
-  "totalBytes": 9863588,
+  "totalBytes": 15705566,
   "placeholder": false,
   "poster": "/media/posters/eye-to-map.webp",
   "mobile": {
-    "width": 1120,
-    "height": 630,
+    "width": 1280,
+    "height": 720,
     "fps": 20.046,
     "frameCount": 148,
     "basePath": "/media/generated/eye-to-map/mobile",
@@ -461,6 +461,6 @@
       "frame_000147.avif",
       "frame_000148.avif"
     ],
-    "totalBytes": 2707271
+    "totalBytes": 3939438
   }
 }

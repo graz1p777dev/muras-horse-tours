@@ -3,6 +3,7 @@ import { Forum, Golos_Text } from "next/font/google";
 import { copy } from "@/data/copy";
 import { site } from "@/data/site";
 import { LanguageProvider } from "@/lib/language";
+import { THEME_SCRIPT } from "@/lib/themeScript";
 import "@/styles/globals.css";
 
 const forum = Forum({
@@ -37,12 +38,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#17100b",
+  themeColor: "#141517",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${forum.variable} ${golos.variable}`}>
+    <html lang="en" className={`${forum.variable} ${golos.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <LanguageProvider>{children}</LanguageProvider>
       </body>

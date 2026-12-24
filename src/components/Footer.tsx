@@ -5,14 +5,14 @@ import { navigation, site } from "@/data/site";
 import { useLanguage } from "@/lib/language";
 import styles from "./Footer.module.css";
 
-export function Footer() {
+export function Footer({ base = "" }: { base?: "" | "/" }) {
   const { t } = useLanguage();
 
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <a href="#hero" className={styles.wordmark}>
+          <a href={`${base}#hero`} className={styles.wordmark}>
             MURAS
           </a>
           <p className={styles.line}>{t(copy.footer.line)}</p>
@@ -25,7 +25,7 @@ export function Footer() {
 
         <nav className={styles.nav} aria-label={t(copy.header.menu)}>
           {navigation.map((item) => (
-            <a key={item.id} href={`#${item.id}`} className={styles.navLink}>
+            <a key={item.id} href={item.page ?? `${base}#${item.id}`} className={styles.navLink}>
               {t(item.label)}
             </a>
           ))}

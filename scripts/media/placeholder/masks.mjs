@@ -1,6 +1,6 @@
 /**
  * Region masks that let the stand-in stills move by themselves (src/cinematic/ambient.ts).
- * song-kol: R sky, G water, B grass.   muras-horse: R mane, G body, B grass.
+ * song-kol: R sky, G water, B grass.   muras-horse: B grass; the horse stands still.
  */
 import path from "node:path";
 import { mkdir } from "node:fs/promises";
@@ -30,12 +30,6 @@ const polygon = (points) => (ctx) => {
   ctx.closePath();
   ctx.fill();
 };
-const ellipse = (x, y, rx, ry, angle = 0) => (ctx) => {
-  ctx.beginPath();
-  ctx.ellipse(x, y, rx, ry, angle, 0, Math.PI * 2);
-  ctx.fill();
-};
-
 /** Green to yellow vegetation; leaves out white felt, coats and clay. */
 async function vegetation(name, from) {
   const image = await loadImage(path.join(root, "media/stills", `${name}.jpg`));
@@ -85,7 +79,7 @@ await write(
 );
 await write(
   "muras-horse",
-  shape((c) => { ellipse(925, 205, 52, 125, -0.35)(c); ellipse(860, 95, 45, 38)(c); }, 16),
-  shape(ellipse(1090, 430, 120, 120), 45),
+  shape(() => {}, 0),
+  shape(() => {}, 0),
   await vegetation("hero", 330),
 );

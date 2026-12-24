@@ -19,7 +19,7 @@ The map and the camp are not filmed. `npm run media:compose` draws them from the
 
 ### Export recommendations
 
-- **Aspect ratio:** 16:9 landscape (`1920x1080` or higher; the pipeline downscales to 1600px wide for desktop and 1120px wide for mobile, and never upscales smaller sources).
+- **Aspect ratio:** 16:9 landscape (`1920x1080` or higher; the pipeline downscales to 1920px wide for desktop and 1280px wide for mobile, and never upscales smaller sources).
 - **Duration:** 5–10 seconds per clip. Longer clips are automatically downsampled to stay within `maxFrames`; shorter clips keep their native frame rate.
 - **Framing:** One continuous camera movement per clip with no hard cuts.
 - **Format:** H.264 `.mp4` (or `.mov` / `.webm`), standard SDR colour. Rotation metadata is handled automatically by `ffmpeg`.
@@ -69,9 +69,9 @@ For each scene `<id>`:
 Edit `scripts/media/config.mjs`:
 
 - `maxFrames`: `258` for `muras-horse`, `294` for `eye-to-map`, `220` for `song-kol`. Output frame rate is `min(sourceFps, maxFrames / duration)`.
-- `desktop`: `{ width: 1600, quality: 40 }`
+- `desktop`: `{ width: 1920, quality: 46 }`
 - `stillWidth`: `3072` (`muras-horse`). The poster frame, where the scene stands still, is stored at this width so it stays sharp on large screens.
-- `mobile`: `{ width: 1120, quality: 38, frameStep: 2 }`
+- `mobile`: `{ width: 1280, quality: 42, frameStep: 2 }`
 - `POSTER_QUALITY`: `80`
 
 ### One-off CLI or environment overrides
@@ -94,7 +94,7 @@ MEDIA_QUALITY=65 MEDIA_MAX_FRAMES=100 npm run media:prepare
 
 `src/data/camp.ts` lists the twenty yurts: middle, ground line and width, as shares of the picture. `npm run media:camp` draws `media/stills/camp.jpg` from that list and the site puts a click area on each of them, so the two always agree. `yurts` in `src/data/accommodations.ts` shares them between the types of stay; the first number carries the visible name. A stay without `yurts` (the clay house) appears only in the list under the camp.
 
-If a photograph replaces the drawn camp, measure its yurts into `src/data/camp.ts` (in shares of the picture, never in browser pixels), then move the poles and the swing in `src/cinematic/flags.ts` and the masks in `scripts/media/placeholder/masks.mjs`.
+If a photograph replaces the drawn camp, measure its yurts into `src/data/camp.ts` (in shares of the picture, never in browser pixels), then move the poles and the things in the middle (gazebo, swing, carpets, fireplace) in `src/cinematic/flags.ts` and the masks in `scripts/media/placeholder/masks.mjs`.
 
 ---
 
@@ -147,7 +147,7 @@ After replacing a clip, run in this order: `npm run media:smooth`, `npm run medi
 | `eye-to-map` | 440 | The rest of the way into the eye, the paint, `map-country.jpg`, `map-lake.jpg` |
 | `song-kol` | 330 | `camp.jpg` as an ink drawing, then in colour, with flags and swing |
 
-- The camp picture is built by `npm run media:camp` from `meadow.jpg`, three yurts, the swing and the places in `src/data/camp.ts`.
+- The camp picture is built by `npm run media:camp` from `meadow.jpg`, three yurts, the gazebo, the swing, the carpets, the fireplace and the places in `src/data/camp.ts` and `src/cinematic/flags.ts`.
 - The outline of the country is the Natural Earth border (`studio/border.json`, public domain). Mountains, rivers and the shape of Song-Kol on the closer sheet are drawn by hand and are not for navigation.
 - The flags are listed in `src/cinematic/flags.ts` (`FLAG_ORDER`), their pictures come from the `flag-icons` package through `node scripts/media/flags.mjs`. The same shader draws them in the film and on the page, so they keep waving when the film ends. After changing them, run `media:compose song-kol`, `media:prepare`, `media:film`.
 - On a narrow screen the camera steps back at the map (`whole` in `timeline.ts`) so that the whole country is visible.

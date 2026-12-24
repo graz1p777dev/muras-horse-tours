@@ -22,61 +22,36 @@ const tunduk: Photo = {
   src: "/media/images/yurt-tunduk.webp", width: 1200, height: 900,
   alt: l("The tunduk, the round opening at the top of a yurt, seen from inside", "Тундук, круглый свод юрты, вид изнутри"),
 };
-const clay: Photo = {
-  src: "/media/images/clay-house.webp", width: 1200, height: 900,
-  alt: l("A small clay house with a wooden door", "Небольшой глиняный дом с деревянной дверью"),
-};
 
 const amenities = {
   stove: l("Stove", "Печь"),
   bedding: l("Wool blankets and linen", "Шерстяные одеяла и бельё"),
   washroom: l("Shared washroom", "Общая ванная"),
-  lakeView: l("Lake view", "Вид на озеро"),
   power: l("Evening electricity", "Электричество вечером"),
 };
 const meals = l("Breakfast included, lunch and dinner on request", "Завтрак включён, обед и ужин по запросу");
-const perNight = l("per person, per night", "с человека за ночь");
-const price = (amount: number) => ({ amount, currency: "USD" as const, unit: perNight, demo: true });
 
 /**
- * Demo content: capacities, amenities, meals and prices need the owner's confirmation.
- * How the yurts of the picture are shared between the types is a placeholder too.
+ * Three kinds of yurt; each one of the camp picture belongs to a kind.
+ * Places, rooms, amenities and meals are samples until the family confirms them.
  */
 export const accommodations: Accommodation[] = [
   {
-    id: "family-yurt", name: l("Family yurt", "Семейная юрта"), type: "yurt", yurts: [3, 2, 1, 0],
-    description: l("The widest circle, with room for children and grandparents under one roof.", "Самый широкий круг: под одной крышей хватит места и детям, и бабушке с дедушкой."),
-    capacity: 6, beds: 6, amenities: [amenities.stove, amenities.bedding, amenities.washroom], meals, price: price(25),
+    id: "family-yurt", name: l("Family yurt", "Семейная юрта"), yurts: [3, 0, 1, 2, 4, 5],
+    description: l("One roof for parents, children and grandparents. The door closes and the yurt is yours.", "Одна крыша для родителей, детей и бабушки с дедушкой. Дверь закрывается, и юрта только ваша."),
+    places: 6, rooms: 1, amenities: [amenities.stove, amenities.bedding, amenities.washroom], meals,
     photos: [camp, interior, beds, tunduk], bookingCategory: "family-yurt",
   },
   {
-    id: "shared-yurt", name: l("Shared yurt", "Общая юрта"), type: "yurt", yurts: [6, 7, 5, 4],
+    id: "shared-yurt", name: l("Shared yurt", "Общая юрта"), yurts: [10, 6, 7, 8, 9, 11, 12, 13],
     description: l("A bed among fellow riders, tea on the table and stories until the stove goes quiet.", "Кровать рядом с другими всадниками, чай на столе и истории, пока не догорит печь."),
-    capacity: 5, beds: 5, amenities: [amenities.stove, amenities.bedding, amenities.washroom], meals, price: price(18),
+    places: 5, rooms: 1, amenities: [amenities.stove, amenities.bedding, amenities.washroom], meals,
     photos: [beds, interior, tunduk, evening], bookingCategory: "shared-yurt",
   },
   {
-    id: "couple-yurt", name: l("Yurt for two", "Юрта для двоих"), type: "yurt", yurts: [9, 10, 8, 11],
-    description: l("A yurt to yourselves in the middle of camp, nearest to the water.", "Юрта только для вас, в центре лагеря, ближе всех к воде."),
-    capacity: 2, beds: 1, amenities: [amenities.stove, amenities.bedding, amenities.lakeView], meals, price: price(35),
-    photos: [evening, interior, tunduk], bookingCategory: "couple-yurt",
-  },
-  {
-    id: "group-yurt", name: l("Group yurt", "Юрта для группы"), type: "yurt", yurts: [13, 12, 14, 15],
-    description: l("For a riding party that wants to stay together.", "Для компании, которая хочет держаться вместе."),
-    capacity: 8, beds: 8, amenities: [amenities.stove, amenities.bedding, amenities.power], meals, price: price(16),
-    photos: [interior, beds, tunduk, camp], bookingCategory: "group-yurt",
-  },
-  {
-    id: "triple-yurt", name: l("Yurt for three", "Юрта для троих"), type: "yurt", yurts: [16, 17, 18, 19],
-    description: l("A small yurt at the edge of camp, next to the flags.", "Небольшая юрта на краю лагеря, рядом с флагами."),
-    capacity: 3, beds: 3, amenities: [amenities.stove, amenities.bedding, amenities.washroom], meals, price: price(22),
-    photos: [camp, beds, tunduk, evening], bookingCategory: "triple-yurt",
-  },
-  {
-    id: "clay-house", name: l("Clay house", "Глиняный дом"), type: "clay-house",
-    description: l("Thick earthen walls that stay cool at noon and warm at night.", "Толстые глиняные стены: прохладно в полдень, тепло ночью."),
-    capacity: 4, beds: 3, amenities: [amenities.stove, amenities.bedding, amenities.power], meals, price: price(30),
-    photos: [clay], bookingCategory: "clay-house",
+    id: "group-yurt", name: l("Group yurt", "Юрта для группы"), yurts: [16, 14, 15, 17, 18, 19],
+    description: l("For a riding party that wants to stay together, from dinner to the first cup of tea.", "Для компании, которая хочет держаться вместе: от ужина до первой чашки чая."),
+    places: 8, rooms: 1, amenities: [amenities.stove, amenities.bedding, amenities.power], meals,
+    photos: [interior, beds, evening, camp], bookingCategory: "group-yurt",
   },
 ];

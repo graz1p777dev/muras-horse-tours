@@ -1,23 +1,30 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
+import { Fragment } from "react";
 import { WhatsAppLink } from "@/booking/WhatsAppLink";
 import { copy } from "@/data/copy";
-import { services } from "@/data/site";
 import { tours } from "@/data/tours";
-import { PhotoViewer } from "@/interaction/PhotoViewer";
+import { PhotoSlider } from "@/interaction/PhotoSlider";
 import { useLanguage } from "@/lib/language";
+import { Ornament, RockDrawing } from "./Heritage";
 import styles from "./ToursSection.module.css";
 
-const photos = tours.map((tour) => tour.photo);
+/** The rock drawings behind each tour, in the order of the tours. */
+const DRAWINGS = [
+  <RockDrawing key="rider" name="rider" className={styles.rider} />,
+  <RockDrawing key="caravan" name="caravan" className={styles.caravan} />,
+  <Fragment key="deer">
+    <RockDrawing name="deer" className={styles.deer} />
+    <RockDrawing name="ibex" className={styles.ibex} />
+  </Fragment>,
+];
 
 export function ToursSection() {
   const { t } = useLanguage();
-  const [photo, setPhoto] = useState<number | null>(null);
 
   return (
     <section id="tours" className={styles.section} aria-labelledby="tours-heading">
+      <RockDrawing name="hunt" className={styles.hunt} />
       <div className={styles.inner}>
         <header className={styles.header} data-reveal="text">
           <h2 id="tours-heading" className={styles.title}>
@@ -26,81 +33,85 @@ export function ToursSection() {
           <p className={styles.intro}>{t(copy.tours.intro)}</p>
         </header>
 
-        <div className={styles.list}>
-          {tours.map((tour, index) => {
-            const serviceEntry = services.find((item) => item.id === tour.service);
-            const tourName = t(tour.name);
-            const baseMessage = serviceEntry ? t(serviceEntry.message) : "";
-            const message = baseMessage ? `${baseMessage} — ${tourName}` : tourName;
-            const amount = tour.price.currency === "USD" ? `$${tour.price.amount}` : `${tour.price.amount} ${tour.price.currency}`;
+        {tours.map((tour, index) => (
+          <Fragment key={tour.id}>
+            {index > 0 && <Ornament className={styles.divider} />}
+            <article id={`tour-${tour.id}`} className={styles.row} aria-labelledby={`tour-${tour.id}-name`}>
+              {DRAWINGS[index]}
+              <div className={styles.media}>
+                <PhotoSlider photos={tour.photos} sizes="(max-width: 900px) 100vw, 50vw" />
+                <p className={styles.note}>{t(copy.photos.demo)}</p>
+              </div>
 
-            return (
-              <article
-                key={tour.id}
-                id={`tour-${tour.id}`}
-                className={`${styles.row} ${index % 2 === 1 ? styles.rowReverse : ""}`}
-              >
-                <div className={styles.media} data-reveal="image">
-                  <button type="button" className={styles.enlarge} data-cursor={t(copy.photos.enlarge)} onClick={() => setPhoto(index)}>
-                    <Image
-                      src={tour.photo.src}
-                      alt={t(tour.photo.alt)}
-                      width={tour.photo.width}
-                      height={tour.photo.height}
-                      sizes="(max-width: 860px) 100vw, 52vw"
-                      className={styles.photo}
-                    />
-                    <span className="visually-hidden">{t(copy.photos.enlarge)}</span>
-                  </button>
-                </div>
-
-                <div className={styles.content} data-reveal="text">
-                  <h3 className={styles.name}>{tourName}</h3>
+              <div className={styles.content}>
+                <header data-reveal="text">
+                  <h3 id={`tour-${tour.id}-name`} className={styles.name}>
+                    {t(tour.name)}
+                  </h3>
+                  <p className={styles.duration}>{t(tour.duration)}</p>
                   <p className={styles.summary}>{t(tour.summary)}</p>
+                </header>
 
-                  <dl className={styles.details}>
-                    <div className={styles.detailRow}>
-                      <dt className={styles.term}>{t(copy.tours.duration)}</dt>
-                      <dd className={styles.value}>{t(tour.duration)}</dd>
-                    </div>
-                    <div className={styles.detailRow}>
-                      <dt className={styles.term}>{t(copy.tours.route)}</dt>
-                      <dd className={styles.value}>{t(tour.route)}</dd>
-                    </div>
-                    <div className={styles.detailRow}>
-                      <dt className={styles.term}>{t(copy.tours.capacity)}</dt>
-                      <dd className={styles.value}>{t(tour.capacity)}</dd>
-                    </div>
-                  </dl>
+                {tour.days && (
+                  <ol className={styles.days}>
+                    {tour.days.map((day) => (
+                      <li key={day.label.en} className={styles.day} data-reveal="text">
+                        <p className={styles.dayLabel}>{t(day.label)}</p>
+                        <div className={styles.dayBody}>
+                          <h4 className={styles.dayTitle}>{t(day.title)}</h4>
+                          <p>{t(day.text)}</p>
+                          {day.points && (
+                            <ul className={styles.points}>
+                              {day.points.map((point) => (
+                                <li key={point.en}>{t(point)}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                )}
 
-                  <div className={styles.footer}>
-                    <div className={styles.priceBlock}>
-                      <div className={styles.priceLine}>
-                        <span className={styles.amount}>{amount}</span>
-                        <span className={styles.unit}>{t(tour.price.unit)}</span>
-                      </div>
-                      {tour.price.demo ? (
-                        <span className={styles.demo}>{t(copy.tours.demoPrice)}</span>
-                      ) : null}
+                <dl className={styles.facts} data-reveal="text">
+                  {tour.facts.map((fact) => (
+                    <div key={fact.term.en} className={styles.fact}>
+                      <dt>{t(fact.term)}</dt>
+                      <dd>{t(fact.value)}</dd>
                     </div>
+                  ))}
+                </dl>
 
-                    <WhatsAppLink
-                      service={tour.service}
-                      message={message}
-                      source={`tour-${tour.id}`}
-                      className="button"
-                    >
-                      {t(copy.tours.book)}
-                    </WhatsAppLink>
-                  </div>
+                <div className={styles.footer} data-reveal="text">
+                  {tour.prices.length > 0 ? (
+                    <ul className={styles.prices}>
+                      {tour.prices.map(({ label, price }) => (
+                        <li key={label?.en ?? tour.id}>
+                          {label && <span className={styles.priceLabel}>{t(label)}</span>}
+                          <span className={styles.amount}>${price.amount}</span> <span className={styles.unit}>{t(price.unit)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div className={styles.prices}>
+                      <p className={styles.amount}>{t(copy.tours.onRequest)}</p>
+                      <p className={styles.unit}>{t(copy.tours.onRequestNote)}</p>
+                    </div>
+                  )}
+                  <WhatsAppLink
+                    service={tour.service}
+                    message={t(copy.tours.message).replace("{tour}", t(tour.name))}
+                    source={`tour-${tour.id}`}
+                    className="button"
+                  >
+                    {t(copy.tours.book)}
+                  </WhatsAppLink>
                 </div>
-              </article>
-            );
-          })}
-        </div>
-        <p className={styles.demo}>{t(copy.photos.demo)}</p>
+              </div>
+            </article>
+          </Fragment>
+        ))}
       </div>
-      <PhotoViewer photos={photos} start={photo} onClose={() => setPhoto(null)} />
     </section>
   );
 }

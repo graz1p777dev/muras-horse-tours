@@ -37,7 +37,7 @@ export interface CoverTransform {
   sourceHeight: number;
 }
 
-export type ServiceId = "horse-tour" | "private-tour" | "group-tour" | "accommodation" | "general";
+export type ServiceId = "horse-tour" | "private-tour" | "accommodation" | "general";
 
 export interface Photo {
   src: string;
@@ -50,8 +50,6 @@ export interface Price {
   amount: number;
   currency: "USD";
   unit: Localized;
-  /** Demo prices must be visibly labelled as demo in the UI. */
-  demo: boolean;
 }
 
 export interface Tour {
@@ -59,33 +57,39 @@ export interface Tour {
   name: Localized;
   summary: Localized;
   duration: Localized;
-  route: Localized;
-  capacity: Localized;
-  price: Price;
-  photo: Photo;
+  /** Facts next to the duration: riding time, group, route. */
+  facts: { term: Localized; value: Localized }[];
+  /** Programme by days, in order. */
+  days?: { label: Localized; title: Localized; text: Localized; points?: Localized[] }[];
+  /** Only prices the family has confirmed. Without any the card says that the price is given on request. */
+  prices: { label?: Localized; price: Price }[];
+  photos: Photo[];
   service: ServiceId;
 }
 
 export interface Accommodation {
   id: string;
   name: Localized;
-  type: "yurt" | "clay-house";
-  /** Its yurts in the camp picture, as numbers in CAMP_YURTS; the first carries the name. Absent for a stay outside the camp. */
-  yurts?: number[];
+  /** Its yurts in the camp picture, as numbers in CAMP_YURTS; the first carries the name. */
+  yurts: number[];
   description: Localized;
-  capacity: number;
-  beds: number;
+  /** Sleeping places and rooms: sample values until the family confirms them. */
+  places: number;
+  rooms: number;
   amenities: Localized[];
   meals: Localized;
-  price: Price;
   photos: Photo[];
   bookingCategory: string;
 }
 
 export interface Review {
   id: string;
-  quote: Localized;
-  author: Localized;
+  name: string;
+  country: Localized;
+  text: Localized;
+  /** Only with the guest's permission. */
+  photo?: string;
   source?: { label: string; url: string };
-  demo: boolean;
+  /** false keeps the review in the file but off the site. */
+  published: boolean;
 }

@@ -12,8 +12,8 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--brown-950);
-  color: var(--ivory);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.6;
@@ -67,7 +67,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -94,21 +94,15 @@ textarea {
 }
 
 .button {
-  background-color: var(--gold);
-  border: 1px solid var(--gold);
-  color: var(--brown-950);
+  background-color: var(--felt);
+  border: 1px solid var(--felt);
+  color: #fff;
 }
 
-.button:hover {
-  background-color: var(--cream);
-  border-color: var(--cream);
-  color: var(--brown-950);
-}
-
+.button:hover,
 .button:active {
-  background-color: var(--gold-deep);
-  border-color: var(--gold-deep);
-  color: var(--ivory);
+  background-color: var(--felt-deep);
+  border-color: var(--felt-deep);
 }
 
 .button-quiet {

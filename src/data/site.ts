@@ -13,13 +13,20 @@ export const site = {
   lake: { lat: 41.84, lng: 75.13 },
   /** Set when the owner supplies real coordinates. */
   guestHouse: null as { lat: number; lng: number } | null,
+  /**
+   * Pages of the guest house on booking sites, in the order of the buttons. An empty url shows the
+   * button as "coming soon"; add Airbnb and others as further lines.
+   */
+  bookingSites: [{ name: "Booking.com", url: "" }],
   /** Review platform profiles. Empty until the owner supplies them. */
   reviewLinks: [] as { label: string; url: string }[],
 };
 
-export const navigation: { id: SectionId; label: Localized }[] = [
+/** `page` opens a page of its own; the others are places on the main page. */
+export const navigation: { id: SectionId | "guesthouse"; page?: string; label: Localized }[] = [
   { id: "tours", label: { en: "Tours", ru: "Туры" } },
-  { id: "camp", label: { en: "Stay", ru: "Жильё" } },
+  { id: "camp", label: { en: "Yurts", ru: "Юрты" } },
+  { id: "guesthouse", page: "/guesthouse", label: { en: "Guesthouse", ru: "Гестхаус" } },
   { id: "reviews", label: { en: "Guests", ru: "Гости" } },
   { id: "about", label: { en: "Who we are", ru: "Кто мы" } },
   { id: "contact", label: { en: "Contact", ru: "Контакты" } },
@@ -35,11 +42,6 @@ export const services: { id: ServiceId; label: Localized; message: Localized }[]
     id: "private-tour",
     label: { en: "Private tour", ru: "Индивидуальный тур" },
     message: { en: "Hello! I would like to arrange a private tour.", ru: "Здравствуйте! Хочу организовать индивидуальный тур." },
-  },
-  {
-    id: "group-tour",
-    label: { en: "Group tour", ru: "Групповой тур" },
-    message: { en: "Hello! I would like to book a group tour.", ru: "Здравствуйте! Хочу забронировать групповой тур." },
   },
   {
     id: "accommodation",

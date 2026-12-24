@@ -62,7 +62,7 @@
   margin-left: -4.5px;
   border-radius: 50%;
   border: 2px solid var(--gold);
-  background: var(--brown-950);
+  background: var(--night);
   pointer-events: none;
 }
 
@@ -85,10 +85,6 @@
   --stem: 10px;
 }
 
-.marker[data-tier="high"] {
-  --stem: 48px;
-}
-
 .label {
   position: absolute;
   left: 50%;
@@ -97,7 +93,7 @@
   padding: 0.34rem 0.65rem;
   border-radius: var(--radius);
   border: 1px solid color-mix(in srgb, var(--gold) 52%, transparent);
-  background: color-mix(in srgb, var(--brown-950) 84%, transparent);
+  background: color-mix(in srgb, var(--night) 84%, transparent);
   color: var(--ivory);
   font-family: var(--font-body);
   font-size: var(--text-sm);
@@ -114,7 +110,7 @@
 .marker:hover .label,
 .marker:focus-visible .label {
   border-color: var(--gold);
-  background: color-mix(in srgb, var(--brown-950) 96%, transparent);
+  background: color-mix(in srgb, var(--night) 96%, transparent);
 }
 
 .marker:focus-visible {
@@ -178,10 +174,6 @@
 @media (max-height: 480px) {
   .marker {
     --stem: 2px;
-  }
-
-  .marker[data-tier="high"] {
-    --stem: 26px;
   }
 
   .label {

@@ -5,11 +5,13 @@ import { WhatsAppLink } from "@/booking/WhatsAppLink";
 import { copy } from "@/data/copy";
 import { navigation } from "@/data/site";
 import { useLanguage } from "@/lib/language";
+import { ThemeButton } from "./ThemeButton";
 import styles from "./Header.module.css";
 
-export function Header() {
+/** `base` is empty on the main page; other pages pass "/", so that the links lead back to it. */
+export function Header({ base = "" }: { base?: "" | "/" }) {
   const { lang, setLang, t } = useLanguage();
-  const [solid, setSolid] = useState(false);
+  const [solid, setSolid] = useState(base !== "");
   const [menuOpen, setMenuOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -38,19 +40,19 @@ export function Header() {
 
   return (
     <>
-      <a href="#tours" className={styles.skip}>
-        {t(copy.header.skip)}
+      <a href={base ? "#main" : "#tours"} className={styles.skip}>
+        {t(base ? copy.header.skipToContent : copy.header.skip)}
       </a>
 
       <header className={`${styles.header} ${solid ? styles.solid : ""}`}>
         <div className={styles.inner}>
-          <a href="#hero" className={styles.wordmark}>
+          <a href={`${base}#hero`} className={styles.wordmark}>
             MURAS
           </a>
 
           <nav className={styles.nav} aria-label={t(copy.header.menu)}>
             {navigation.map((item) => (
-              <a key={item.id} href={`#${item.id}`} className={styles.navLink}>
+              <a key={item.id} href={item.page ?? `${base}#${item.id}`} className={styles.navLink}>
                 {t(item.label)}
               </a>
             ))}
@@ -79,6 +81,8 @@ export function Header() {
               </button>
             </div>
 
+            <ThemeButton />
+
             <WhatsAppLink service="general" source="header" className={`button ${styles.whatsapp}`}>
               {t(copy.header.book)}
             </WhatsAppLink>
@@ -104,7 +108,7 @@ export function Header() {
         onClose={() => setMenuOpen(false)}
       >
         <div className={styles.dialogTop}>
-          <a href="#hero" className={styles.wordmark} onClick={closeMenu}>
+          <a href={`${base}#hero`} className={styles.wordmark} onClick={closeMenu}>
             MURAS
           </a>
           <button type="button" className={styles.closeButton} onClick={closeMenu}>
@@ -115,7 +119,7 @@ export function Header() {
         <div className={styles.dialogBody}>
           <nav className={styles.dialogNav} aria-label={t(copy.header.menu)}>
             {navigation.map((item) => (
-              <a key={item.id} href={`#${item.id}`} className={styles.dialogLink} onClick={closeMenu}>
+              <a key={item.id} href={item.page ?? `${base}#${item.id}`} className={styles.dialogLink} onClick={closeMenu}>
                 {t(item.label)}
               </a>
             ))}
@@ -143,6 +147,8 @@ export function Header() {
                 RU
               </button>
             </div>
+
+            <ThemeButton />
 
             <WhatsAppLink service="general" source="header-menu" className="button">
               {t(copy.header.book)}

@@ -1,0 +1,38 @@
+.whatsapp,
+.site,
+.pending {
+  min-height: 52px;
+  padding-inline: 1.75rem;
+}
+
+.site {
+  color: var(--ink);
+}
+
+/* A place kept for a button: no hover, no pointer, dashed instead of solid. */
+.pending {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  border: 1px dashed color-mix(in srgb, var(--ink-2) 55%, transparent);
+  border-radius: var(--radius);
+  background-color: var(--paper);
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+
+.name {
+  font-weight: 500;
+}
+
+@media (max-width: 560px) {
+  .whatsapp,
+  .site,
+  .pending {
+    width: 100%;
+    min-height: 48px;
+    padding-inline: 1rem;
+  }
+}

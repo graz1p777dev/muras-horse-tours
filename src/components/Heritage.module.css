@@ -1,0 +1,41 @@
+.drawing,
+.sign,
+.ornament span {
+  display: block;
+  background: currentColor;
+  -webkit-mask: var(--mask) center / contain no-repeat;
+  mask: var(--mask) center / contain no-repeat;
+}
+
+.drawing {
+  position: absolute;
+  z-index: -1;
+  color: var(--rock);
+  opacity: var(--drawing);
+  pointer-events: none;
+}
+
+.sign {
+  height: 3.5rem;
+  color: var(--rock);
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--accent);
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.ornament span {
+  flex: none;
+  width: 5.5rem;
+}

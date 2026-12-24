@@ -13,8 +13,6 @@ const DOUBLE_CLICK_DELAY_MS = 220;
 const NARROW_VIEWPORT_PX = 700;
 const SCREEN_MARGIN_PX = 64;
 const MIN_HEIGHT_PX = 44;
-/** Every other name is lifted to a second tier so they never collide. */
-const HIGH_TIER_IDS = new Set(["shared-yurt", "group-yurt"]);
 
 export function HotspotLayer({
   fit,
@@ -115,7 +113,7 @@ export function HotspotLayer({
       inert={!active && !covered}
     >
       {accommodations.flatMap((item, group) =>
-        (item.yurts ?? []).map((yurt, place) => {
+        item.yurts.map((yurt, place) => {
           const { x, base, width } = CAMP_YURTS[yurt];
           const scale = fit.sourceWidth * fit.scale;
           const { left, top } = project({ x, y: base }, fit);
@@ -133,7 +131,6 @@ export function HotspotLayer({
               className={styles.marker}
               data-yurt={yurt}
               data-named={named}
-              data-tier={HIGH_TIER_IDS.has(item.id) ? "high" : "low"}
               data-label-hidden={narrow && !onScreen}
               data-cursor={t(copy.camp.open)}
               // One stop per type for the keyboard; the other yurts of a type open the same card.

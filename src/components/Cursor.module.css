@@ -46,14 +46,14 @@
   margin: -3px;
   border-radius: 50%;
   background: var(--ivory);
-  box-shadow: 0 0 0 1px rgb(23 16 11 / 0.45);
+  box-shadow: 0 0 0 1px rgb(20 21 23 / 0.45);
   transition: scale 260ms var(--ease);
 }
 
 .label {
   position: absolute;
   translate: -50% -50%;
-  color: var(--brown-950);
+  color: var(--night);
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;

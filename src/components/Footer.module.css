@@ -1,7 +1,7 @@
 .footer {
-  background-color: var(--brown-900);
-  color: var(--ivory);
-  border-top: 1px solid color-mix(in srgb, var(--ivory) 14%, transparent);
+  background-color: var(--paper-2);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
   padding-block: clamp(3rem, 6vw, 4.5rem);
 }
 
@@ -32,17 +32,17 @@
   font-size: 1.75rem;
   font-weight: 400;
   letter-spacing: 0.12em;
-  color: var(--ivory);
+  color: var(--ink);
   text-decoration: none;
 }
 
 .wordmark:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .line {
   font-size: var(--text-sm);
-  color: color-mix(in srgb, var(--cream) 82%, transparent);
+  color: var(--ink-2);
 }
 
 .email {
@@ -51,12 +51,12 @@
   min-height: 44px;
   width: fit-content;
   font-size: var(--text-sm);
-  color: var(--gold);
+  color: var(--accent);
   text-underline-offset: 0.25em;
 }
 
 .email:hover {
-  color: var(--ivory);
+  color: var(--ink);
 }
 
 .nav {
@@ -71,11 +71,11 @@
   align-items: center;
   min-height: 44px;
   font-size: var(--text-sm);
-  color: color-mix(in srgb, var(--ivory) 86%, transparent);
+  color: var(--ink-2);
   text-decoration: none;
   transition: color 180ms var(--ease);
 }
 
 .navLink:hover {
-  color: var(--gold);
+  color: var(--accent);
 }

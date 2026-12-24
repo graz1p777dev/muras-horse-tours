@@ -1,6 +1,6 @@
 .strip {
-  background: var(--brown-950);
-  border-top: 1px solid color-mix(in srgb, var(--gold) 18%, transparent);
+  background: var(--paper);
+  border-top: 1px solid var(--line);
   padding-block: 1.5rem 2rem;
 }
 
@@ -13,7 +13,7 @@
   padding: 0 var(--gutter) 0.35rem;
   list-style: none;
   scrollbar-width: thin;
-  scrollbar-color: var(--brown-700) transparent;
+  scrollbar-color: var(--line) transparent;
 }
 
 .listItem {
@@ -28,10 +28,10 @@
   min-height: 44px;
   width: clamp(244px, 72vw, 290px);
   padding: 0.55rem 0.75rem 0.55rem 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--brown-900);
-  color: var(--ivory);
+  background: var(--paper-2);
+  color: var(--ink);
   text-align: left;
   cursor: pointer;
   transition:
@@ -40,8 +40,8 @@
 }
 
 .card:hover {
-  border-color: var(--gold);
-  background: color-mix(in srgb, var(--brown-700) 36%, var(--brown-900));
+  border-color: var(--accent);
+  background: var(--paper);
 }
 
 .thumbWrap {
@@ -50,7 +50,7 @@
   height: 72px;
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--brown-950);
+  background: var(--paper);
 }
 
 .thumb {
@@ -71,27 +71,13 @@
   font-weight: 400;
   font-size: 1.25rem;
   line-height: 1.1;
-  color: var(--ivory);
+  color: var(--ink);
 }
 
 .meta {
   font-size: var(--text-sm);
-  color: var(--cream);
+  color: var(--ink-2);
   opacity: 0.86;
-}
-
-.price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem;
-  font-size: var(--text-sm);
-  color: var(--ivory);
-}
-
-.demo {
-  color: var(--gold);
-  font-size: 0.8125rem;
 }
 
 /* Wide landscape screens show the whole camp, so every marker is already in view. */

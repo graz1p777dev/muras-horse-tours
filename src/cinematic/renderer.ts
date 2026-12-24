@@ -85,12 +85,7 @@ void main() {
   if (mode > 0 && ambient > 0.0) {
     vec3 m = texture(mask, uv).rgb, l = c;
     if (mode == 1) {
-      float w = 0.6 + 0.4 * sin(time * 0.6);
-      vec2 d = vec2(0.0);
-      d += m.r * vec2(sin(time * 1.7 + uv.y * 30.0) + 0.5 * sin(time * 2.9 + uv.y * 61.0 + uv.x * 22.0), 0.35 * sin(time * 2.1 + uv.x * 44.0)) * 0.0030 * w;
-      float breath = sin(time * 1.15);
-      d += m.g * (uv - vec2(0.81, 0.57)) * -0.018 * breath;
-      l = frame(uv + d);
+      // The horse stands quite still, only the grass around it moves.
       l = grass(uv, l, m.b, 1.3);
     } else {
       l = mix(l, drift(uv, vec2(0.030, 0.0025), 0.035), m.r);

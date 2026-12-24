@@ -9,7 +9,7 @@
   - [ ] No blank/black edges around the canvas at any aspect ratio.
   - [ ] Sequence transitions from hero to gallop, gallop to eye, eye to paint, and map to Song-Kol play continuously without jumping backwards.
   - [ ] At `#camp`, the final frame holds steady and every accommodation hotspot stays aligned with its yurt on window resize.
-- [ ] Click each of the twenty yurts to open the detail dialog; verify photos, capacity, beds, meals, amenities, price (with demo label when `price.demo` is true) and WhatsApp booking link.
+- [ ] Click each of the twenty yurts to open the detail dialog; verify photos, sleeping places, rooms, meals, amenities, the note that they are samples, and the WhatsApp booking link.
 - [ ] Test every header navigation link (`#tours`, `#camp`, `#reviews`, `#about`, `#contact`) and confirm smooth scroll lands on the intended section without hiding headings behind the header.
 - [ ] Toggle language between **EN** and **RU**:
   - [ ] All visible copy switches immediately with no untranslated remnants or layout clipping.
@@ -82,7 +82,7 @@
 
 ## 7. Demo Disclosures & Pre-Launch Content Check
 
-- [ ] Every tour and accommodation with `price.demo: true` visibly displays the localized demo price label.
+- [ ] No price is shown except $120 per day for the private tour; everything else says that the price is on request.
 - [ ] Placeholder reviews with `demo: true` visibly display the localized demo content label.
 - [ ] Temporary/placeholder media displays the localized temporary visuals notice until replaced with final footage.
 - [ ] Location section clearly states the map shows Song-Kol lake while `site.guestHouse` is `null`.

@@ -1,7 +1,7 @@
 {
   "id": "muras-horse",
-  "width": 1600,
-  "height": 900,
+  "width": 1920,
+  "height": 1080,
   "fps": 40.104,
   "sourceFps": 60,
   "frameCount": 258,
@@ -266,12 +266,12 @@
     "frame_000257.avif",
     "frame_000258.avif"
   ],
-  "totalBytes": 12185236,
+  "totalBytes": 19473911,
   "placeholder": false,
   "poster": "/media/posters/muras-horse.webp",
   "mobile": {
-    "width": 1120,
-    "height": 630,
+    "width": 1280,
+    "height": 720,
     "fps": 20.052,
     "frameCount": 130,
     "basePath": "/media/generated/muras-horse/mobile",
@@ -407,6 +407,6 @@
       "frame_000129.avif",
       "frame_000130.avif"
     ],
-    "totalBytes": 3088785
+    "totalBytes": 4687366
   }
 }

@@ -1,6 +1,6 @@
 # MURAS Horse Tours
 
-Two addresses: `/` plays the journey as a video up to the yurts, `/scroll` moves it with scrolling. One continuous page: the white horse Muras, a gallop into its eye, a map of Kyrgyzstan, Song-Kol, the yurt camp, then tours, guests, the story, the map and contact.
+Two addresses: `/` plays the journey as a video up to the yurts, `/scroll` moves it with scrolling. `/guesthouse` is the page of the guest house. The journey is one continuous page: the white horse Muras, a gallop into its eye, a map of Kyrgyzstan, Song-Kol, the yurt camp, then tours, guests, the story, the map and contact.
 
 Next.js, React, TypeScript, WebGL image sequences (Canvas 2D fallback), GSAP ScrollTrigger, Lenis. No 3D library.
 
@@ -22,7 +22,10 @@ npm run dev
 | `npm run media:prepare [scene]` | Video to AVIF frames, posters and manifests |
 | `npm run media:film` | The clips joined into the video for the main address |
 | `node scripts/media/prepare-sound.mjs` | Hoofbeats, nature, arrow and komuz music for the journey |
-| `npm run media:camp` | Builds the camp picture from the meadow, the yurts and the swing in `media/stills` |
+| `npm run media:camp` | Builds the camp picture from the meadow, the yurts, the gazebo, the swing, the carpets and the fireplace in `media/stills` |
+| `node scripts/media/cutouts.mjs` | Cuts the gazebo, swing, carpets and fireplace out of their white background |
+| `node scripts/media/ribbon.mjs` | Sews the ribbon of flags behind the choice of yurts; edit the list of countries in it |
+| `node scripts/media/heritage.mjs` | Turns `media/heritage` into the rock drawings and ornaments |
 | `npm run media:masks` | Marks where wind and water move in the first and last pictures |
 | `npm run media:photos` | `media/photos/*.jpg` to `public/media/images/*.webp` |
 
@@ -58,9 +61,11 @@ The page is static. On Vercel: import the repository, set the two variables abov
 
 - WhatsApp number, and an email if one should be shown
 - Real footage of Muras (clips above) and a real 16:9 picture of the camp
-- Real photographs: tours, each type of yurt, clay house, guests. All current pictures are AI-generated stand-ins
-- Confirmed tours: length, route, group size, price
-- Confirmed stays: capacity, beds, amenities, meals, price
+- Real photographs: tours, each type of yurt, guest house, guests. All current pictures are AI-generated stand-ins
+- Prices of the Bukanade and the two-day tour, joined and private (the private tour is $120 per day)
+- Confirmed yurts and rooms: places, rooms, amenities, meals, price
+- The Booking.com link of the guest house (`bookingSites` in `src/data/site.ts`)
+- The logo, to replace the word MURAS in `src/components/Header.tsx`
 - Real Kyrgyz music with permission to use it, if the generated komuz piece should be replaced
 - Which countries' flags to fly (now Kazakhstan, Germany, France, South Korea next to the Kyrgyz one)
 - Genuine reviews and links to review platforms

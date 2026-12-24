@@ -10,7 +10,7 @@
   aspect-ratio: 4 / 3;
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--brown-950);
+  background: var(--paper-2);
 }
 
 .track {
@@ -65,7 +65,7 @@
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
   border-radius: 50%;
-  background: rgb(23 16 11 / 0.62);
+  background: rgb(20 21 23 / 0.62);
   color: var(--ivory);
   translate: 0 -50%;
   cursor: pointer;
@@ -84,13 +84,18 @@
 }
 
 .arrow:hover {
-  background: var(--brown-950);
+  background: var(--night);
   border-color: var(--gold);
 }
 
 .arrow[aria-disabled="true"] {
   opacity: 0;
   pointer-events: none;
+}
+
+/* The last arrow pressed from the keyboard keeps its focus, so it stays visible. */
+.arrow[aria-disabled="true"]:focus-visible {
+  opacity: 0.5;
 }
 
 .below {
@@ -107,6 +112,7 @@
 }
 
 .mark {
+  color: var(--ink-2);
   position: relative;
   width: 34px;
   height: 32px;
@@ -120,18 +126,18 @@
   content: "";
   position: absolute;
   inset: 15px 4px;
-  background: color-mix(in srgb, var(--cream) 34%, transparent);
+  background: color-mix(in srgb, currentColor 30%, transparent);
   transition: background-color 400ms var(--ease);
 }
 
 .mark[aria-current="true"]::before {
-  background: var(--gold);
+  background: var(--accent);
 }
 
 .count {
   margin-left: auto;
   font-size: var(--text-sm);
-  color: var(--cream);
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
 
@@ -165,6 +171,15 @@
 
 .slider[data-large="true"] .count {
   margin-left: 0.75rem;
+}
+
+/* The full screen is dark in both themes. */
+.slider[data-large="true"] :is(.mark, .count) {
+  color: var(--cream);
+}
+
+.slider[data-large="true"] .mark[aria-current="true"]::before {
+  background: var(--gold);
 }
 
 /* On an upright phone the arrows stand under the photo, out of the way of a swipe. */

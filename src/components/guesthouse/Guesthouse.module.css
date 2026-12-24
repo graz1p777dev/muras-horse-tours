@@ -1,0 +1,448 @@
+/* ---------- the lattice ---------- */
+
+/* Each place sets its own box and `--fade`, the gradient that lets the lattice disappear. */
+.kerege {
+  position: absolute;
+  z-index: -1;
+  background: var(--rock);
+  opacity: calc(var(--drawing) * 1.6);
+  -webkit-mask:
+    url("./kerege.svg") var(--at, 50% 0) / var(--size, 1600px) auto no-repeat,
+    var(--fade);
+  -webkit-mask-composite: source-in;
+  mask:
+    url("./kerege.svg") var(--at, 50% 0) / var(--size, 1600px) auto no-repeat,
+    var(--fade);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* ---------- shared ---------- */
+
+.hero,
+.rooms,
+.booking {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.roomsInner,
+.day,
+.stays,
+.conditions,
+.bookingInner,
+.ornament {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.title {
+  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.9rem);
+  text-wrap: balance;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 31rem;
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+.copy .title {
+  margin-bottom: 0.5rem;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.note {
+  max-width: 34rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- opening ---------- */
+
+.hero {
+  padding-top: 64px;
+}
+
+.heroFigure {
+  margin-left: clamp(0px, 13vw, 15rem);
+}
+
+.heroPhoto {
+  width: 100%;
+  height: clamp(17rem, calc(100svh - 25.5rem), 46rem);
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.heroFigure .note {
+  max-width: none;
+  margin-top: 0.75rem;
+  padding-inline: 0 var(--gutter);
+}
+
+.heroCopy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 3.5svh, 2.5rem) var(--gutter) 2rem;
+}
+
+.heroTitle {
+  font-size: clamp(2.6rem, 1.4rem + 4.2vw, 5.4rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.heroSide {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.lead {
+  max-width: 36rem;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.keregeHero {
+  --size: 1150px;
+  --at: 0 0;
+  --fade: linear-gradient(to bottom, #000 40%, transparent);
+  top: 84px;
+  left: 0;
+  width: 13vw;
+  height: clamp(17rem, calc(100svh - 25.5rem), 46rem);
+}
+
+/* ---------- rooms ---------- */
+
+.rooms {
+  padding-block: clamp(6rem, 13vw, 12rem) var(--section);
+}
+
+.roomsInner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: end;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.roomsFigure .note {
+  margin-top: 1rem;
+}
+
+.keregeRooms {
+  --fade: linear-gradient(to bottom, #000 40%, transparent 96%);
+  inset: clamp(2rem, 5vw, 5rem) 0 0;
+}
+
+/* ---------- table and yard ---------- */
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5rem, 11vw, 10rem);
+  padding-block: clamp(2rem, 5vw, 5rem) var(--section);
+}
+
+.table,
+.yard {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.table {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  margin-left: calc(-1 * var(--gutter));
+}
+
+.yard {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  padding-left: 8%;
+}
+
+/* ---------- kinds of stay ---------- */
+
+.ornament {
+  margin-bottom: var(--section);
+}
+
+.stays {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 7vw, 7rem);
+  align-items: start;
+  padding-bottom: var(--section);
+}
+
+.stays .title {
+  grid-column: 1 / -1;
+}
+
+.stayList {
+  padding: 0;
+  list-style: none;
+}
+
+.stay {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.6rem;
+  padding-block: 1.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.stay p {
+  max-width: 34rem;
+}
+
+.stayName {
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+}
+
+.stayPhoto {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 46% 50%;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+
+.textLink:hover {
+  color: var(--ink);
+}
+
+/* ---------- conditions ---------- */
+
+.conditions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(2rem, 7vw, 7rem);
+  padding-bottom: var(--section);
+}
+
+.conditionsHead {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.conditionsHead p {
+  max-width: 28rem;
+  color: var(--ink-2);
+}
+
+.questions {
+  padding: 0;
+  list-style: none;
+}
+
+.questions li,
+.answer {
+  border-bottom: 1px solid var(--line);
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+  padding-block: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.8rem);
+  line-height: 1.15;
+  text-decoration: none;
+  transition: color 280ms var(--ease);
+}
+
+.question svg {
+  flex: none;
+  width: 1.5rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  transition: transform 280ms var(--ease);
+}
+
+.question:hover {
+  color: var(--accent);
+}
+
+.question:hover svg {
+  transform: translateX(6px);
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 0.35rem 1.5rem;
+  align-items: baseline;
+  padding-block: 1.35rem;
+}
+
+.answer dt {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.8rem);
+  line-height: 1.15;
+}
+
+/* ---------- booking ---------- */
+
+.booking {
+  padding-block: clamp(8rem, 15vw, 14rem) var(--section);
+}
+
+.bookingTitle {
+  max-width: 12ch;
+  font-size: var(--text-title);
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.family,
+.sites {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1rem;
+}
+
+.family > p:not(.note) {
+  max-width: 34rem;
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+
+.family .buttons,
+.sites .buttons {
+  margin-top: 0.75rem;
+}
+
+.wayTitle {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+}
+
+.keregeBooking {
+  --at: 50% 0;
+  --fade: linear-gradient(to left, #000 25%, rgb(0 0 0 / 0.45) 70%, rgb(0 0 0 / 0.25));
+  inset: clamp(2rem, 4vw, 4rem) 0 0;
+}
+
+/* Wider than the drawing: enlarge it, so that the wall reaches both edges. */
+@media (min-width: 1600px) {
+  .keregeRooms,
+  .keregeBooking {
+    --size: 100%;
+  }
+}
+
+@media (max-width: 860px) {
+  .kerege {
+    --size: 1050px;
+  }
+
+  /* The block is tall here; a smaller wall would end in the middle of it. */
+  .keregeBooking {
+    --size: 1700px;
+  }
+
+  .heroFigure,
+  .table {
+    margin-left: 0;
+  }
+
+  .heroPhoto {
+    height: clamp(12rem, 38svh, 30rem);
+  }
+
+  .heroFigure .note {
+    padding-left: var(--gutter);
+  }
+
+  .keregeHero {
+    display: none;
+  }
+
+  .heroCopy,
+  .roomsInner,
+  .table,
+  .yard,
+  .stays,
+  .conditions,
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroCopy {
+    gap: 1rem;
+  }
+
+  .yard {
+    padding-left: 0;
+  }
+
+  .copy {
+    max-width: 36rem;
+  }
+
+  .stayPhoto {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 560px) {
+  .heroSide {
+    gap: 1.1rem;
+  }
+
+  .lead {
+    font-size: var(--text-base);
+  }
+
+  .buttons {
+    width: 100%;
+  }
+
+  .answer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
