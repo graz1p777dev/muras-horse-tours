@@ -9,6 +9,8 @@ export const site = {
    */
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
   email: "",
+  /** Hoofbeats, nature and music on the journey. Set to true to bring them back together with their button. */
+  sound: false,
   /** Song-Kol lake itself (public geography). Not the guest house. */
   lake: { lat: 41.84, lng: 75.13 },
   /** Set when the owner supplies real coordinates. */

@@ -7,6 +7,7 @@ import type { CoverTransform, SceneId } from "@/types";
 import { accommodations } from "@/data/accommodations";
 import { CAMP_YURTS } from "@/data/camp";
 import { copy } from "@/data/copy";
+import { site } from "@/data/site";
 import { AccommodationStrip } from "@/environment/AccommodationStrip";
 import { FlagRibbon } from "@/environment/FlagRibbon";
 import { AccommodationDialog } from "@/interaction/AccommodationDialog";
@@ -220,7 +221,7 @@ function CinematicJourney({
         <HeroTitle ready={ready} />
         <TourTeasers />
         {mode === "film" && <FilmButton ready={ready} />}
-        <SoundButton />
+        {site.sound && <SoundButton />}
         {placeholder && !exploring && <p className={styles.standIn}>{t(copy.journey.demoMedia)}</p>}
 
         <div className={styles.reveal}>

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { copy } from "@/data/copy";
+import { site } from "@/data/site";
 import { useLanguage } from "@/lib/language";
 import { film } from "./film";
 import { sound } from "./sound";
@@ -16,7 +17,7 @@ export function FilmButton({ ready }: { ready: boolean }) {
   if (state === "done" || !ready) return null;
   const playing = state === "playing";
   const play = () => {
-    sound.startWithFilm();
+    if (site.sound) sound.startWithFilm();
     film.play();
   };
   return (

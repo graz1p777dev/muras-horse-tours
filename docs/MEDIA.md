@@ -154,6 +154,8 @@ After replacing a clip, run in this order: `npm run media:smooth`, `npm run medi
 
 ## 7. Sound
 
+**Switched off for now** at the owner's request: `sound: false` in `src/data/site.ts`. Set it to `true` to bring back all sounds and the button.
+
 `node scripts/media/prepare-sound.mjs` writes `public/media/sound/*.mp3`. What plays when, and how loud, is in `src/cinematic/sound.ts`, in seconds of the film; both addresses use it.
 
 - **Hoofbeats** are the sound recorded with `media/raw/muras-horse.mp4`. Each hit is tied to its picture, so they also fit when the visitor scrolls. New footage needs new times in `HOOVES`.
