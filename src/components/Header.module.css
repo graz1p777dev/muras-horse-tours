@@ -61,7 +61,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  max-width: 1440px;
+  max-width: 90rem;
   margin-inline: auto;
   padding: 0.625rem var(--gutter);
 }
@@ -264,7 +264,7 @@
   border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1100px) {
   .inner {
     gap: 0.5rem;
   }
@@ -296,5 +296,11 @@
   .langButton {
     min-width: 38px;
     padding: 0 0.25rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .wordmark {
+    font-size: 1rem;
   }
 }

@@ -16,7 +16,7 @@ export interface Palette {
   night: boolean;
 }
 
-/** Rock drawings along the way: middle on the screen, width (shares of the screen width), and where on the way. */
+/** Rock drawings along the way: middle on the screen, width (shares of the screen width, less on a phone held sideways), and where on the way. */
 const DRAWINGS = [
   { name: "sun", ratio: 899 / 930, x: 0.74, width: 0.46, at: 0.72 },
   { name: "rider", ratio: 1000 / 974, x: 0.42, width: 0.74, at: 1.5 },
@@ -149,7 +149,8 @@ export function createArrowScene(canvas: HTMLCanvasElement, onPicture: () => voi
         gl.activeTexture(gl.TEXTURE0);
         for (const { name, ratio, x, width: share, at } of DRAWINGS) {
           const picture = pictures.get(name);
-          const [w, h] = [share * width, (share * width) / ratio];
+          const w = share * Math.min(width, height * 0.75);
+          const h = w / ratio;
           const top = (0.5 + at - flight.way * 0.98) * height - h / 2;
           if (!picture || top > height || top + h < 0) continue;
           gl.bindTexture(gl.TEXTURE_2D, picture);

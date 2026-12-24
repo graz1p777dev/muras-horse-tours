@@ -2,7 +2,7 @@
 .site,
 .pending {
   min-height: 52px;
-  padding-inline: 1.75rem;
+  padding: 0.5rem 1.75rem;
 }
 
 .site {

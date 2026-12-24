@@ -186,5 +186,7 @@ export function ScrollImageSequence({ id, focusAt, focusVersion, hiddenFrom = In
     };
   }, [id, near]);
 
-  return <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />;
+  // Whoever jumps straight to the yurts sees them at once, before the frames have arrived.
+  const poster = near && id === "song-kol" ? { background: `url(/media/posters/${id}.webp) center / cover` } : undefined;
+  return <canvas ref={canvasRef} className={styles.canvas} style={poster} aria-hidden="true" />;
 }

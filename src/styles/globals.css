@@ -8,6 +8,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* On screens larger than Full HD the page grows with the screen. */
+  font-size: max(100%, min(0.8333vw, 1.4815vh));
 }
 
 body {
