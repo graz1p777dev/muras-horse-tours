@@ -36,7 +36,7 @@ Put the videos in `media/raw/` as `muras-horse.mp4` and `eye-to-arrow.mp4`, then
 
 Copy `.env.example` to `.env.local`.
 
-- `NEXT_PUBLIC_WHATSAPP_NUMBER`: owner's number, digits only. While empty, WhatsApp asks the visitor to pick a contact.
+- `NEXT_PUBLIC_WHATSAPP_NUMBER`: owner's number, digits only (set on Vercel, not kept in the code). While empty, WhatsApp asks the visitor to pick a contact.
 - `NEXT_PUBLIC_SITE_URL`: public address for search engines and link previews. Default: the address on Vercel; set it when the site gets its own domain.
 
 ## Where things are
@@ -62,7 +62,7 @@ Titles and descriptions are in `src/data/copy.ts` and `src/data/guesthouse.ts`, 
 
 ## Still needed from the owner
 
-- WhatsApp number, and an email if one should be shown
+- An email, if one should be shown
 - Real footage of Muras (clips above) and a real 16:9 picture of the camp
 - Real photographs of the guest house (outside, a room, the yard), the clay house and the beds in each kind of yurt
 - Consent of the guests who can be recognised in the photos
