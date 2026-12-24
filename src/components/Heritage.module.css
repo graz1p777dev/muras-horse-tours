@@ -37,5 +37,12 @@
 
 .ornament span {
   flex: none;
-  width: 5.5rem;
+  width: 9rem;
+}
+
+.border {
+  height: clamp(2.25rem, 4vw, 3.5rem);
+  background: var(--rock);
+  -webkit-mask: url("/media/heritage/border.webp") 50% 0 / auto 100% repeat-x;
+  mask: url("/media/heritage/border.webp") 50% 0 / auto 100% repeat-x;
 }

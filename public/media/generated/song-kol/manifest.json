@@ -228,7 +228,7 @@
     "frame_000219.avif",
     "frame_000220.avif"
   ],
-  "totalBytes": 16056636,
+  "totalBytes": 15279665,
   "placeholder": false,
   "poster": "/media/posters/song-kol.webp",
   "mobile": {
@@ -350,6 +350,6 @@
       "frame_000110.avif",
       "frame_000111.avif"
     ],
-    "totalBytes": 3874096
+    "totalBytes": 3689882
   }
 }

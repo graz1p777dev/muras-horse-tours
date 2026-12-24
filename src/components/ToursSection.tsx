@@ -12,9 +12,9 @@ import styles from "./ToursSection.module.css";
 /** The rock drawings behind each tour, in the order of the tours. */
 const DRAWINGS = [
   <RockDrawing key="rider" name="rider" className={styles.rider} />,
-  <RockDrawing key="caravan" name="caravan" className={styles.caravan} />,
-  <Fragment key="deer">
-    <RockDrawing name="deer" className={styles.deer} />
+  <RockDrawing key="plough" name="plough" className={styles.plough} />,
+  <Fragment key="wolf">
+    <RockDrawing name="wolf" className={styles.wolf} />
     <RockDrawing name="ibex" className={styles.ibex} />
   </Fragment>,
 ];
@@ -24,7 +24,7 @@ export function ToursSection() {
 
   return (
     <section id="tours" className={styles.section} aria-labelledby="tours-heading">
-      <RockDrawing name="hunt" className={styles.hunt} />
+      <RockDrawing name="scene" className={styles.scene} />
       <div className={styles.inner}>
         <header className={styles.header} data-reveal="text">
           <h2 id="tours-heading" className={styles.title}>
@@ -40,7 +40,6 @@ export function ToursSection() {
               {DRAWINGS[index]}
               <div className={styles.media}>
                 <PhotoSlider photos={tour.photos} sizes="(max-width: 900px) 100vw, 50vw" />
-                <p className={styles.note}>{t(copy.photos.demo)}</p>
               </div>
 
               <div className={styles.content}>
@@ -83,21 +82,21 @@ export function ToursSection() {
                 </dl>
 
                 <div className={styles.footer} data-reveal="text">
-                  {tour.prices.length > 0 ? (
-                    <ul className={styles.prices}>
-                      {tour.prices.map(({ label, price }) => (
-                        <li key={label?.en ?? tour.id}>
-                          {label && <span className={styles.priceLabel}>{t(label)}</span>}
-                          <span className={styles.amount}>${price.amount}</span> <span className={styles.unit}>{t(price.unit)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <div className={styles.prices}>
-                      <p className={styles.amount}>{t(copy.tours.onRequest)}</p>
-                      <p className={styles.unit}>{t(copy.tours.onRequestNote)}</p>
-                    </div>
-                  )}
+                  <ul className={styles.prices}>
+                    {tour.prices.map(({ label, price }) => (
+                      <li key={label?.en ?? tour.id}>
+                        {label && <span className={styles.priceLabel}>{t(label)}</span>}
+                        {price ? (
+                          <>
+                            {price.about && <span className={styles.unit}>{t(copy.tours.about)} </span>}
+                            <span className={styles.amount}>${price.amount}</span> <span className={styles.unit}>{t(price.unit)}</span>
+                          </>
+                        ) : (
+                          t(copy.tours.onRequest)
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                   <WhatsAppLink
                     service={tour.service}
                     message={t(copy.tours.message).replace("{tour}", t(tour.name))}

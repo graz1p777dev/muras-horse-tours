@@ -19,9 +19,9 @@ export const guesthousePhotos = {
     "A room with two beds, a felt carpet on the floor and a window facing the mountains",
     "Комната с двумя кроватями, войлочный ковёр на полу и окно с видом на горы",
   )),
-  table: photo("guesthouse-table", 1200, 900, l(
-    "A table by the window with round bread, tea, honey and jam",
-    "Стол у окна: круглые лепёшки, чай, мёд и варенье",
+  table: photo("house-lunch", 1200, 900, l(
+    "Guests around a long table at lunch in the house",
+    "Гости за длинным столом на обеде в доме",
   )),
   yard: photo("guesthouse-yard", 1200, 900, l(
     "The yard in evening light, saddles resting on a wooden rail",
@@ -34,8 +34,17 @@ export const guesthousePhotos = {
 };
 
 export const guesthouse = {
+  /** The short introduction on the main page. */
+  teaser: {
+    title: l("Our guest house", "Наш гостевой дом"),
+    text: l(
+      "Before the ride and after it you can stay with us: a simple family home, a shared table, bread and tea.",
+      "До похода и после него можно остановиться у нас: простой семейный дом, общий стол, хлеб и чай.",
+    ),
+    button: l("See the guest house", "Посмотреть гостевой дом"),
+  },
   meta: {
-    title: "Guest house | MURAS Horse Tours, Kyrgyzstan",
+    title: "Family Guest House for Song-Kol Riders, Kyrgyzstan | MURAS",
     description: "Stay with a Kyrgyz family before and after the ride to Song-Kol lake. A simple home, bread and tea on the table, horses in the morning.",
   },
   hero: {

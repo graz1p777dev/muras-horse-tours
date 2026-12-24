@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { SequenceId } from "@/types";
-import { AMBIENT, CAMP, campClock } from "./ambient";
+import { AMBIENT, CAMP_STILL, campLife } from "./ambient";
 import { coverFit, type Focus } from "./coverFit";
 import { film, filmTime } from "./film";
 import { master } from "./master";
@@ -52,9 +52,9 @@ export function FilmVideo({ focusAt, onReady }: Props) {
     const small = Math.min(window.innerWidth, window.innerHeight) <= 820;
     const maxDpr = small ? 1.5 : 1.75;
     const abort = new AbortController();
-    const pictures: Partial<Record<"first" | "last" | "flags" | SequenceId, ImageBitmap>> = {};
+    const pictures: Partial<Record<"first" | "last" | SequenceId, ImageBitmap>> = {};
     let masked: SequenceId | null = null;
-    const clock = campClock();
+    const campAt = campLife();
     let ready = false;
     let onScreen = true;
     let raf = 0;
@@ -69,7 +69,7 @@ export function FilmVideo({ focusAt, onReady }: Props) {
         video.currentTime = Math.min(time, video.duration);
       }
 
-      const still = position >= CAMP_START ? (renderer.live && pictures.flags ? pictures.last : undefined) : !playing && time < SEEK_TOLERANCE ? pictures.first : undefined;
+      const still = position >= CAMP_START ? pictures.last : !playing && time < SEEK_TOLERANCE ? pictures.first : undefined;
       const source = still ?? (video.readyState >= 2 ? video : undefined);
       if (!source) return;
 
@@ -81,8 +81,8 @@ export function FilmVideo({ focusAt, onReady }: Props) {
         renderer.setMask(mask);
         masked = id;
       }
-      const life = clock(now, still !== undefined && still === pictures.last);
-      const strength = masked === id ? (life?.ambient ?? ambient.weight(sequencePosition(id, position))) : 0;
+      const life = campAt(now, still !== undefined && still === pictures.last);
+      const strength = masked === id ? (life ?? ambient.weight(sequencePosition(id, position))) : 0;
       const [width, height] = source === video ? [video.videoWidth, video.videoHeight] : [source.width, source.height];
       renderer.draw({
         from: source,
@@ -92,13 +92,12 @@ export function FilmVideo({ focusAt, onReady }: Props) {
         time: now / 1000,
         ambient: strength,
         rush: 0,
-        camp: life?.camp,
       });
       if (!ready) {
         ready = true;
         onReady(false);
       }
-      if (playing || life || strength > 0) schedule();
+      if (playing || life !== null || strength > 0) schedule();
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(draw);
@@ -118,13 +117,12 @@ export function FilmVideo({ focusAt, onReady }: Props) {
     });
     viewer.observe(canvas);
 
-    const files = { first: "/media/film/first.webp", last: CAMP.still, flags: CAMP.flags, "muras-horse": AMBIENT["muras-horse"]!.mask!, "song-kol": AMBIENT["song-kol"]!.mask! };
+    const files = { first: "/media/film/first.webp", last: CAMP_STILL, "muras-horse": AMBIENT["muras-horse"]!.mask!, "song-kol": AMBIENT["song-kol"]!.mask! };
     for (const key of Object.keys(files) as (keyof typeof files)[]) {
       loadPicture(files[key], abort.signal)
         .then((picture) => {
           if (abort.signal.aborted) return picture.close();
           pictures[key] = picture;
-          if (key === "flags") renderer.setFlags(picture);
           schedule();
         })
         .catch((error: unknown) => {

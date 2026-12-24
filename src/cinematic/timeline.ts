@@ -24,12 +24,8 @@ export interface Scene {
 export const SCENES: Scene[] = [
   {
     id: "hero",
-    length: 0.85,
-    // The horse sets off gently: the first steps pass at half the speed of the gallop.
-    clips: [
-      { sequence: "muras-horse", at: [0, 0.45], frames: [0, 0.045] },
-      { sequence: "muras-horse", at: [0.45, 1], frames: [0.045, 0.16] },
-    ],
+    length: 0.35,
+    clips: [{ sequence: "muras-horse", at: [0, 1], frames: [0, 0.16] }],
     portrait: [
       { at: 0, x: 0.665, y: 0.5 },
       { at: 1, x: 0.6, y: 0.5 },
@@ -38,7 +34,7 @@ export const SCENES: Scene[] = [
   {
     // The horse runs up to the camera, which is already on its way to the eye.
     id: "gallop",
-    length: 3.2,
+    length: 1.6,
     clips: [{ sequence: "muras-horse", at: [0, 1], frames: [0.16, 1] }],
     portrait: [
       { at: 0, x: 0.6, y: 0.5 },
@@ -51,13 +47,13 @@ export const SCENES: Scene[] = [
   {
     // Into the eye, until the pupil runs out as paint and covers the screen.
     id: "eye",
-    length: 1.7,
+    length: 0.85,
     clips: [{ sequence: "eye-to-map", at: [0, 1], frames: [0, 0.37] }],
     portrait: [{ at: 0, x: 0.5, y: 0.5 }],
   },
   {
     id: "map",
-    length: 3.2,
+    length: 1.6,
     clips: [{ sequence: "eye-to-map", at: [0, 1], frames: [0.37, 1] }],
     portrait: [
       { at: 0, x: 0.5, y: 0.5 },
@@ -70,14 +66,14 @@ export const SCENES: Scene[] = [
   },
   {
     id: "song-kol",
-    length: 2.6,
+    length: 1.3,
     clips: [{ sequence: "song-kol", at: [0, 1], frames: [0, 1] }],
     portrait: [{ at: 0, x: 0.5, y: 0.5 }],
   },
   {
     // The camera rests on the last frame so the hotspots stay still.
     id: "camp",
-    length: 1.6,
+    length: 1.2,
     clips: [{ sequence: "song-kol", at: [0, 1], frames: [1, 1] }],
     portrait: [{ at: 0, x: 0.5, y: 0.5 }],
   },

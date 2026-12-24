@@ -1,5 +1,4 @@
 import type { SequenceId } from "@/types";
-import { FLAGS_AT_FILM_END } from "./flags";
 
 /**
  * Motion that continues while the visitor is not scrolling. The masks fit media/stills/hero.jpg and
@@ -26,11 +25,11 @@ export const AMBIENT: Partial<Record<SequenceId, Ambient>> = {
   "song-kol": { mode: 2, mask: "/media/masks/song-kol.webp", weight: () => 0 },
 };
 
-/** The camp without its flags, which the shader draws over it, and the cloth for them. */
-export const CAMP = { still: "/media/film/last.webp", flags: "/media/images/flags.webp" };
+/** The camp in full sharpness. */
+export const CAMP_STILL = "/media/film/last.webp";
 
-/** Life of the camp once the camera rests: the cloth goes on from the last frame, wind and water set in gently. */
-export function campClock() {
+/** Life of the camp once the camera rests: wind and water set in gently. Null while it still moves. */
+export function campLife() {
   let arrived = 0;
   return (now: number, resting: boolean) => {
     if (!resting) {
@@ -38,7 +37,6 @@ export function campClock() {
       return null;
     }
     arrived ||= now;
-    const seconds = (now - arrived) / 1000;
-    return { camp: FLAGS_AT_FILM_END + seconds, ambient: ease(seconds / 2) };
+    return ease((now - arrived) / 2000);
   };
 }

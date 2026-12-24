@@ -7,7 +7,7 @@ const OVERLAP = 0.2;
 const CAMP = sceneStart("camp");
 /** The film ends here; at the camp the clock goes on with the scrolling, one second per screen. */
 const FILM_SECONDS = filmTime(CAMP);
-const END = FILM_SECONDS + 1.6;
+const END = FILM_SECONDS + 1.2;
 
 /** Loops and how loud they are at some seconds of the film. */
 export const LOOPS: Record<string, [at: number, gain: number][]> = {
@@ -15,7 +15,6 @@ export const LOOPS: Record<string, [at: number, gain: number][]> = {
   wind: [[0, 0.6], [5.5, 0.7], [7.5, 0.15], [8.6, 0], [13.6, 0], [15, 0.5], [END - 0.8, 0.45], [END, 0]],
   birds: [[0, 0.6], [2, 0.4], [6, 0], [14.5, 0], [17, 0.6], [END - 0.8, 0.6], [END, 0]],
   lake: [[13.8, 0], [15.5, 0.7], [FILM_SECONDS, 0.4], [END - 0.8, 0.35], [END, 0]],
-  flags: [[16.5, 0], [FILM_SECONDS, 0.5], [END - 0.8, 0.5], [END, 0]],
 };
 
 export interface Shot {

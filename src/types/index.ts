@@ -50,6 +50,8 @@ export interface Price {
   amount: number;
   currency: "USD";
   unit: Localized;
+  /** The family gave a round figure, so the page says "about". */
+  about?: boolean;
 }
 
 export interface Tour {
@@ -61,8 +63,8 @@ export interface Tour {
   facts: { term: Localized; value: Localized }[];
   /** Programme by days, in order. */
   days?: { label: Localized; title: Localized; text: Localized; points?: Localized[] }[];
-  /** Only prices the family has confirmed. Without any the card says that the price is given on request. */
-  prices: { label?: Localized; price: Price }[];
+  /** Only prices the family has confirmed. A line without a price is agreed on WhatsApp. */
+  prices: { label?: Localized; price?: Price }[];
   photos: Photo[];
   service: ServiceId;
 }
@@ -70,8 +72,8 @@ export interface Tour {
 export interface Accommodation {
   id: string;
   name: Localized;
-  /** Its yurts in the camp picture, as numbers in CAMP_YURTS; the first carries the name. */
-  yurts: number[];
+  /** The yurt of the camp picture that carries its name, as a number in CAMP_YURTS. */
+  yurt: number;
   description: Localized;
   /** Sleeping places and rooms: sample values until the family confirms them. */
   places: number;

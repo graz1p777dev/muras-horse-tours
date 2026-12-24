@@ -22,23 +22,22 @@ npm run dev
 | `npm run media:prepare [scene]` | Video to AVIF frames, posters and manifests |
 | `npm run media:film` | The clips joined into the video for the main address |
 | `node scripts/media/prepare-sound.mjs` | Hoofbeats, nature, arrow and komuz music for the journey |
-| `npm run media:camp` | Builds the camp picture from the meadow, the yurts, the gazebo, the swing, the carpets and the fireplace in `media/stills` |
-| `node scripts/media/cutouts.mjs` | Cuts the gazebo, swing, carpets and fireplace out of their white background |
+| `npm run media:camp` | Builds the camp picture from the meadow and the yurts in `media/stills` |
 | `node scripts/media/ribbon.mjs` | Sews the ribbon of flags behind the choice of yurts; edit the list of countries in it |
-| `node scripts/media/heritage.mjs` | Turns `media/heritage` into the rock drawings and ornaments |
+| `node scripts/media/heritage.mjs` | Traces the rock drawings and the yurt border from the photographs in `media/heritage` |
 | `npm run media:masks` | Marks where wind and water move in the first and last pictures |
 | `npm run media:photos` | `media/photos/*.jpg` to `public/media/images/*.webp` |
 
 ## Replace the temporary footage
 
-Put the videos in `media/raw/` as `muras-horse.mp4` and `eye-to-arrow.mp4`, then follow "Smooth 60 fps clips" in [docs/MEDIA.md](docs/MEDIA.md). No component changes. Real files win over the stand-ins. The camp is the picture `media/stills/camp.jpg`: after replacing it, re-measure the yurts (`src/data/camp.ts`), the flagpoles and the masks. Details: [docs/MEDIA.md](docs/MEDIA.md).
+Put the videos in `media/raw/` as `muras-horse.mp4` and `eye-to-arrow.mp4`, then follow "Smooth 60 fps clips" in [docs/MEDIA.md](docs/MEDIA.md). No component changes. Real files win over the stand-ins. The camp is the picture `media/stills/camp.jpg`: after replacing it, re-measure the yurts (`src/data/camp.ts`) and the masks. Details: [docs/MEDIA.md](docs/MEDIA.md).
 
 ## Settings
 
 Copy `.env.example` to `.env.local`.
 
 - `NEXT_PUBLIC_WHATSAPP_NUMBER`: owner's number, digits only. While empty, WhatsApp asks the visitor to pick a contact.
-- `NEXT_PUBLIC_SITE_URL`: public address, used for link previews.
+- `NEXT_PUBLIC_SITE_URL`: public address for search engines and link previews. Default: the address on Vercel; set it when the site gets its own domain.
 
 ## Where things are
 
@@ -57,17 +56,21 @@ Analytics events (`whatsapp_click`, `service_selected`, `enquiry_submitted`, `ac
 
 The page is static. On Vercel: import the repository, set the two variables above, deploy. Anywhere else: `npm run build && npm start`. The frames in `public/media/generated` must be committed, because `ffmpeg` is not needed at build time.
 
+## Search engines
+
+Titles and descriptions are in `src/data/copy.ts` and `src/data/guesthouse.ts`, the facts for Google in `src/data/structured.ts`, and the site serves `/sitemap.xml` and `/robots.txt`. To be listed sooner, add the site in Google Search Console and submit the sitemap there.
+
 ## Still needed from the owner
 
 - WhatsApp number, and an email if one should be shown
 - Real footage of Muras (clips above) and a real 16:9 picture of the camp
-- Real photographs: tours, each type of yurt, guest house, guests. All current pictures are AI-generated stand-ins
-- Prices of the Bukanade and the two-day tour, joined and private (the private tour is $120 per day)
+- Real photographs of the guest house (outside, a room, the yard), the clay house and the beds in each kind of yurt
+- Consent of the guests who can be recognised in the photos
+- Price of a private two-day tour; the group prices and the rate of the som are in `src/data/tours.ts`
 - Confirmed yurts and rooms: places, rooms, amenities, meals, price
 - The Booking.com link of the guest house (`bookingSites` in `src/data/site.ts`)
 - The logo, to replace the word MURAS in `src/components/Header.tsx`
 - Real Kyrgyz music with permission to use it, if the generated komuz piece should be replaced
-- Which countries' flags to fly (now Kazakhstan, Germany, France, South Korea next to the Kyrgyz one)
 - Genuine reviews and links to review platforms
 - Guest house coordinates and route
 - Check of the family story in `src/data/copy.ts`

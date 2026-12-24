@@ -79,3 +79,15 @@
 .navLink:hover {
   color: var(--accent);
 }
+
+.drawings {
+  max-width: 1360px;
+  margin: 2rem auto 0;
+  padding-inline: var(--gutter);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.drawings a {
+  text-underline-offset: 0.25em;
+}

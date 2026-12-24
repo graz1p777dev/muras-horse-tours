@@ -122,7 +122,6 @@ export function AccommodationDialog({
           <div ref={bodyRef} className={styles.body} data-lenis-prevent="">
             <div className={styles.photos}>
               <PhotoSlider photos={shown.photos} sizes="(max-width: 700px) 100vw, 460px" onOpen={setPhoto} />
-              <p className={styles.note}>{t(copy.photos.demo)}</p>
             </div>
 
             <p className={styles.description}>{t(shown.description)}</p>

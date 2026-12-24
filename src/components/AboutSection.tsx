@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { copy } from "@/data/copy";
 import { useLanguage } from "@/lib/language";
-import { Sign } from "./Heritage";
+import { Border, Sign } from "./Heritage";
 import styles from "./AboutSection.module.css";
 
 export function AboutSection() {
@@ -12,6 +12,7 @@ export function AboutSection() {
 
   return (
     <section id="about" className={styles.section} aria-labelledby="about-heading">
+      <Border className={styles.border} />
       <div className={styles.inner}>
         <h2 id="about-heading" className={styles.title} data-reveal="text">
           {t(copy.about.title)}
@@ -22,8 +23,8 @@ export function AboutSection() {
         <div className={styles.spread}>
           <div className={styles.portraitWrap} data-reveal="image">
             <Image
-              src="/media/images/muras-portrait.webp"
-              alt={t(copy.hero.imageAlt)}
+              src="/media/images/flag-portrait.webp"
+              alt={t(copy.about.portraitAlt)}
               width={900}
               height={1200}
               sizes="(max-width: 860px) 100vw, 42vw"
@@ -37,6 +38,14 @@ export function AboutSection() {
               <p key={paragraph.en}>{t(paragraph)}</p>
             ))}
           </div>
+        </div>
+
+        <div className={styles.photos}>
+          {copy.about.photos.map(({ name, alt }) => (
+            <div key={name} className={styles.photoWrap} data-reveal="image">
+              <Image src={`/media/images/${name}.webp`} alt={t(alt)} width={1200} height={900} sizes="(max-width: 860px) 100vw, 48vw" className={styles.photo} />
+            </div>
+          ))}
         </div>
 
         <h3 className={styles.valuesTitle} data-reveal="text">

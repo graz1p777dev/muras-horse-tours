@@ -3,6 +3,7 @@
 import { copy } from "@/data/copy";
 import { site } from "@/data/site";
 import { useLanguage } from "@/lib/language";
+import { RockDrawing } from "./Heritage";
 import styles from "./LocationSection.module.css";
 
 function buildEmbedUrl() {
@@ -35,6 +36,8 @@ export function LocationSection() {
 
   return (
     <section id="location" className={styles.section} aria-labelledby="location-heading">
+      <RockDrawing name="sun" className={styles.sun} />
+      <RockDrawing name="ibex" className={styles.ibex} />
       <div className={styles.inner}>
         <div className={styles.copy} data-reveal="text">
           <h2 id="location-heading" className={styles.title}>

@@ -1,8 +1,23 @@
 .section {
-  background-color: var(--paper);
+  background-color: var(--sand);
   color: var(--ink);
   padding-block: var(--section);
   scroll-margin-top: 4rem;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.sun {
+  left: -7rem;
+  bottom: -15rem;
+  width: 34rem;
+}
+
+.ibex {
+  right: -4rem;
+  top: -3rem;
+  width: 26rem;
 }
 
 .inner {
@@ -59,6 +74,10 @@
 }
 
 @media (max-width: 860px) {
+  .ibex {
+    display: none;
+  }
+
   .inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;

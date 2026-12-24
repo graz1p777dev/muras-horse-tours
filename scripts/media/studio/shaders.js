@@ -131,12 +131,10 @@ void main() {
 }`;
 
 /** The lake of the map opens into the real one: drawing, then colour, while the camera comes nearer. */
-export const camp = (shared) => `${HEAD}${shared}
+export const CAMP = `${HEAD}
 uniform sampler2D lake;
 uniform sampler2D scene;
-uniform sampler2D atlas;
 uniform float frame;
-uniform float time;
 float at(float a, float b) { return clamp((frame - a) / (b - a), 0.0, 1.0); }
 float ease(float t) { return t * t * t * (t * (t * 6.0 - 15.0) + 10.0); }
 float light(vec2 uv, float level) { return dot(textureLod(scene, uv, level).rgb, vec3(0.3, 0.6, 0.1)); }
@@ -153,8 +151,7 @@ void main() {
   vec2 uv = vec2(0.5, 0.5) + c / (s * (1.0 + tilt * c.y));
   vec2 inside = clamp(uv, 0.0, 1.0);
 
-  vec3 real = texture(scene, swing(inside, time)).rgb;
-  real = flags(real, atlas, inside, time);
+  vec3 real = texture(scene, inside).rgb;
 
   // The same picture drawn with ink and washes.
   vec3 sheet = paper(p);

@@ -5,8 +5,8 @@ const l = (en: string, ru: string): Localized => ({ en, ru });
 
 export const copy = {
   meta: {
-    title: "MURAS Horse Tours | Song-Kol, Kyrgyzstan",
-    description: "Ride to Song-Kol lake, sleep in a yurt and meet Muras, the white horse. Horse tours and a family guest house in Kyrgyzstan.",
+    title: "Horse Riding Tours and Yurt Stays at Song-Kol, Kyrgyzstan | MURAS",
+    description: "Ride to Song-Kol lake with a Kyrgyz family: 2 and 3 day horse treks, private rides, nights in a yurt camp and a guest house. Book on WhatsApp.",
   },
   header: {
     skip: l("Skip to tours", "Перейти к турам"),
@@ -54,7 +54,7 @@ export const copy = {
     explore: l("Look closer", "Рассмотреть ближе"),
     leaveExplore: l("Back to the camp", "Вернуться к лагерю"),
     close: l("Close", "Закрыть"),
-    category: l("Three kinds of yurt, twenty in the camp.", "Три вида юрт, всего в лагере двадцать."),
+    category: l("Family, shared, for a group or for two.", "Семейная, общая, для группы или для двоих."),
   },
   photos: {
     photo: l("Photo", "Фото"),
@@ -62,7 +62,6 @@ export const copy = {
     next: l("Next photo", "Следующее фото"),
     enlarge: l("Enlarge", "Увеличить"),
     close: l("Close", "Закрыть"),
-    demo: l("Sample photos, to be replaced with our own", "Фото для примера, скоро заменим своими"),
   },
   tours: {
     title: l("Horse riding tours", "Конные туры"),
@@ -70,18 +69,15 @@ export const copy = {
       "Three journeys on horseback. Choose the one that suits you, and we will agree the dates and the details in a message.",
       "Три путешествия верхом. Выберите своё, а даты и детали согласуем в переписке.",
     ),
-    onRequest: l("Price on request", "Цена по запросу"),
-    onRequestNote: l("It depends on whether you join a group or ride privately.", "Зависит от того, едете вы в группе или индивидуально."),
+    /** Instead of a price that is agreed in a message. */
+    onRequest: l("We agree the price on WhatsApp", "Цену обговорим в WhatsApp"),
+    about: l("about", "около"),
     /** {tour} is replaced with the name of the tour. */
     message: l("Hello! I would like to know more about this tour: {tour}.", "Здравствуйте! Расскажите, пожалуйста, подробнее о туре: {tour}."),
     book: l("Write on WhatsApp", "Написать в WhatsApp"),
   },
   reviews: {
-    title: l("From the saddle", "Из седла"),
-    intro: l("Days on the pasture and evenings by the stove.", "Дни на джайлоо и вечера у печи."),
-    turn: l("Turn over", "Перевернуть"),
-    turnBack: l("Back to the photo", "Вернуться к фото"),
-    wordsTitle: l("Guests' words", "Слова гостей"),
+    title: l("Guests' words", "Слова гостей"),
     empty: l(
       "There is nothing here yet, and we would rather leave it empty than make something up. Our guests' words appear only after their stay and with their permission.",
       "Пока здесь пусто, и мы не станем ничего придумывать. Слова гостей появляются только после поездки и с их разрешения.",
@@ -112,10 +108,15 @@ export const copy = {
         "А потом мы седлаем лошадей, и остальное делает Сон-Куль.",
       ),
     ],
+    photos: [
+      { name: "ride-rest", alt: l("The group resting on a green slope, horses grazing behind", "Группа отдыхает на зелёном склоне, позади пасутся лошади") },
+      { name: "yurt-guests", alt: l("Three guests at lunch in a yurt", "Трое гостей обедают в юрте") },
+    ],
+    portraitAlt: l("A man on the pasture holding the flag of Kyrgyzstan", "Мужчина на пастбище держит флаг Кыргызстана"),
     valuesTitle: l("What we hold dear", "Чем мы дорожим"),
     values: [
       {
-        sign: "family",
+        sign: "plough",
         title: l("Family", "Семья"),
         text: l(
           "The house, the yurts and the horses are the work of one family. You come to stay with people, and that is how we try to receive you.",
@@ -123,7 +124,7 @@ export const copy = {
         ),
       },
       {
-        sign: "horse",
+        sign: "rider",
         title: l("Horses", "Лошади"),
         text: l(
           "A horse feels when its rider is calm. So we begin without hurry and give the two of you time to get used to each other.",
@@ -139,7 +140,7 @@ export const copy = {
         ),
       },
       {
-        sign: "yurt",
+        sign: "border",
         title: l("The yurt", "Юрта"),
         text: l(
           "A home of wood and felt that travels with its people. Its crown, the tunduk, is on the flag of Kyrgyzstan.",
@@ -196,5 +197,10 @@ export const copy = {
   },
   footer: {
     line: l("Horse tours and guest house, Song-Kol, Kyrgyzstan", "Конные туры и гостевой дом, Сон-Куль, Кыргызстан"),
+    drawings: l(
+      "The rock drawings on this page are real: they were traced from stones at Saimaluu-Tash and Cholpon-Ata in Kyrgyzstan.",
+      "Наскальные рисунки на этой странице настоящие: они обведены по камням Саймалуу-Таша и Чолпон-Аты в Кыргызстане.",
+    ),
+    drawingsBy: l("Photos of the stones: Lymantria, CC BY-SA 4.0, and Bgag, CC0", "Фото камней: Lymantria, CC BY-SA 4.0, и Bgag, CC0"),
   },
 };

@@ -31,6 +31,13 @@ export function Footer({ base = "" }: { base?: "" | "/" }) {
           ))}
         </nav>
       </div>
+      <p className={styles.drawings}>
+        {t(copy.footer.drawings)}{" "}
+        <a href="https://commons.wikimedia.org/wiki/Category:Saimaluu-Tash" target="_blank" rel="noopener noreferrer">
+          {t(copy.footer.drawingsBy)}
+        </a>
+        .
+      </p>
     </footer>
   );
 }

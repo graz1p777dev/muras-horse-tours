@@ -118,10 +118,10 @@ describe("prepared frames", () => {
 });
 
 describe("yurts of the camp", () => {
-  it("gives every yurt exactly one type", () => {
-    const shared = accommodations.flatMap((item) => item.yurts ?? []);
+  it("marks four of the twenty, one for each kind", () => {
     expect(CAMP_YURTS).toHaveLength(20);
-    expect([...shared].sort((a, b) => a - b)).toEqual(CAMP_YURTS.map((_, i) => i));
+    expect(accommodations.map((item) => item.id).sort()).toEqual(["family-yurt", "group-yurt", "shared-yurt", "two-yurt"]);
+    expect(new Set(accommodations.map((item) => CAMP_YURTS[item.yurt])).size).toBe(4);
   });
 
   it("keeps the click areas apart", () => {

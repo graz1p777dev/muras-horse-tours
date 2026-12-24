@@ -12,7 +12,6 @@ import { spawn } from "node:child_process";
 import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { CAMP_GLSL, FLAGS_AT_FILM_END } from "../../src/cinematic/flags.ts";
 import { ROOT, openStudio } from "./chrome.mjs";
 import { RIDE, SPLIT, camera } from "./gallop.mjs";
 
@@ -109,7 +108,7 @@ async function compose(name) {
           await fetch("/frame", { method: "POST", body: studio.draw(scene, frame, length, picture) });
         }
       },
-      [name, frames, clip.length, { cameras, split: SPLIT, flagsAtEnd: FLAGS_AT_FILM_END, border: country, campCode: CAMP_GLSL }],
+      [name, frames, clip.length, { cameras, split: SPLIT, border: country }],
     );
     await finished;
     if (encoder) {

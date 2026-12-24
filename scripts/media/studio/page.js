@@ -1,5 +1,5 @@
 /** Runs in Chrome: draws every frame of the new scenes with WebGL and hands the pixels back. */
-import { RIDE, STAIN, camp } from "./shaders.js";
+import { CAMP, RIDE, STAIN } from "./shaders.js";
 
 const [W, H] = [2560, 1440];
 /** Frame of eye-to-map in which the pupil begins to run, and the lead of the map over the frame count. */
@@ -15,7 +15,7 @@ const image = async (url) => {
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const clamp = (t) => Math.min(1, Math.max(0, t));
 
-export async function prepare({ cameras, split, flagsAtEnd, border, campCode }) {
+export async function prepare({ cameras, split, border }) {
   const canvas = new OffscreenCanvas(W, H);
   const gl = canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: true });
   const plain = "#version 300 es\nin vec2 corner; void main() { gl_Position = vec4(corner, 0, 1); }";
@@ -55,10 +55,10 @@ export async function prepare({ cameras, split, flagsAtEnd, border, campCode }) 
   const programs = {
     ride: program(plain, RIDE),
     stain: program(plain, STAIN),
-    camp: program(plain, camp(campCode)),
+    camp: program(plain, CAMP),
   };
-  const [countryPicture, lakePicture, campPicture, flagsPicture] = await Promise.all(
-    ["media/stills/map-country.jpg", "media/stills/map-lake.jpg", "media/stills/camp.jpg", "public/media/images/flags.webp"].map((file) => image(`/${file}`)),
+  const [countryPicture, lakePicture, campPicture] = await Promise.all(
+    ["media/stills/map-country.jpg", "media/stills/map-lake.jpg", "media/stills/camp.jpg"].map((file) => image(`/${file}`)),
   );
   // The border once sharp and once with a wide soft edge, so the paint knows how far it is from the country.
   const shape = new OffscreenCanvas(1920, 1080);
@@ -82,7 +82,6 @@ export async function prepare({ cameras, split, flagsAtEnd, border, campCode }) 
     country: texture(countryPicture),
     lake: texture(lakePicture),
     camp: texture(campPicture),
-    flags: texture(flagsPicture),
     shape: texture(shape),
     source: texture(null, false),
   };
@@ -130,9 +129,8 @@ export async function prepare({ cameras, split, flagsAtEnd, border, campCode }) 
       fill(programs.stain, first, { pupil: [0.518 * W, 0.49 * H], spill: index - SPILL, frame, view }, { source: second.texture, country: pictures.country, lake: pictures.lake, shape: pictures.shape });
     },
 
-    "song-kol"(frame, length) {
-      const time = flagsAtEnd - (length - 1 - frame) / 60;
-      fill(programs.camp, first, { frame, time: Math.max(0, time) }, { lake: pictures.lake, scene: pictures.camp, atlas: pictures.flags });
+    "song-kol"(frame) {
+      fill(programs.camp, first, { frame }, { lake: pictures.lake, scene: pictures.camp });
     },
   };
 

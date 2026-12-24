@@ -5,8 +5,8 @@ import { loadPicture } from "@/cinematic/renderer";
 import styles from "./FlagRibbon.module.css";
 
 /** Pieces in public/media/images/ribbon.webp and how wide one is next to its height. */
-const PIECES = 20;
-const PIECE = 200 / 256;
+const PIECES = 32;
+const PIECE = 128 / 256;
 
 const FRAGMENT = `#version 300 es
 precision highp float;

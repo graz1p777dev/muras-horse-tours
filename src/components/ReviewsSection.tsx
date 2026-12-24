@@ -5,7 +5,6 @@ import { copy } from "@/data/copy";
 import { reviews } from "@/data/reviews";
 import { site } from "@/data/site";
 import { useLanguage } from "@/lib/language";
-import { SaddleSection } from "./SaddleSection";
 import styles from "./ReviewsSection.module.css";
 
 const published = reviews.filter((review) => review.published);
@@ -16,17 +15,10 @@ export function ReviewsSection() {
   return (
     <section id="reviews" className={styles.section} aria-labelledby="reviews-heading">
       <div className={styles.inner}>
-        <header className={styles.header} data-reveal="text">
+        <div className={styles.words} data-reveal="text">
           <h2 id="reviews-heading" className={styles.title}>
             {t(copy.reviews.title)}
           </h2>
-          <p className={styles.intro}>{t(copy.reviews.intro)}</p>
-        </header>
-
-        <SaddleSection />
-
-        <div className={styles.words} data-reveal="text">
-          <h3 className={styles.wordsTitle}>{t(copy.reviews.wordsTitle)}</h3>
 
           {published.length === 0 ? (
             <p className={styles.empty}>{t(copy.reviews.empty)}</p>

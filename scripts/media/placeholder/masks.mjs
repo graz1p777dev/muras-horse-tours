@@ -64,17 +64,10 @@ const ridge = [
   [0, 205], [60, 192], [120, 196], [215, 190], [262, 200], [300, 222], [385, 203], [440, 222], [500, 221], [555, 227],
   [600, 231], [660, 223], [720, 233], [790, 236], [820, 247], [890, 236], [960, 242], [1050, 251], [1150, 254], [1230, 268], [1344, 262],
 ];
-/** The poles stand still in front of moving sky and water. */
-const without = (draw, strips, blur) => (ctx) => {
-  draw(ctx);
-  ctx.globalCompositeOperation = "destination-out";
-  ctx.filter = `blur(${blur}px)`;
-  for (const [x, half] of strips) ctx.fillRect(x - half, 0, half * 2, H);
-};
 await write(
   "song-kol",
   shape(polygon([[-40, -40], [W + 40, -40], [W + 40, 256], ...ridge.toReversed(), [-40, 205]]), 7),
-  shape(without(polygon([[60, 345], [170, 331], [480, 326], [700, 322], [W + 30, 321], [W + 30, 374], [900, 374], [720, 372], [430, 372], [290, 364], [240, 352]]), [[1032, 5], [1082, 5], [1132, 5], [1181, 5], [1231, 5]], 3), 4),
+  shape(polygon([[60, 345], [170, 331], [480, 326], [700, 322], [W + 30, 321], [W + 30, 374], [900, 374], [720, 372], [430, 372], [290, 364], [240, 352]]), 4),
   await vegetation("camp", 392),
 );
 await write(

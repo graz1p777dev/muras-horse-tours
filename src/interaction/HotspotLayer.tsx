@@ -18,7 +18,6 @@ export function HotspotLayer({
   fit,
   active,
   covered = false,
-  onSelect,
   onOpen,
   onExplore,
 }: {
@@ -26,8 +25,6 @@ export function HotspotLayer({
   active: boolean;
   /** An open card hides the markers but gives the focus back to one of them when it closes. */
   covered?: boolean;
-  /** Tells which yurt was pressed, just before `onOpen` or `onExplore` names its type. */
-  onSelect?: (yurt: number) => void;
   onOpen: (id: string) => void;
   onExplore: (id: string) => void;
 }) {
@@ -79,9 +76,8 @@ export function HotspotLayer({
     lastPointerTypeRef.current = event.pointerType;
   };
 
-  const handleClick = (event: MouseEvent<HTMLButtonElement>, id: string, yurt: number) => {
+  const handleClick = (event: MouseEvent<HTMLButtonElement>, id: string) => {
     clearPendingOpen();
-    onSelect?.(yurt);
 
     if (event.detail === 0 || !isFinePointer()) {
       onOpen(id);
@@ -112,49 +108,43 @@ export function HotspotLayer({
       aria-hidden={!active && !covered}
       inert={!active && !covered}
     >
-      {accommodations.flatMap((item, group) =>
-        item.yurts.map((yurt, place) => {
-          const { x, base, width } = CAMP_YURTS[yurt];
-          const scale = fit.sourceWidth * fit.scale;
-          const { left, top } = project({ x, y: base }, fit);
-          const named = place === 0;
-          const onScreen =
-            left >= SCREEN_MARGIN_PX &&
-            left <= viewport.width - SCREEN_MARGIN_PX &&
-            top >= SCREEN_MARGIN_PX &&
-            top <= viewport.height - SCREEN_MARGIN_PX;
+      {accommodations.map((item, i) => {
+        const { x, base, width } = CAMP_YURTS[item.yurt];
+        const scale = fit.sourceWidth * fit.scale;
+        const { left, top } = project({ x, y: base }, fit);
+        const onScreen =
+          left >= SCREEN_MARGIN_PX &&
+          left <= viewport.width - SCREEN_MARGIN_PX &&
+          top >= SCREEN_MARGIN_PX &&
+          top <= viewport.height - SCREEN_MARGIN_PX;
 
-          return (
-            <button
-              key={yurt}
-              type="button"
-              className={styles.marker}
-              data-yurt={yurt}
-              data-named={named}
-              data-label-hidden={narrow && !onScreen}
-              data-cursor={t(copy.camp.open)}
-              // One stop per type for the keyboard; the other yurts of a type open the same card.
-              tabIndex={named ? 0 : -1}
-              style={
-                {
-                  "--i": group,
-                  "--yurt": `${width * scale}px`,
-                  width: zoneWidth(yurt) * scale,
-                  height: Math.max(MIN_HEIGHT_PX, width * 0.86 * scale),
-                  transform: `translate3d(${left}px, ${top + width * 0.04 * scale}px, 0) translate(-50%, -100%)`,
-                } as CSSProperties
-              }
-              onPointerDown={handlePointerDown}
-              onClick={(event) => handleClick(event, item.id, yurt)}
-              onDoubleClick={() => handleDoubleClick(item.id)}
-            >
-              <span className={styles.ring} aria-hidden="true" />
-              {named && <span className={styles.stem} aria-hidden="true" />}
-              <span className={styles.label}>{t(item.name)}</span>
-            </button>
-          );
-        }),
-      )}
+        return (
+          <button
+            key={item.id}
+            type="button"
+            className={styles.marker}
+            data-yurt={item.yurt}
+            data-label-hidden={narrow && !onScreen}
+            data-cursor={t(copy.camp.open)}
+            style={
+              {
+                "--i": i,
+                "--yurt": `${width * scale}px`,
+                width: zoneWidth(item.yurt) * scale,
+                height: Math.max(MIN_HEIGHT_PX, width * 0.86 * scale),
+                transform: `translate3d(${left}px, ${top + width * 0.04 * scale}px, 0) translate(-50%, -100%)`,
+              } as CSSProperties
+            }
+            onPointerDown={handlePointerDown}
+            onClick={(event) => handleClick(event, item.id)}
+            onDoubleClick={() => handleDoubleClick(item.id)}
+          >
+            <span className={styles.ring} aria-hidden="true" />
+            <span className={styles.stem} aria-hidden="true" />
+            <span className={styles.label}>{t(item.name)}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

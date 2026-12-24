@@ -2,7 +2,7 @@ import type { Localized, SectionId, ServiceId } from "@/types";
 
 export const site = {
   name: "MURAS Horse Tours",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://muras-horse-tours.vercel.app",
   /**
    * Owner's WhatsApp in international format, digits only (e.g. 996XXXXXXXXX).
    * Empty until the owner supplies it: links then open WhatsApp's own contact picker.

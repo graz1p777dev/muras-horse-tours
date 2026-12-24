@@ -1,18 +1,17 @@
 import styles from "./Heritage.module.css";
 
-export type Figure = "horse" | "ibex" | "sun" | "rider" | "archer" | "yurt" | "family" | "deer" | "spiral";
+export type Figure = "rider" | "plough" | "wolf" | "sun" | "ibex" | "scene" | "border";
 /** Width divided by height of each picture in public/media/heritage. */
-const RATIO: Record<Figure | "hunt" | "caravan" | "ornament", number> = {
-  hunt: 1600 / 357, caravan: 1600 / 385, ornament: 640 / 283,
-  horse: 320 / 197, ibex: 320 / 341, sun: 320 / 501, rider: 320 / 273, archer: 320 / 394, yurt: 320 / 263, family: 320 / 322, deer: 320 / 343, spiral: 320 / 336,
+const RATIO: Record<Figure, number> = {
+  rider: 1000 / 974, plough: 1000 / 646, wolf: 1000 / 691, sun: 899 / 930, ibex: 681 / 649, scene: 1500 / 1498, border: 640 / 137,
 };
-const mask = (name: keyof typeof RATIO) => ({ "--mask": `url(/media/heritage/${name}.webp)`, aspectRatio: RATIO[name] }) as React.CSSProperties;
+const mask = (name: Figure) => ({ "--mask": `url(/media/heritage/${name}.webp)`, aspectRatio: RATIO[name] }) as React.CSSProperties;
 
 /**
- * Rock drawings behind a section, brown and barely visible. The section needs
+ * Rock drawings from Saimaluu-Tash and Cholpon-Ata behind a section, brown and barely visible. The section needs
  * `position: relative; isolation: isolate`. `className` places them (top, left, width).
  */
-export const RockDrawing = ({ name, className = "" }: { name: Figure | "hunt" | "caravan"; className?: string }) => (
+export const RockDrawing = ({ name, className = "" }: { name: Figure; className?: string }) => (
   <span className={`${styles.drawing} ${className}`} style={mask(name)} aria-hidden="true" />
 );
 
@@ -21,9 +20,12 @@ export const Sign = ({ name, className = "" }: { name: Figure; className?: strin
   <span className={`${styles.sign} ${className}`} style={mask(name)} aria-hidden="true" />
 );
 
-/** The ram's horn of Kyrgyz felt carpets between two thin lines. */
+/** The border sewn on the family's yurts, between two thin lines. */
 export const Ornament = ({ className = "" }: { className?: string }) => (
   <div className={`${styles.ornament} ${className}`} aria-hidden="true">
-    <span style={mask("ornament")} />
+    <span style={mask("border")} />
   </div>
 );
+
+/** The same border from edge to edge, as it runs around a yurt. */
+export const Border = ({ className = "" }: { className?: string }) => <div className={`${styles.border} ${className}`} aria-hidden="true" />;

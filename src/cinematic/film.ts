@@ -5,10 +5,10 @@ import { SCENES, sceneStart, sequencePosition } from "./timeline";
 /** Length of each clip in the film, as printed by `npm run media:compose`. */
 const CLIP_SECONDS = { "muras-horse": 386 / 60, "eye-to-map": 440 / 60, "song-kol": 5.5 };
 const FILM_END = sceneStart("camp");
-/** The film sets off at this speed and reaches the full one after some seconds of footage. */
-const SLOW_START = { rate: 0.6, seconds: 1.3 };
 /** Smallest finger movement that counts as a swipe, px. */
 const SWIPE = 8;
+/** Scrolling on while the film runs hurries it; it calms down this long after the last movement, ms. */
+const HURRY = { rate: 2.5, calm: 700 };
 
 type FilmState = "ready" | "playing" | "paused" | "done";
 let state: FilmState = "ready";
@@ -78,6 +78,9 @@ export function connectFilm(lenis: Lenis) {
   let swallowTouch = false;
   let endedAt = -Infinity;
   let lastWheel = -Infinity;
+  /** The wheel movement that started the film does not hurry it, only the next one. */
+  let firstFlick = false;
+  let hurriedAt = -Infinity;
 
   const before = () => master.position < FILM_END - 0.01;
   const modal = () => document.querySelector("dialog[open]") !== null;
@@ -90,8 +93,8 @@ export function connectFilm(lenis: Lenis) {
     if (state === "playing" || !player || !before()) return;
     const time = filmTime(master.position);
     if (Math.abs(player.currentTime - time) > 0.1) player.currentTime = time;
-    player.playbackRate = time < SLOW_START.seconds ? SLOW_START.rate : 1;
     setState("playing");
+    hurriedAt = -Infinity;
     // Some phones refuse to start a video from a swipe; the button then offers to continue.
     player.play().catch(pause);
   };
@@ -113,9 +116,12 @@ export function connectFilm(lenis: Lenis) {
     const now = performance.now();
     // One long trackpad flick keeps sending events after the film has ended.
     const sameFlick = now - lastWheel < 120 && now - endedAt < 1500;
+    if (now - lastWheel > 120) firstFlick = false;
     lastWheel = now;
     if (event.deltaY < 0) return pause();
     if (before() && event.deltaY > 0) {
+      if (state !== "playing") firstFlick = true;
+      else if (!firstFlick) hurriedAt = now;
       play();
       stop(event);
     } else if (sameFlick) stop(event);
@@ -129,6 +135,7 @@ export function connectFilm(lenis: Lenis) {
     const up = touchY - event.touches[0].clientY;
     if (!swallowTouch && before() && up > SWIPE) {
       swallowTouch = true;
+      if (state === "playing") hurriedAt = performance.now();
       play();
     }
     if (up < -SWIPE) {
@@ -167,7 +174,7 @@ export function connectFilm(lenis: Lenis) {
     /** Called once per screen refresh: the page follows the video, so waiting for the network pauses both. */
     tick() {
       if (state !== "playing" || !player) return;
-      player.playbackRate = Math.min(1, SLOW_START.rate + ((1 - SLOW_START.rate) * player.currentTime) / SLOW_START.seconds);
+      player.playbackRate = performance.now() - hurriedAt < HURRY.calm ? HURRY.rate : 1;
       const position = player.ended ? FILM_END : advance(0, player.currentTime);
       if (position >= FILM_END) {
         endedAt = performance.now();

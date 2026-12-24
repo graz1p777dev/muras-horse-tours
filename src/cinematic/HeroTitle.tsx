@@ -8,7 +8,7 @@ export function HeroTitle({ ready = true }: { ready?: boolean }) {
   return (
     <div className={styles.hero}>
       <h1 className={styles.title}>
-        <span className="visually-hidden">MURAS Horse Tours</span>
+        <span className="visually-hidden">MURAS Horse Tours, horse riding and yurt stays at Song-Kol, Kyrgyzstan</span>
         <Image
           src="/media/images/muras-wordmark.webp"
           alt=""

@@ -23,7 +23,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: copy.meta.title,
   description: copy.meta.description,
+  alternates: { canonical: "/" },
   openGraph: {
+    url: "/",
+    locale: "en_US",
     title: copy.meta.title,
     description: copy.meta.description,
     siteName: site.name,
@@ -35,6 +38,7 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

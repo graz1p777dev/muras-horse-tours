@@ -3,6 +3,8 @@
   color-scheme: light;
   --paper: #ffffff;
   --paper-2: #f7f4ed;
+  /* Dry grass and clay, for the map. */
+  --sand: #ecdfc8;
   --ink: #232427;
   --ink-2: #5a5852;
   --line: rgb(35 36 39 / 0.16);
@@ -21,6 +23,7 @@
   color-scheme: dark;
   --paper: #17181b;
   --paper-2: #1f2125;
+  --sand: #2b2620;
   --ink: #f3eee4;
   --ink-2: #bbb5a9;
   --line: rgb(243 238 228 / 0.17);

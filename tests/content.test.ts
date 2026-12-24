@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { accommodations } from "../src/data/accommodations";
 import { copy } from "../src/data/copy";
-import { moments, reviews } from "../src/data/reviews";
+import { reviews } from "../src/data/reviews";
 import { tours } from "../src/data/tours";
 
 /** Every { en, ru } inside a value, with the path to it. */
@@ -16,10 +17,9 @@ describe("tours", () => {
     expect(tours.map((tour) => tour.id)).toEqual(["bukanade", "two-day", "private"]);
   });
 
-  it("show only the confirmed price: private, 120 USD per day", () => {
-    const priced = tours.filter((tour) => tour.prices.length > 0);
-    expect(priced.map((tour) => tour.id)).toEqual(["private"]);
-    expect(priced[0].prices.map(({ price }) => [price.amount, price.currency, price.unit.en])).toEqual([[120, "USD", "per day"]]);
+  it("show the prices the family gave", () => {
+    const shown = tours.map((tour) => tour.prices.map(({ price }) => price && `${price.about ? "about " : ""}${price.amount} ${price.currency} ${price.unit.en}`));
+    expect(shown).toEqual([["180 USD per person", undefined], ["about 137 USD per person"], ["about 120 USD per day"]]);
   });
 
   it("have 3 or 4 photos each", () => {
@@ -29,14 +29,15 @@ describe("tours", () => {
 
 describe("content", () => {
   it("has a file for every photo", () => {
-    const files = [...tours.flatMap((tour) => tour.photos), ...moments.map((moment) => moment.photo)].map((photo) => photo.src);
+    const files = [...tours, ...accommodations].flatMap((item) => item.photos.map((photo) => photo.src));
+    files.push(...copy.about.photos.map(({ name }) => `/media/images/${name}.webp`));
     files.push(...reviews.flatMap((review) => review.photo ?? []));
     for (const file of files) expect(existsSync(`public${file}`), file).toBe(true);
   });
 
   it("has every text in English and Russian", () => {
     const { tours: toursCopy, reviews: reviewsCopy, about, photos } = copy;
-    const all = texts({ tours, moments, toursCopy, reviewsCopy, about, photos });
+    const all = texts({ tours, accommodations, toursCopy, reviewsCopy, about, photos });
     expect(all.length).toBeGreaterThan(80);
     for (const { path, en, ru } of all) {
       expect(String(en ?? "").trim(), `${path}.en`).not.toBe("");

@@ -2,13 +2,16 @@ import type { Localized, Photo, Tour } from "@/types";
 
 const l = (en: string, ru: string): Localized => ({ en, ru });
 
-/** Sample photos: replace the file of the same name in media/photos and run `npm run media:photos`. */
-const photo = (name: string, en: string, ru: string, width = 1200, height = 900): Photo => ({
+/** Photos from the family's own rides: media/photos, then `npm run media:photos`. */
+const photo = (name: string, en: string, ru: string): Photo => ({
   src: `/media/images/${name}.webp`,
-  width,
-  height,
+  width: 1200,
+  height: 900,
   alt: { en, ru },
 });
+
+const group = l("Joining a group", "В составе группы");
+const perPerson = l("per person", "с человека");
 
 const term = {
   riding: l("Riding", "Верхом"),
@@ -21,13 +24,8 @@ const term = {
 };
 
 /**
- * PRICES. An empty list shows "Price on request". When the family confirms prices, write them like this
- * (0 stands for the real amount):
- *
- *   prices: [
- *     { label: l("Joining a group", "В группе"), price: { amount: 0, currency: "USD", unit: l("per person", "с человека") } },
- *     { label: l("Private", "Индивидуально"), price: { amount: 0, currency: "USD", unit: l("per person", "с человека") } },
- *   ],
+ * PRICES from the family. A line without `price` says that it is agreed on WhatsApp. The two-day tour costs
+ * about 12,000 som: 137 USD at the National Bank rate of 87.45 som (December 2026). Recount it when the rate moves.
  */
 export const tours: Tour[] = [
   {
@@ -72,12 +70,15 @@ export const tours: Tour[] = [
         text: l("Breakfast, packing, and the journey comes to an end.", "Завтрак, сборы, и путешествие подходит к концу."),
       },
     ],
-    prices: [],
+    prices: [
+      { label: group, price: { amount: 180, currency: "USD", unit: perPerson } },
+      { label: l("Private, 1 to 4 riders", "Индивидуально, от 1 до 4 человек") },
+    ],
     photos: [
-      photo("tour-group", "A group of riders gathered near white yurts", "Группа всадников возле белых юрт"),
-      photo("guests-riding", "The view from the saddle on the way to the lake", "Вид из седла по дороге к озеру"),
-      photo("yurt-exterior", "A white felt yurt on green pasture near the water", "Белая войлочная юрта на зелёном пастбище у воды"),
-      photo("yurt-interior", "Inside a yurt: felt carpets, a stove and a table set for tea", "Внутри юрты: войлочные ковры, печь и накрытый к чаю стол", 1344, 756),
+      photo("ride-lake", "Riders on a path above the lake", "Всадники на тропе над озером"),
+      photo("ride-tower", "The whole group on horseback in front of an old stone tower", "Вся группа верхом у старой каменной башни"),
+      photo("ride-pasture", "Riding across the pasture, seen from the saddle", "Дорога через пастбище, вид из седла"),
+      photo("camp-yurts", "White yurts with black felt borders, mountains behind them", "Белые юрты с чёрной войлочной каймой, за ними горы"),
     ],
     service: "horse-tour",
   },
@@ -114,11 +115,12 @@ export const tours: Tour[] = [
         text: l("Morning in the mountains, then the way back. You return around midday.", "Утро в горах и дорога обратно. Возвращаемся около полудня."),
       },
     ],
-    prices: [],
+    prices: [{ label: group, price: { amount: 137, currency: "USD", unit: perPerson, about: true } }],
     photos: [
-      photo("tour-trek", "A line of riders climbing a mountain pass", "Цепочка всадников поднимается на перевал"),
-      photo("yurt-evening", "A yurt by the lake at dusk, warm light in the open door", "Юрта у озера в сумерках, тёплый свет в открытой двери"),
-      photo("yurt-beds", "Beds with wool blankets around an iron stove", "Кровати с шерстяными одеялами вокруг железной печи"),
+      photo("ride-trail", "Riders coming up a mountain trail, the valley far below", "Всадники поднимаются по горной тропе, далеко внизу долина"),
+      photo("ride-climb", "A steep climb on horseback, seen from behind", "Крутой подъём верхом, вид сзади"),
+      photo("ride-rest", "The group resting on a green slope, horses grazing behind", "Группа отдыхает на зелёном склоне, позади пасутся лошади"),
+      photo("yurt-door", "The view through the carved door of a yurt, horses in the distance", "Вид через резную дверь юрты, вдали лошади"),
     ],
     service: "horse-tour",
   },
@@ -136,11 +138,11 @@ export const tours: Tour[] = [
       { term: term.route, value: l("Planned around your wishes", "Составим по вашим пожеланиям") },
       { term: term.length, value: l("By agreement", "По договорённости") },
     ],
-    prices: [{ price: { amount: 120, currency: "USD", unit: l("per day", "в день") } }],
+    prices: [{ price: { amount: 120, currency: "USD", unit: l("per day", "в день"), about: true } }],
     photos: [
-      photo("tour-private", "Two riders at the edge of a lake at sunset", "Два всадника у озера на закате"),
-      photo("tour-one-day", "Two riders on green pasture beside a mountain lake", "Два всадника на зелёном пастбище у горного озера"),
-      photo("yurt-tunduk", "The tunduk, the round opening at the top of a yurt, seen from inside", "Тундук, круглый свод юрты, вид изнутри"),
+      photo("ride-hello", "A guest on a black horse, waving", "Гостья на вороном коне машет рукой"),
+      photo("ride-valley", "Riders on the pass, the valley behind them", "Всадники на перевале, за ними долина"),
+      photo("lake-evening", "Four guests on the shore after sunset", "Четверо гостей на берегу после заката"),
     ],
     service: "private-tour",
   },

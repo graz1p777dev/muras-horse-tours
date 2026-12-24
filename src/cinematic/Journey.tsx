@@ -81,8 +81,6 @@ function CinematicJourney({
   const [placeholder, setPlaceholder] = useState(false);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [exploring, setExploring] = useState<string | null>(null);
-  /** The yurt pressed last. */
-  const [yurt, setYurt] = useState(0);
   /** 0 = the whole camp, 1 = fully moved in on a yurt. */
   const [closeUp, setCloseUp] = useState({ amount: 0, x: 0.5, y: 0.5, zoom: 1 });
   const markReady = useCallback((standIn: boolean) => {
@@ -130,9 +128,8 @@ function CinematicJourney({
   const camera = useRef({ amount: 0, x: 0.5, y: 0.5, zoom: 1 });
   const { width } = size;
   useEffect(() => {
-    const yurts = accommodations.find((item) => item.id === (exploring ?? openId))?.yurts;
-    // A type opened from the list shows its first yurt.
-    const target = yurts && CAMP_YURTS[yurts.includes(yurt) ? yurt : yurts[0]];
+    const stay = accommodations.find((item) => item.id === (exploring ?? openId));
+    const target = stay && CAMP_YURTS[stay.yurt];
     const view = camera.current;
     const amount = exploring ? 1 : target ? 0.5 : 0;
     // Keep the stay in the part of the screen that the open card leaves free.
@@ -148,7 +145,7 @@ function CinematicJourney({
       overwrite: true,
       onUpdate: () => setCloseUp({ ...view }),
     });
-  }, [exploring, openId, yurt, width]);
+  }, [exploring, openId, width]);
 
   const explore = useCallback(
     (id: string) => {
@@ -237,7 +234,7 @@ function CinematicJourney({
           </p>
           <p className={styles.panHint}>{t(copy.camp.pan)}</p>
         </div>
-        <HotspotLayer fit={fit} active={atCamp && !exploring && !openId} covered={openId !== null} onSelect={setYurt} onOpen={onOpen} onExplore={explore} />
+        <HotspotLayer fit={fit} active={atCamp && !exploring && !openId} covered={openId !== null} onOpen={onOpen} onExplore={explore} />
         {exploring && (
           <div className={styles.exploreBar}>
             <button type="button" className="button" onClick={() => onOpen(exploring)}>

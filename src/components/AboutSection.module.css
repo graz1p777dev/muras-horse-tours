@@ -1,8 +1,27 @@
 .section {
   background-color: var(--paper-2);
   color: var(--ink);
-  padding-block: var(--section);
+  padding-bottom: var(--section);
   scroll-margin-top: 4rem;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* The border of the yurts again and again, like the rows of a felt carpet. */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--rock);
+  opacity: calc(var(--drawing) * 0.28);
+  -webkit-mask: url("/media/heritage/border.webp") 50% 0 / clamp(16rem, 26vw, 26rem) auto;
+  mask: url("/media/heritage/border.webp") 50% 0 / clamp(16rem, 26vw, 26rem) auto;
+}
+
+.border {
+  margin-bottom: var(--section);
 }
 
 .inner {
@@ -64,6 +83,23 @@
   margin-bottom: 0.75rem;
 }
 
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+}
+
+.photoWrap {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+}
+
 /* ---------- what we hold dear ---------- */
 
 .valuesTitle {
@@ -95,7 +131,10 @@
 }
 
 .sign {
-  height: 5.5rem;
+  max-width: 8rem;
+  max-height: 5.5rem;
+  width: 100%;
+  height: auto;
 }
 
 .valueName {
@@ -116,6 +155,10 @@
 
   .body {
     padding-top: 0;
+  }
+
+  .photos {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .value {

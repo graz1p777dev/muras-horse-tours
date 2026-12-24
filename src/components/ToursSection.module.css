@@ -52,11 +52,6 @@
   top: 6.5rem;
 }
 
-.note {
-  font-size: var(--text-sm);
-  color: var(--ink-2);
-}
-
 .content {
   display: grid;
   text-wrap: pretty;
@@ -202,7 +197,7 @@
 .prices {
   flex: 1 1 15rem;
   display: grid;
-  gap: 0.4rem;
+  gap: 1rem;
   padding: 0;
   list-style: none;
 }
@@ -227,29 +222,28 @@
 
 /* ---------- rock drawings ---------- */
 
-/* The hunt runs in from under the heading and out over the right edge. */
-.hunt {
-  top: clamp(9rem, 15vw, 15rem);
-  right: -9vw;
-  width: 84vw;
+.scene {
+  top: 2rem;
+  right: -6vw;
+  width: 58vw;
 }
 
 .rider {
   right: calc(-1 * var(--gutter) - 7rem);
   bottom: 22%;
-  width: 34rem;
+  width: 30rem;
 }
 
-.caravan {
-  left: calc(50% - 50vw - 9vw);
-  bottom: -7rem;
-  width: 84vw;
+.plough {
+  left: calc(-1 * var(--gutter) - 6rem);
+  bottom: -4rem;
+  width: 46rem;
 }
 
-.deer {
+.wolf {
   right: calc(-1 * var(--gutter) - 4rem);
   top: -2rem;
-  width: 30rem;
+  width: 38rem;
 }
 
 .ibex {
@@ -272,23 +266,23 @@
     display: none;
   }
 
-  .hunt {
-    top: 7rem;
+  .scene {
+    top: 1rem;
     right: -30vw;
-    width: 130vw;
+    width: 110vw;
   }
 
   .rider {
     width: 24rem;
   }
 
-  .caravan {
-    left: calc(-1 * var(--gutter) - 20vw);
+  .plough {
+    left: calc(-1 * var(--gutter) - 4vw);
     bottom: -3.25rem;
-    width: 150vw;
+    width: 90vw;
   }
 
-  .deer {
+  .wolf {
     top: auto;
     bottom: -3rem;
     width: 20rem;

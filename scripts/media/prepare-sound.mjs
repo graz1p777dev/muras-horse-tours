@@ -20,7 +20,6 @@ const LOOPS = [
   { name: "wind", length: 16, rumble: 160, loudness: -32, channels: 1 },
   { name: "birds", length: 16, rumble: 300, loudness: -28, channels: 2 },
   { name: "lake", length: 14, rumble: 120, loudness: -28, channels: 2 },
-  { name: "flags", length: 10, rumble: 100, loudness: -28, channels: 2 },
 ];
 const SHOTS = ["bow", "arrow", "hit", "paint", "paper", "neigh", "breath", "heart"];
 
