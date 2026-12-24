@@ -1,7 +1,7 @@
 {
   "id": "song-kol",
-  "width": 1920,
-  "height": 1080,
+  "width": 2560,
+  "height": 1440,
   "fps": 40,
   "sourceFps": 60,
   "frameCount": 220,
@@ -228,7 +228,7 @@
     "frame_000219.avif",
     "frame_000220.avif"
   ],
-  "totalBytes": 15279665,
+  "totalBytes": 23330309,
   "placeholder": false,
   "poster": "/media/posters/song-kol.webp",
   "mobile": {
@@ -350,6 +350,6 @@
       "frame_000110.avif",
       "frame_000111.avif"
     ],
-    "totalBytes": 3689882
+    "totalBytes": 3807893
   }
 }

@@ -55,5 +55,10 @@
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --section: clamp(5rem, 11vw, 10rem);
   --radius: 4px;
+  /* A tinted section grows out of the paper and melts back into it; its pattern does the same. */
+  --melt: clamp(9rem, 18vw, 17rem);
+  --melt-in: transparent, rgb(0 0 0 / 0.08) calc(var(--melt) * 0.25), rgb(0 0 0 / 0.5) calc(var(--melt) * 0.6), #000 var(--melt);
+  --melt-out: #000 calc(100% - var(--melt)), rgb(0 0 0 / 0.5) calc(100% - var(--melt) * 0.6), rgb(0 0 0 / 0.08) calc(100% - var(--melt) * 0.25), transparent;
+  --melted: linear-gradient(var(--melt-in), var(--melt-out));
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

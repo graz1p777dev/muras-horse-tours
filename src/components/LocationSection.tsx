@@ -35,7 +35,7 @@ export function LocationSection() {
   const { t } = useLanguage();
 
   return (
-    <section id="location" className={styles.section} aria-labelledby="location-heading">
+    <section id="location" className={`melt ${styles.section}`} aria-labelledby="location-heading">
       <RockDrawing name="sun" className={styles.sun} />
       <RockDrawing name="ibex" className={styles.ibex} />
       <div className={styles.inner}>

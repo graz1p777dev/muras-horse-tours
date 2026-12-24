@@ -17,8 +17,8 @@ const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const out = path.join(ROOT, "public/media/film");
 const VERSIONS = [
   // Sharper and lighter, for devices that decode HEVC in hardware.
-  { file: "desktop-hevc.mp4", width: 2560, crf: 23, codec: ["libx265", "-tag:v", "hvc1", "-x265-params", "log-level=error"] },
-  { file: "desktop.mp4", width: 1920, crf: 22, codec: ["libx264"] },
+  { file: "desktop-hevc.mp4", width: 3200, crf: 24, codec: ["libx265", "-tag:v", "hvc1", "-x265-params", "log-level=error"] },
+  { file: "desktop.mp4", width: 2560, crf: 23, codec: ["libx264"] },
   { file: "phone.mp4", width: 1440, crf: 25, codec: ["libx264"] },
 ];
 const COLOUR = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"];

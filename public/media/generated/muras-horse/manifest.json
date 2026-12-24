@@ -1,10 +1,10 @@
 {
   "id": "muras-horse",
-  "width": 1920,
-  "height": 1080,
-  "fps": 40.104,
+  "width": 2560,
+  "height": 1440,
+  "fps": 40.097,
   "sourceFps": 60,
-  "frameCount": 258,
+  "frameCount": 276,
   "basePath": "/media/generated/muras-horse",
   "files": [
     "frame_000001.avif",
@@ -264,16 +264,34 @@
     "frame_000255.avif",
     "frame_000256.avif",
     "frame_000257.avif",
-    "frame_000258.avif"
+    "frame_000258.avif",
+    "frame_000259.avif",
+    "frame_000260.avif",
+    "frame_000261.avif",
+    "frame_000262.avif",
+    "frame_000263.avif",
+    "frame_000264.avif",
+    "frame_000265.avif",
+    "frame_000266.avif",
+    "frame_000267.avif",
+    "frame_000268.avif",
+    "frame_000269.avif",
+    "frame_000270.avif",
+    "frame_000271.avif",
+    "frame_000272.avif",
+    "frame_000273.avif",
+    "frame_000274.avif",
+    "frame_000275.avif",
+    "frame_000276.avif"
   ],
-  "totalBytes": 19473911,
+  "totalBytes": 29645288,
   "placeholder": false,
   "poster": "/media/posters/muras-horse.webp",
   "mobile": {
     "width": 1280,
     "height": 720,
-    "fps": 20.052,
-    "frameCount": 130,
+    "fps": 20.048,
+    "frameCount": 139,
     "basePath": "/media/generated/muras-horse/mobile",
     "files": [
       "frame_000001.avif",
@@ -405,8 +423,17 @@
       "frame_000127.avif",
       "frame_000128.avif",
       "frame_000129.avif",
-      "frame_000130.avif"
+      "frame_000130.avif",
+      "frame_000131.avif",
+      "frame_000132.avif",
+      "frame_000133.avif",
+      "frame_000134.avif",
+      "frame_000135.avif",
+      "frame_000136.avif",
+      "frame_000137.avif",
+      "frame_000138.avif",
+      "frame_000139.avif"
     ],
-    "totalBytes": 4687366
+    "totalBytes": 5034685
   }
 }

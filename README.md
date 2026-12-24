@@ -1,6 +1,6 @@
 # MURAS Horse Tours
 
-Two addresses: `/` plays the journey as a video up to the yurts, `/scroll` moves it with scrolling. `/guesthouse` is the page of the guest house. The journey is one continuous page: the white horse Muras, a gallop into its eye, a map of Kyrgyzstan, Song-Kol, the yurt camp, then tours, guests, the story, the map and contact.
+Two addresses: `/` plays the journey as a video up to the yurts, `/scroll` moves it with scrolling. `/guesthouse` is the page of the guest house. Phones get another page at the same two addresses (`rewrites` in `next.config.ts`, route `/m`): a 3D arrow flies down with the scrolling, sticks into the edge of the next page, and hot air carries the visitor to the guest house and the tours. The journey is one continuous page: the white horse Muras, a gallop into its eye, a map of Kyrgyzstan, Song-Kol, the yurt camp, then tours, guests, the story, the map and contact.
 
 Next.js, React, TypeScript, WebGL image sequences (Canvas 2D fallback), GSAP ScrollTrigger, Lenis. No 3D library.
 
@@ -44,6 +44,7 @@ Copy `.env.example` to `.env.local`.
 | Path | Contents |
 | --- | --- |
 | `src/cinematic/timeline.ts` | The one timeline: scene order, lengths, which frames play when |
+| `src/mobile/` | The phone page: the model of the arrow, its flight (`flight.ts`), the shaders |
 | `src/cinematic/` | Scroll master, frame loader, canvas, hero title, teasers |
 | `src/cinematic/coverFit.ts` | The transform shared by the canvas and the hotspots |
 | `src/interaction/`, `src/environment/` | Yurt markers, info card, panning, phone strip |

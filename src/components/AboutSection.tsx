@@ -11,7 +11,7 @@ export function AboutSection() {
   const [first, ...rest] = copy.about.paragraphs;
 
   return (
-    <section id="about" className={styles.section} aria-labelledby="about-heading">
+    <section id="about" className={`melt ${styles.section}`} aria-labelledby="about-heading">
       <Border className={styles.border} />
       <div className={styles.inner}>
         <h2 id="about-heading" className={styles.title} data-reveal="text">

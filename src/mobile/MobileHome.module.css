@@ -1,0 +1,51 @@
+/* The guest house rises over the last screen of the flight, which already has its colour. */
+.landing {
+  position: relative;
+  z-index: 1;
+  margin-top: -74lvh;
+}
+
+.landing > section {
+  --melted: linear-gradient(transparent, #000 14rem, var(--melt-out));
+  padding-top: 5rem;
+  background: none;
+}
+
+.camp {
+  padding-top: var(--section);
+  scroll-margin-top: 1rem;
+}
+
+.camp > section {
+  border-top: 0;
+}
+
+.campWords {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 var(--gutter) 0.75rem;
+}
+
+.campWords h2 {
+  font-size: clamp(2.4rem, 11vw, 3.5rem);
+  text-wrap: balance;
+}
+
+.campWords p {
+  color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html):has(.page) {
+    scroll-behavior: smooth;
+  }
+}
+
+:global(html[data-motion]) .landing [data-reveal="image"]:not([data-shown]) {
+  translate: 0 90px;
+}
+
+/* Without the flight nothing lies above the guest house to rise over. */
+main > [data-still="true"] + .landing {
+  margin-top: 0;
+}

@@ -1,8 +1,9 @@
-/** Pictures of the film that the footage does not have. p is the position in px of a 2560x1440 frame, y down. */
+/** Pictures of the film that the footage does not have. p is the position in a frame of 2560x1440 units, y down. */
 const HEAD = /* glsl */ `#version 300 es
 precision highp float;
 out vec4 color;
 const vec2 SIZE = vec2(2560.0, 1440.0);
+#define PIXEL (gl_FragCoord.xy / 1.5) // the canvas is 3840 px wide
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
@@ -30,7 +31,7 @@ uniform vec3 view; // left, top and size of the window, shares of the footage
 uniform vec2 eye; // on the screen
 uniform float rate; // growth of the picture per frame
 void main() {
-  vec2 screen = gl_FragCoord.xy / SIZE;
+  vec2 screen = PIXEL / SIZE;
   vec3 sum = vec3(0.0);
   for (int i = 0; i < 9; i++) {
     vec2 at = eye + (screen - eye) * (1.0 - rate * 0.55 * (float(i) / 8.0 - 0.5));
@@ -70,7 +71,7 @@ vec3 map(vec2 p, out float inside, out float soft) {
 }
 
 void main() {
-  vec2 p = gl_FragCoord.xy;
+  vec2 p = PIXEL;
   vec3 ground = texture(source, p / SIZE).rgb;
 
   // The paint begins as the pupil itself, runs out along the fibres of the iris and then floods the lens.
@@ -140,7 +141,7 @@ float ease(float t) { return t * t * t * (t * (t * 6.0 - 15.0) + 10.0); }
 float light(vec2 uv, float level) { return dot(textureLod(scene, uv, level).rgb, vec3(0.3, 0.6, 0.1)); }
 
 void main() {
-  vec2 p = gl_FragCoord.xy;
+  vec2 p = PIXEL;
   vec2 screen = p / SIZE;
 
   // Camera: the drawing hangs on the sheet and grows until it fills the view. The tilt keeps straight lines straight.

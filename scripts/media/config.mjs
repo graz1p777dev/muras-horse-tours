@@ -36,7 +36,7 @@ export const ENCODE_CONCURRENCY = 6;
 
 /** @type {{ desktop: DesktopProfile; mobile: MobileProfile }} */
 export const DEFAULTS = {
-  desktop: { width: 1920, quality: 46 },
+  desktop: { width: 2560, quality: 46 },
   mobile: { width: 1280, quality: 42, frameStep: 2 },
 };
 
@@ -44,7 +44,7 @@ export const DEFAULTS = {
 export const SCENES = [
   {
     id: "muras-horse",
-    maxFrames: 258,
+    maxFrames: 276,
     poster: "first",
     stillWidth: 3840,
     desktop: { ...DEFAULTS.desktop },
@@ -52,7 +52,7 @@ export const SCENES = [
   },
   {
     id: "eye-to-map",
-    maxFrames: 294,
+    maxFrames: 324,
     poster: "first",
     desktop: { ...DEFAULTS.desktop },
     mobile: { ...DEFAULTS.mobile },

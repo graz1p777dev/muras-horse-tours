@@ -213,3 +213,16 @@
 .stillCaption p {
   margin: 0;
 }
+
+/* The pasture melts into the paper of the tours. Where the row of yurts stands in between, it is not needed. */
+@media (min-width: 861px) and (orientation: landscape) {
+  .journey::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 5;
+    height: 11rem;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--paper) 45%, transparent) 55%, var(--paper));
+    pointer-events: none;
+  }
+}

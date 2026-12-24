@@ -155,8 +155,8 @@ describe("parseCliArgs & applyOverrides", () => {
 describe("config & manifest", () => {
   it("matches expected scene definitions", () => {
     expect(SCENES.map((s) => [s.id, s.maxFrames, s.poster])).toEqual([
-      ["muras-horse", 258, "first"],
-      ["eye-to-map", 294, "first"],
+      ["muras-horse", 276, "first"],
+      ["eye-to-map", 324, "first"],
       ["song-kol", 220, "last"],
     ]);
     expect(POSTER_QUALITY).toBe(80);

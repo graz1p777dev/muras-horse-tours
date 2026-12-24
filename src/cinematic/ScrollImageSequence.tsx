@@ -62,7 +62,7 @@ export function ScrollImageSequence({ id, focusAt, focusVersion, hiddenFrom = In
 
     const controller = new AbortController();
     const small = Math.min(window.innerWidth, window.innerHeight) <= 820;
-    const maxDpr = small ? 1.5 : 1.75;
+    const maxDpr = small ? 1.5 : 2;
     let store: FrameStore | null = null;
     let raf = 0;
     let ready = false;
@@ -155,7 +155,7 @@ export function ScrollImageSequence({ id, focusAt, focusVersion, hiddenFrom = In
         placeholder = manifest.placeholder;
         if (ambient) renderer.setMode(ambient.mode);
         const set = small ? manifest.mobile : manifest;
-        store = new FrameStore(set, small ? 20 : 28, small ? 7 : 10, schedule);
+        store = new FrameStore(set, small ? 20 : 18, small ? 7 : 6, schedule);
         let last = -1;
         unsubscribe = master.subscribe((position) => {
           const index = Math.floor(sequencePosition(id, position) * (set.frameCount - 1));

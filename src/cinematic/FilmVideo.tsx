@@ -23,7 +23,7 @@ interface Props {
 /** The sharper film where the hardware decodes it with ease and the screen has the pixels to show it. */
 async function pickFilm(small: boolean) {
   if (small) return "/media/film/phone.mp4";
-  const hevc = { contentType: 'video/mp4; codecs="hvc1.1.6.L153.B0"', width: 2560, height: 1440, bitrate: 8_000_000, framerate: 60 };
+  const hevc = { contentType: 'video/mp4; codecs="hvc1.1.6.L153.B0"', width: 3200, height: 1800, bitrate: 12_000_000, framerate: 60 };
   const able =
     window.innerWidth * window.devicePixelRatio > 1920 &&
     (await navigator.mediaCapabilities?.decodingInfo({ type: "file", video: hevc }).catch(() => null));
@@ -50,7 +50,7 @@ export function FilmVideo({ focusAt, onReady }: Props) {
     if (!renderer) return;
 
     const small = Math.min(window.innerWidth, window.innerHeight) <= 820;
-    const maxDpr = small ? 1.5 : 1.75;
+    const maxDpr = small ? 1.5 : 2;
     const abort = new AbortController();
     const pictures: Partial<Record<"first" | "last" | SequenceId, ImageBitmap>> = {};
     let masked: SequenceId | null = null;

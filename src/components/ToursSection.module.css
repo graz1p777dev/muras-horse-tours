@@ -17,7 +17,7 @@
 
 .header {
   max-width: 40rem;
-  margin-bottom: clamp(4rem, 13vw, 12rem);
+  margin-bottom: clamp(5rem, 24vw, 22rem);
 }
 
 .title {
@@ -222,34 +222,32 @@
 
 /* ---------- rock drawings ---------- */
 
+/* Always whole: nothing is cut by the edge of the page or hidden under a photo. */
 .scene {
-  top: 2rem;
-  right: -6vw;
-  width: 58vw;
+  top: 3rem;
+  right: max(1rem, 50% - 50rem);
+  width: min(41vw, 42rem);
+}
+
+.rider,
+.plough,
+.wolf {
+  right: 0;
 }
 
 .rider {
-  right: calc(-1 * var(--gutter) - 7rem);
-  bottom: 22%;
-  width: 30rem;
+  bottom: 20%;
+  width: min(30rem, 36vw);
 }
 
 .plough {
-  left: calc(-1 * var(--gutter) - 6rem);
-  bottom: -4rem;
-  width: 46rem;
+  bottom: 12%;
+  width: min(36rem, 42vw);
 }
 
 .wolf {
-  right: calc(-1 * var(--gutter) - 4rem);
-  top: -2rem;
-  width: 38rem;
-}
-
-.ibex {
-  left: calc(-1 * var(--gutter) - 5rem);
-  bottom: -9rem;
-  width: 20rem;
+  top: 0;
+  width: min(34rem, 40vw);
 }
 
 @media (max-width: 900px) {
@@ -262,30 +260,23 @@
     position: static;
   }
 
-  .ibex {
-    display: none;
-  }
-
   .scene {
-    top: 1rem;
-    right: -30vw;
-    width: 110vw;
+    top: 4rem;
+    right: 0;
+    width: 92vw;
   }
 
-  .rider {
-    width: 24rem;
-  }
-
-  .plough {
-    left: calc(-1 * var(--gutter) - 4vw);
-    bottom: -3.25rem;
-    width: 90vw;
+  .rider,
+  .plough,
+  .wolf {
+    right: 50%;
+    translate: 50% 0;
+    width: min(26rem, 84vw);
   }
 
   .wolf {
     top: auto;
-    bottom: -3rem;
-    width: 20rem;
+    bottom: 2rem;
   }
 }
 

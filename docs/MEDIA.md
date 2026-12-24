@@ -19,7 +19,7 @@ The map and the camp are not filmed. `npm run media:compose` draws them from the
 
 ### Export recommendations
 
-- **Aspect ratio:** 16:9 landscape (`1920x1080` or higher; the pipeline downscales to 1920px wide for desktop and 1280px wide for mobile, and never upscales smaller sources).
+- **Aspect ratio:** 16:9 landscape (`1920x1080` or higher; the pipeline downscales to 2560px wide for desktop and 1280px wide for mobile, and never upscales smaller sources).
 - **Duration:** 5–10 seconds per clip. Longer clips are automatically downsampled to stay within `maxFrames`; shorter clips keep their native frame rate.
 - **Framing:** One continuous camera movement per clip with no hard cuts.
 - **Format:** H.264 `.mp4` (or `.mov` / `.webm`), standard SDR colour. Rotation metadata is handled automatically by `ffmpeg`.
@@ -68,8 +68,8 @@ For each scene `<id>`:
 
 Edit `scripts/media/config.mjs`:
 
-- `maxFrames`: `258` for `muras-horse`, `294` for `eye-to-map`, `220` for `song-kol`. Output frame rate is `min(sourceFps, maxFrames / duration)`.
-- `desktop`: `{ width: 1920, quality: 46 }`
+- `maxFrames`: `276` for `muras-horse`, `324` for `eye-to-map`, `220` for `song-kol`. Output frame rate is `min(sourceFps, maxFrames / duration)`.
+- `desktop`: `{ width: 2560, quality: 46 }`
 - `stillWidth`: `3072` (`muras-horse`). The poster frame, where the scene stands still, is stored at this width so it stays sharp on large screens.
 - `mobile`: `{ width: 1280, quality: 42, frameStep: 2 }`
 - `POSTER_QUALITY`: `80`
@@ -113,18 +113,18 @@ Current mapping across the six scenes:
 
 | Scene | Length (`vh`) | Sequence | `at` | `frames` | Meaning |
 | --- | --- | --- | --- | --- | --- |
-| `hero` | `0.35` | `muras-horse` | `[0, 1]` | `[0, 0.16]` | Opening hold and gentle start as the title settles |
-| `gallop` | `1.6` | `muras-horse` | `[0, 1]` | `[0.16, 1]` | The horse runs up while the camera already moves to its eye |
-| `eye` | `0.85` | `eye-to-map` | `[0, 1]` | `[0, 0.37]` | Into the eye until the pupil runs out as paint and covers the screen |
-| `map` | `1.6` | `eye-to-map` | `[0, 1]` | `[0.37, 1]` | The paint becomes a map of Kyrgyzstan and leads to Song-Kol |
+| `hero` | `0.35` | `muras-horse` | `[0, 1]` | `[0, 0.15]` | Opening hold and gentle start as the title settles |
+| `gallop` | `1.7` | `muras-horse` | `[0, 1]` | `[0.15, 1]` | The horse runs up while the camera already moves to its eye |
+| `eye` | `1.1` | `eye-to-map` | `[0, 1]` | `[0, 0.43]` | Into the eye until the pupil runs out as paint and covers the screen |
+| `map` | `1.6` | `eye-to-map` | `[0, 1]` | `[0.43, 1]` | The paint becomes a map of Kyrgyzstan and leads to Song-Kol |
 | `song-kol` | `1.3` | `song-kol` | `[0, 1]` | `[0, 1]` | The drawn lake opens into the real one, the camera stops at the camp |
 | `camp` | `1.2` | `song-kol` | `[0, 1]` | `[1, 1]` | Holds on the final frame (`1 -> 1`) so hotspots remain stationary |
 
-If your real footage transitions earlier or later than the stand-in (for example, Muras starts galloping at 20% instead of 14%, or the paint covers the screen at 30% instead of 37%), adjust only the matching `frames` boundary numbers in `src/cinematic/timeline.ts` so consecutive scenes share the exact same handoff value (e.g. `0.2` at the end of `hero` and `0.2` at the start of `gallop`). Keep `camp` at `frames: [1, 1]` so the camera stays completely still over the hotspots.
+If your real footage transitions earlier or later than the stand-in (for example, Muras starts galloping at 20% instead of 14%, or the paint covers the screen at 30% instead of 43%), adjust only the matching `frames` boundary numbers in `src/cinematic/timeline.ts` so consecutive scenes share the exact same handoff value (e.g. `0.2` at the end of `hero` and `0.2` at the start of `gallop`). Keep `camp` at `frames: [1, 1]` so the camera stays completely still over the hotspots.
 
 ## Two addresses
 
-- `/` plays one video up to the yurts: `public/media/film/desktop-hevc.mp4` (2560 px) where the hardware decodes HEVC, `desktop.mp4` (1920 px) elsewhere, `phone.mp4` (1440 px) on phones. The page follows the video's clock (`src/cinematic/film.ts`, `FilmVideo.tsx`). Scrolling on while it runs hurries it (`HURRY`).
+- `/` plays one video up to the yurts: `public/media/film/desktop-hevc.mp4` (3200 px) where the hardware decodes HEVC, `desktop.mp4` (2560 px) elsewhere, `phone.mp4` (1440 px) on phones. The page follows the video's clock (`src/cinematic/film.ts`, `FilmVideo.tsx`). Scrolling on while it runs hurries it (`HURRY`).
 - `/scroll` moves the same journey with the visitor's scrolling, using the frame sequences.
 
 ## Smooth 60 fps clips
@@ -132,19 +132,19 @@ If your real footage transitions earlier or later than the stand-in (for example
 `npm run media:smooth` turns the 24 fps clips of `media/raw/` into 60 fps clips in `media/smooth/` (git-ignored). It draws the pictures in between with the frame interpolation model built into macOS, so it needs an Apple silicon Mac and the Swift compiler. These parts are measured from the current footage and must be checked when a clip is replaced:
 
 - `USED` in `prepare-smooth.mjs`: frames where the footage stands still by mistake are left out.
-- `gallop.mjs`: which source frame each film frame shows, and the camera that flies to the eye.
+- `gallop.mjs`: which source frame each film frame shows, and the camera that flies to the eye.  `CALM` slows the flight into the eye.
 - `studio/eye.json`: position and width of the eye in every source frame from 84 on.
 
 After replacing a clip, run in this order: `npm run media:smooth`, `npm run media:compose`, `npm run media:prepare`, `npm run media:film`. Copy the printed clip lengths into `CLIP_SECONDS` in `src/cinematic/film.ts`. `media:prepare` takes a clip from `media/scenes/`, else `media/smooth/`, else `media/raw/`.
 
 ## 6. Drawn scenes: eye, map, camp
 
-`npm run media:compose` reads `media/smooth/` and writes `media/scenes/`. It draws with WebGL in the installed Chrome (`playwright-core`) and takes about four minutes on an M5. `node scripts/media/compose.mjs eye-to-map 150,200 DIR` saves single frames for a quick look.
+`npm run media:compose` reads `media/smooth/` and writes `media/scenes/`. It draws with WebGL in the installed Chrome (`playwright-core`) and draws in 3840 x 2160, one clip after another; allow half an hour on an M5 with 16 GB. `node scripts/media/compose.mjs eye-to-map 150,200 DIR` saves single frames for a quick look.
 
 | Clip | Frames | What is drawn |
 | --- | --- | --- |
-| `muras-horse` | 386 | The camera moves into the footage towards the eye |
-| `eye-to-map` | 440 | The rest of the way into the eye, the paint, `map-country.jpg`, `map-lake.jpg` |
+| `muras-horse` | 413 | The camera moves into the footage towards the eye |
+| `eye-to-map` | 486 | The rest of the way into the eye, the paint, `map-country.jpg`, `map-lake.jpg` |
 | `song-kol` | 330 | `camp.jpg` as an ink drawing, then in colour |
 
 - The camp picture is built by `npm run media:camp` from `meadow.jpg`, three yurts and the places in `src/data/camp.ts`.

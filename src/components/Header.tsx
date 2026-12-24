@@ -5,28 +5,32 @@ import { WhatsAppLink } from "@/booking/WhatsAppLink";
 import { copy } from "@/data/copy";
 import { navigation } from "@/data/site";
 import { useLanguage } from "@/lib/language";
+import { Logo } from "./Logo";
 import { ThemeButton } from "./ThemeButton";
 import styles from "./Header.module.css";
 
-/** `base` is empty on the main page; other pages pass "/", so that the links lead back to it. */
-export function Header({ base = "" }: { base?: "" | "/" }) {
+/**
+ * `base` is empty on the main page; other pages pass "/", so that the links lead back to it.
+ * `travel` writes the full name; on the first screen of the main page the big lettering says it.
+ */
+export function Header({ base = "", travel = false }: { base?: "" | "/"; travel?: boolean }) {
   const { lang, setLang, t } = useLanguage();
   const [solid, setSolid] = useState(base !== "");
   const [menuOpen, setMenuOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const target = document.getElementById("tours");
+    const target = document.getElementById(travel ? "guesthouse-teaser-heading" : "tours");
     if (!target) return;
 
-    // The tall top margin keeps #tours "intersecting" however far past it the visitor jumps.
+    // The tall top margin keeps the section "intersecting" however far past it the visitor jumps.
     const observer = new IntersectionObserver(([entry]) => setSolid(entry.isIntersecting), {
       rootMargin: "100000px 0px -92% 0px",
     });
 
     observer.observe(target);
     return () => observer.disconnect();
-  }, []);
+  }, [travel]);
 
   const openMenu = () => {
     dialogRef.current?.showModal();
@@ -44,10 +48,10 @@ export function Header({ base = "" }: { base?: "" | "/" }) {
         {t(base ? copy.header.skipToContent : copy.header.skip)}
       </a>
 
-      <header className={`${styles.header} ${solid ? styles.solid : ""}`}>
+      <header className={`${styles.header} ${solid ? styles.solid : travel ? styles.clear : ""}`}>
         <div className={styles.inner}>
           <a href={`${base}#hero`} className={styles.wordmark}>
-            MURAS
+            <Logo travel={travel || base !== ""} />
           </a>
 
           <nav className={styles.nav} aria-label={t(copy.header.menu)}>
@@ -109,7 +113,7 @@ export function Header({ base = "" }: { base?: "" | "/" }) {
       >
         <div className={styles.dialogTop}>
           <a href={`${base}#hero`} className={styles.wordmark} onClick={closeMenu}>
-            MURAS
+            <Logo travel />
           </a>
           <button type="button" className={styles.closeButton} onClick={closeMenu}>
             {t(copy.header.close)}

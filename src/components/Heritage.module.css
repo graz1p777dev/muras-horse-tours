@@ -13,6 +13,12 @@
   color: var(--rock);
   opacity: var(--drawing);
   pointer-events: none;
+  /* Some stones end in the middle of a drawing: it fades there instead of being cut. */
+  --soft: transparent, #000 14%, #000 86%, transparent;
+  -webkit-mask: var(--mask) center / contain no-repeat, linear-gradient(var(--soft)), linear-gradient(90deg, var(--soft));
+  -webkit-mask-composite: source-in;
+  mask: var(--mask) center / contain no-repeat, linear-gradient(var(--soft)), linear-gradient(90deg, var(--soft));
+  mask-composite: intersect;
 }
 
 .sign {
@@ -40,9 +46,12 @@
   width: 9rem;
 }
 
+/* It appears out of the page on the left and disappears into it on the right. */
 .border {
   height: clamp(2.25rem, 4vw, 3.5rem);
   background: var(--rock);
-  -webkit-mask: url("/media/heritage/border.webp") 50% 0 / auto 100% repeat-x;
-  mask: url("/media/heritage/border.webp") 50% 0 / auto 100% repeat-x;
+  -webkit-mask: url("/media/heritage/border.webp") 50% 0 / auto 100% repeat-x, linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: url("/media/heritage/border.webp") 50% 0 / auto 100% repeat-x, linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  mask-composite: intersect;
 }

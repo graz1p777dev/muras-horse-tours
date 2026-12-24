@@ -101,8 +101,20 @@ async function border() {
   await save(alpha, 2 * W, H, "border", 640);
 }
 
+/** Two borders back to back, the teeth towards each other: a felt carpet when it is repeated. */
+async function carpet() {
+  const file = path.join(out, "border.webp");
+  const { width, height } = await sharp(file).metadata();
+  const gap = Math.round(height * 0.3);
+  const upper = await sharp(file).flip().toBuffer();
+  await sharp({ create: { width, height: 2 * height + 3 * gap, channels: 4, background: "#0000" } })
+    .composite([{ input: upper, left: 0, top: gap }, { input: file, left: 0, top: height + 2 * gap }])
+    .webp({ quality: 60, alphaQuality: 80 })
+    .toFile(path.join(out, "carpet.webp"));
+}
+
 await Promise.all([
-  border(),
+  border().then(carpet),
   trace("rider", "saimaluu-tash-rider", { area: [420, 100, 1020, 720], channels: [1, 0, -1, 100], level: 12, specks: 3000 }),
   trace("scene", "saimaluu-tash-scene", { area: [250, 90, 1060, 840], sign: -1, level: 22, around: 40, specks: 40, scale: 3, keep:[[374, 277], [494, 158], [622, 99], [673, 192], [758, 124], [852, 133], [1005, 192], [1014, 371], [980, 431], [937, 584], [852, 772], [673, 772], [536, 763], [400, 618], [349, 431]] }),
   trace("plough", "saimaluu-tash-plough", { area: [20, 8, 512, 316], sign: -1, level: 26, specks: 50, scale: 3, keep:[[30, 124], [88, 124], [95, 146], [119, 178], [111, 83], [111, 59], [143, 19], [180, 29], [195, 67], [242, 83], [296, 79], [322, 106], [369, 122], [381, 83], [409, 63], [480, 98], [464, 130], [449, 154], [496, 249], [492, 273], [409, 269], [405, 214], [361, 214], [377, 265], [379, 317], [163, 317], [163, 273], [111, 235], [40, 194]] }),

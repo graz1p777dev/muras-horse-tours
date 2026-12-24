@@ -46,6 +46,12 @@
   box-shadow: 0 1px 0 var(--line);
 }
 
+/* Over the light first screen of the phone page. */
+.clear {
+  color: var(--ink);
+  background-image: none;
+}
+
 .solid .navLink:hover {
   color: var(--accent);
 }
@@ -64,10 +70,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-family: var(--font-display);
   font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
   text-decoration: none;
   color: inherit;
   white-space: nowrap;
@@ -277,5 +280,21 @@
 
   .menuButton {
     display: inline-flex;
+  }
+}
+
+/* A phone: the name, the language and the menu; the theme is in the menu. */
+@media (max-width: 480px) {
+  .wordmark {
+    font-size: 1.15rem;
+  }
+
+  .header .theme {
+    display: none;
+  }
+
+  .langButton {
+    min-width: 38px;
+    padding: 0 0.25rem;
   }
 }

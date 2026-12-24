@@ -18,13 +18,20 @@ export const copy = {
     book: l("WhatsApp", "WhatsApp"),
   },
   hero: {
-    lines: [
-      l("Guest house", "Гостевой дом"),
-      l("Horse riding tours", "Конные туры"),
-      l("Song-Kol, Kyrgyzstan", "Сон-Куль, Кыргызстан"),
+    links: [
+      { href: "/guesthouse", sign: "border" as Figure, label: l("Guest house", "Гостевой дом") },
+      { href: "#tours", sign: "rider" as Figure, label: l("Horse riding tours", "Конные туры") },
+      { href: "#location", sign: "ibex" as Figure, label: l("Song-Kol, Kyrgyzstan", "Сон-Куль, Кыргызстан") },
     ],
     scroll: l("Scroll to ride", "Листайте, чтобы ехать"),
     imageAlt: l("Muras, a white Kyrgyz horse, facing the camera on a mountain pasture", "Мурас, белая кыргызская лошадь, на горном пастбище"),
+  },
+  /** First screen on a phone. */
+  phone: {
+    lead: l("Ride to Song-Kol with a Kyrgyz family and sleep under a felt roof.", "Верхом к Сон-Кулю с кыргызской семьёй, ночь под войлочной крышей."),
+    book: l("Book a tour", "Забронировать тур"),
+    scroll: l("Scroll to let the arrow fly", "Листайте, и стрела полетит"),
+    season: l("The road is usually open from June to September", "Дорога обычно открыта с июня по сентябрь"),
   },
   journey: {
     loading: l("Saddling up", "Седлаем коня"),

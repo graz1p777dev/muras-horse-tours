@@ -3,6 +3,7 @@
 import { copy } from "@/data/copy";
 import { navigation, site } from "@/data/site";
 import { useLanguage } from "@/lib/language";
+import { Logo } from "./Logo";
 import styles from "./Footer.module.css";
 
 export function Footer({ base = "" }: { base?: "" | "/" }) {
@@ -13,7 +14,7 @@ export function Footer({ base = "" }: { base?: "" | "/" }) {
       <div className={styles.inner}>
         <div className={styles.brand}>
           <a href={`${base}#hero`} className={styles.wordmark}>
-            MURAS
+            <Logo travel />
           </a>
           <p className={styles.line}>{t(copy.footer.line)}</p>
           {site.email ? (

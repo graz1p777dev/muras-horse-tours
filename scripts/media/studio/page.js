@@ -1,10 +1,9 @@
 /** Runs in Chrome: draws every frame of the new scenes with WebGL and hands the pixels back. */
 import { CAMP, RIDE, STAIN } from "./shaders.js";
 
-const [W, H] = [2560, 1440];
-/** Frame of eye-to-map in which the pupil begins to run, and the lead of the map over the frame count. */
-const SPILL = 90;
-const MAP = 100;
+const [W, H] = [3840, 2160];
+/** Clock of the map when the pupil begins to run. */
+const MAP = 190;
 
 const image = async (url) => {
   const picture = new Image();
@@ -15,7 +14,7 @@ const image = async (url) => {
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const clamp = (t) => Math.min(1, Math.max(0, t));
 
-export async function prepare({ cameras, split, border }) {
+export async function prepare({ cameras, split, spill, border }) {
   const canvas = new OffscreenCanvas(W, H);
   const gl = canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: true });
   const plain = "#version 300 es\nin vec2 corner; void main() { gl_Position = vec4(corner, 0, 1); }";
@@ -117,16 +116,16 @@ export async function prepare({ cameras, split, border }) {
 
     "eye-to-map"(index) {
       const camera = cameras[Math.min(cameras.length - 1, split + index)];
-      const frame = index + MAP;
-      if (index < SPILL) return fill(programs.ride, first, camera, { source: pictures.source });
-      if (index < SPILL + 90) fill(programs.ride, second, camera, { source: pictures.source });
+      const frame = index - spill + MAP;
+      if (index < spill) return fill(programs.ride, first, camera, { source: pictures.source });
+      if (index < spill + 90) fill(programs.ride, second, camera, { source: pictures.source });
       // From the whole country down to the lake.
       const travel = ease(clamp((frame - 392) / 116));
       const zoom = (1 + 0.05 * clamp((frame - 300) / 92)) * (11.936 / 1.05) ** travel;
       const song = [0.53422, 0.40153];
       const seen = [0, 1].map((i) => 0.5 + (song[i] - 0.5) * (zoom < 1.051 ? zoom : 1.05) * (1 - ease(clamp(travel * 1.25))));
       const view = [...song.map((value, i) => value - (seen[i] - 0.5) / zoom), zoom];
-      fill(programs.stain, first, { pupil: [0.518 * W, 0.49 * H], spill: index - SPILL, frame, view }, { source: second.texture, country: pictures.country, lake: pictures.lake, shape: pictures.shape });
+      fill(programs.stain, first, { pupil: [0.518 * 2560, 0.49 * 1440], spill: index - spill, frame, view }, { source: second.texture, country: pictures.country, lake: pictures.lake, shape: pictures.shape });
     },
 
     "song-kol"(frame) {

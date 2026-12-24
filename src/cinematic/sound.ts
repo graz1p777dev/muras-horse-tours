@@ -11,10 +11,10 @@ const END = FILM_SECONDS + 1.2;
 
 /** Loops and how loud they are at some seconds of the film. */
 export const LOOPS: Record<string, [at: number, gain: number][]> = {
-  music: [[0, 0.5], [1.4, 0.5], [2.4, 0.34], [5.6, 0.34], [6.6, 0.14], [8.6, 0.14], [10, 0.55], [END - 0.8, 0.45], [END, 0]],
-  wind: [[0, 0.6], [5.5, 0.7], [7.5, 0.15], [8.6, 0], [13.6, 0], [15, 0.5], [END - 0.8, 0.45], [END, 0]],
-  birds: [[0, 0.6], [2, 0.4], [6, 0], [14.5, 0], [17, 0.6], [END - 0.8, 0.6], [END, 0]],
-  lake: [[13.8, 0], [15.5, 0.7], [FILM_SECONDS, 0.4], [END - 0.8, 0.35], [END, 0]],
+  music: [[0, 0.5], [1.4, 0.5], [2.4, 0.34], [5.6, 0.34], [7.1, 0.14], [9.8, 0.14], [11.2, 0.55], [END - 0.8, 0.45], [END, 0]],
+  wind: [[0, 0.6], [5.5, 0.7], [8.5, 0.15], [9.8, 0], [14.8, 0], [16.2, 0.5], [END - 0.8, 0.45], [END, 0]],
+  birds: [[0, 0.6], [2, 0.4], [6, 0], [15.7, 0], [18.2, 0.6], [END - 0.8, 0.6], [END, 0]],
+  lake: [[15, 0], [16.7, 0.7], [FILM_SECONDS, 0.4], [END - 0.8, 0.35], [END, 0]],
 };
 
 export interface Shot {
@@ -31,7 +31,7 @@ export interface Shot {
 const HOOVES: [heard: number, shown?: number][] = [
   [1.38], [1.47], [1.63], [1.85], [1.99], [2.32], [2.45], [2.57], [2.67], [2.83], [2.97], [3.06], [3.16], [3.44], [3.51],
   [3.61], [3.75], [3.87], [3.95], [4.04], [4.11], [4.46], [4.54], [4.62], [4.77], [4.88], [4.95], [5.02], [5.29], [5.43],
-  [5.54], [5.86, 5.76], [6.06, 5.89], [6.32, 6.02], [6.54, 6.13],
+  [5.54, 5.56], [5.86], [6.06], [6.32, 6.26], [6.54, 6.43],
 ];
 /** The sound of a hoof begins a little before its loudest moment. */
 const ATTACK = 0.03;
@@ -44,15 +44,15 @@ export const SHOTS: Shot[] = [
     from: heard - ATTACK,
     length: Math.min(0.45, (HOOVES[i + 1]?.[0] ?? Infinity) - heard),
   })),
-  { sound: "breath", at: 5.95, gain: 0.35, length: 1.6 },
-  { sound: "heart", at: 6.5, gain: 0.55, length: 1.9 },
+  { sound: "breath", at: 6.15, gain: 0.35, length: 1.6 },
+  { sound: "heart", at: 7, gain: 0.55, length: 1.9 },
   // No arrow is seen: it is heard flying into the eye, and where it hits the paint runs out.
-  { sound: "bow", at: 6.95, gain: 0.8 },
-  { sound: "arrow", at: 7.3, gain: 0.7 },
-  { sound: "hit", at: 7.95, gain: 0.8 },
-  { sound: "paint", at: 8.35, gain: 0.5 },
-  { sound: "paper", at: 9.7, gain: 0.5 },
-  { sound: "neigh", at: 17.4, gain: 0.3 },
+  { sound: "bow", at: 7.65, gain: 0.8 },
+  { sound: "arrow", at: 8.2, gain: 0.7 },
+  { sound: "hit", at: 9.15, gain: 0.8 },
+  { sound: "paint", at: 9.6, gain: 0.5 },
+  { sound: "paper", at: 10.9, gain: 0.5 },
+  { sound: "neigh", at: 18.6, gain: 0.3 },
 ];
 
 export function gainAt(points: [number, number][], clock: number): number {

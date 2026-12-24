@@ -38,7 +38,7 @@ export function ToursSection() {
             {index > 0 && <Ornament className={styles.divider} />}
             <article id={`tour-${tour.id}`} className={styles.row} aria-labelledby={`tour-${tour.id}-name`}>
               {DRAWINGS[index]}
-              <div className={styles.media} data-reveal="curtain">
+              <div className={styles.media} data-reveal="photo">
                 <PhotoSlider photos={tour.photos} sizes="(max-width: 900px) 100vw, 50vw" />
               </div>
 

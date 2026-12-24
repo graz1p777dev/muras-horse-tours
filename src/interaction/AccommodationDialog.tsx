@@ -20,7 +20,8 @@ export function AccommodationDialog({
 }: {
   id: string | null;
   onClose: () => void;
-  onExplore: (id: string) => void;
+  /** Leads into the camp picture; without it there is no such button. */
+  onExplore?: (id: string) => void;
 }) {
   const { t } = useLanguage();
   const titleId = useId();
@@ -166,13 +167,11 @@ export function AccommodationDialog({
             >
               {t(copy.camp.book)}
             </WhatsAppLink>
-            <button
-              type="button"
-              className="button-quiet"
-              onClick={() => onExplore(shown.id)}
-            >
-              {t(copy.camp.explore)}
-            </button>
+            {onExplore && (
+              <button type="button" className="button-quiet" onClick={() => onExplore(shown.id)}>
+                {t(copy.camp.explore)}
+              </button>
+            )}
           </div>
           <PhotoViewer photos={shown.photos} start={photo} onClose={() => setPhoto(null)} />
         </div>

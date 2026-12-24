@@ -1,0 +1,42 @@
+/* Everything is measured in the size of the text around it. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: inherit;
+}
+
+.horse {
+  width: 2.5em;
+  aspect-ratio: 350 / 182;
+  background: currentColor;
+  -webkit-mask: url("/media/brand/horse.svg") center / contain no-repeat;
+  mask: url("/media/brand/horse.svg") center / contain no-repeat;
+}
+
+.name {
+  display: grid;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+/* Spread to the width of the name above it. */
+.travel {
+  margin-top: 0.3em;
+  font-size: 0.4em;
+  letter-spacing: 0.98em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .horse {
+    transition: translate 700ms var(--ease);
+  }
+
+  :is(a, button):hover .horse {
+    translate: 0.22em 0;
+  }
+}

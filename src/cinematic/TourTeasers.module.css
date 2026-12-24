@@ -30,6 +30,29 @@
   right: var(--gutter);
 }
 
+.teaser::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(12rem 9rem at var(--x, 50%) var(--y, 50%), rgb(198 154 85 / 0.3), transparent 75%);
+  box-shadow: inset 0 0 0 1px rgb(198 154 85 / 0.55);
+  opacity: 0;
+  transition: opacity 480ms var(--ease);
+}
+
+.teaser:is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+
+.teaser:active {
+  scale: 0.98;
+}
+
+.teaser > * {
+  position: relative;
+}
+
 .name {
   font: 400 1.7rem / 1.1 var(--font-display);
 }

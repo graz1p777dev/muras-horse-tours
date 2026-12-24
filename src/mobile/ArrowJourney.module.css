@@ -1,0 +1,216 @@
+.journey {
+  position: relative;
+  height: calc(var(--length) * 100lvh);
+}
+
+/* As high as the screen without the bars of the browser, so nothing jumps when they slide away. */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: clip;
+  background: var(--paper);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas[data-broken="true"] {
+  display: none;
+}
+
+.words {
+  position: absolute;
+  inset: auto 0 calc(100lvh - 100svh);
+  display: grid;
+  justify-items: center;
+  padding: 0 var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(3.8rem, 20.5vw, 7rem);
+  line-height: 0.82;
+  letter-spacing: 0.03em;
+}
+
+/* Under the name, as wide as the name: the same lettering as in the logo. */
+.title span {
+  display: block;
+  margin: 0.8em 0 0 0.8em;
+  font-size: 0.24em;
+  line-height: 1;
+  letter-spacing: 0.8em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lead {
+  max-width: 21rem;
+  margin-top: 1.4rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.book {
+  width: min(20rem, 100%);
+  min-height: 54px;
+  margin-top: 1.6rem;
+  font-size: 1.0625rem;
+}
+
+.hint {
+  margin-top: 1.1rem;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.cards {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.card {
+  position: absolute;
+  inset: 0 auto;
+  display: grid;
+  align-items: center;
+  width: 62vw;
+  max-width: 19rem;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.card[data-side="left"] {
+  left: 1.1rem;
+}
+
+.card[data-side="right"] {
+  right: 1.1rem;
+}
+
+.tour,
+.lake {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.6rem 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 48px -22px rgb(20 21 23 / 0.45);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.tour > :not(.photo),
+.lake > * {
+  padding-inline: 0.35rem;
+}
+
+.lake {
+  padding: 1.1rem 0.8rem 1.2rem;
+}
+
+.tour:active,
+.lake:active {
+  scale: 0.98;
+}
+
+.photo {
+  aspect-ratio: 4 / 3.4;
+  margin-bottom: 0.4rem;
+  border-radius: 6px;
+}
+
+.name {
+  font: 400 1.4rem / 1.12 var(--font-display);
+  text-wrap: balance;
+}
+
+.lake .name {
+  font-size: 2.2rem;
+}
+
+.duration {
+  color: var(--ink-2);
+}
+
+.price b {
+  font: 400 1.35rem / 1.1 var(--font-display);
+  color: var(--accent);
+}
+
+/* Without motion: the arrow rests at the top, the tours stand below as a list. */
+.journey[data-still="true"],
+.journey[data-still="true"] .stage {
+  position: relative;
+  height: auto;
+}
+
+.journey[data-still="true"] .canvas {
+  height: 100lvh;
+}
+
+.journey[data-still="true"] .words {
+  position: relative;
+  align-content: end;
+  min-height: 100svh;
+}
+
+.journey[data-still="true"] .cards {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding: 3rem var(--gutter);
+}
+
+.journey[data-still="true"] .card {
+  position: static;
+  width: 100%;
+  max-width: none;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .words > * {
+    animation: rise 1200ms var(--ease) backwards;
+  }
+
+  .words > :nth-child(2) { animation-delay: 160ms; }
+  .words > :nth-child(3) { animation-delay: 280ms; }
+  .words > :nth-child(4) { animation-delay: 420ms; }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.6rem;
+  }
+}
+
+@media (max-height: 640px) {
+  .title {
+    font-size: clamp(3rem, 17vw, 4.6rem);
+  }
+
+  .lead {
+    margin-top: 0.9rem;
+    font-size: 1rem;
+  }
+
+  .book {
+    margin-top: 1rem;
+  }
+}

@@ -13,17 +13,19 @@ import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { ROOT, openStudio } from "./chrome.mjs";
-import { RIDE, SPLIT, camera } from "./gallop.mjs";
+import { RIDE, SPILL, SPLIT, camera } from "./gallop.mjs";
 
-const [WIDTH, HEIGHT, FPS] = [2560, 1440, 60];
+const [WIDTH, HEIGHT, FPS] = [3840, 2160, 60];
 /** The ride comes in full size, because the camera moves into it. */
 const [WIDE, HIGH] = [3840, 2160];
 const SIZE = WIDE * HIGH * 4;
+/** A picture travels from the browser in this many parts at once. */
+const PARTS = 5;
 
 /** Clip: the first frame of the ride it needs, how many of them, and its length in frames. */
 export const CLIPS = {
   "muras-horse": { from: 0, used: SPLIT, length: SPLIT },
-  "eye-to-map": { from: SPLIT, used: RIDE - SPLIT, length: 440 },
+  "eye-to-map": { from: SPLIT, used: RIDE - SPLIT, length: SPILL - SPLIT + 350 },
   "song-kol": { from: 0, used: 0, length: 330 },
 };
 
@@ -67,7 +69,7 @@ async function compose(name) {
       "ffmpeg",
       [
         ...["-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${WIDTH}x${HEIGHT}`, "-r", String(FPS), "-i", "-"],
-        ...["-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "10"],
+        ...["-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "superfast", "-crf", "10"],
         ...["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", path.join(out, `${name}.mp4`)],
       ],
       { stdio: ["pipe", "inherit", "inherit"] },
@@ -75,6 +77,8 @@ async function compose(name) {
   let done;
   const finished = new Promise((resolve) => (done = resolve));
   let taken = 0;
+  const picture = Buffer.alloc(WIDTH * HEIGHT * 4);
+  let parts = 0;
 
   const studio = await openStudio({
     async "/footage"(request, response) {
@@ -85,12 +89,16 @@ async function compose(name) {
       response.end((await source.next()).value);
     },
     "/frame"(request, response) {
-      const chunks = [];
-      request.on("data", (chunk) => chunks.push(chunk));
+      let at = Number(request.url.split("=")[1]);
+      request.on("data", (chunk) => {
+        chunk.copy(picture, at);
+        at += chunk.length;
+      });
       request.on("end", async () => {
-        const picture = Buffer.concat(chunks);
+        if (++parts < PARTS) return response.end();
+        parts = 0;
         if (picked) await sharp(picture, { raw: { width: WIDTH, height: HEIGHT, channels: 4 } }).removeAlpha().jpeg({ quality: 90 }).toFile(path.join(folder, `${name}-${String(frames[taken]).padStart(3, "0")}.jpg`));
-        else if (!encoder.stdin.write(picture)) await new Promise((resolve) => encoder.stdin.once("drain", resolve));
+        else if (!encoder.stdin.write(Buffer.from(picture))) await new Promise((resolve) => encoder.stdin.once("drain", resolve));
         response.end();
         if (++taken === frames.length) done();
       });
@@ -99,16 +107,23 @@ async function compose(name) {
   try {
     const page = await studio.page();
     await page.evaluate(
-      async ([scene, list, length, given]) => {
+      async ([scene, list, length, given, parts]) => {
         const { prepare } = await import("/scripts/media/studio/page.js");
         const studio = await prepare(given);
-        for (const frame of list) {
+        const load = async (frame) => {
           const answer = await fetch(`/footage?frame=${frame}`);
-          const picture = answer.status === 200 ? new Uint8Array(await answer.arrayBuffer()) : null;
-          await fetch("/frame", { method: "POST", body: studio.draw(scene, frame, length, picture) });
+          return answer.status === 200 ? new Uint8Array(await answer.arrayBuffer()) : null;
+        };
+        // The next frame of the footage arrives while this picture leaves in several parts.
+        let next = load(list[0]);
+        for (const [i, frame] of list.entries()) {
+          const picture = studio.draw(scene, frame, length, await next);
+          const size = picture.length / parts;
+          next = i + 1 < list.length ? load(list[i + 1]) : null;
+          await Promise.all(Array.from({ length: parts }, (_, part) => fetch(`/frame?at=${part * size}`, { method: "POST", body: picture.subarray(part * size, (part + 1) * size) })));
         }
       },
-      [name, frames, clip.length, { cameras, split: SPLIT, border: country }],
+      [name, frames, clip.length, { cameras, split: SPLIT, spill: SPILL - SPLIT, border: country }, PARTS],
     );
     await finished;
     if (encoder) {
@@ -121,4 +136,5 @@ async function compose(name) {
   }
 }
 
-await Promise.all(names.map(compose));
+// One after another: three at once in 4K do not fit into the memory of a laptop.
+for (const name of names) await compose(name);

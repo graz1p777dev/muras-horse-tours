@@ -1,27 +1,44 @@
 .section {
-  background-color: var(--paper-2);
+  --tint: var(--paper-2);
   color: var(--ink);
-  padding-bottom: var(--section);
+  padding-bottom: calc(var(--section) * 1.5);
   scroll-margin-top: 4rem;
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
 }
 
-/* The border of the yurts again and again, like the rows of a felt carpet. */
+/* A felt carpet made of the border of the yurts. A golden light passes over it while the page moves. */
 .section::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--rock);
-  opacity: calc(var(--drawing) * 0.28);
-  -webkit-mask: url("/media/heritage/border.webp") 50% 0 / clamp(16rem, 26vw, 26rem) auto;
-  mask: url("/media/heritage/border.webp") 50% 0 / clamp(16rem, 26vw, 26rem) auto;
+  background: linear-gradient(168deg, var(--rock) 42%, var(--gold) 50%, var(--rock) 58%) 0 0 / 100% 320%;
+  opacity: calc(var(--drawing) * 0.42);
+  -webkit-mask: url("/media/heritage/carpet.webp") 50% 0 / clamp(17rem, 27vw, 27rem) auto, var(--melted);
+  -webkit-mask-composite: source-in;
+  mask: url("/media/heritage/carpet.webp") 50% 0 / clamp(17rem, 27vw, 27rem) auto, var(--melted);
+  mask-composite: intersect;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section::before {
+      animation: glint linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes glint {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 0 0;
+  }
 }
 
 .border {
-  margin-bottom: var(--section);
+  margin-block: calc(var(--section) * 0.35) var(--section);
 }
 
 .inner {

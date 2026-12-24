@@ -3,7 +3,7 @@ import { master } from "./master";
 import { SCENES, sceneStart, sequencePosition } from "./timeline";
 
 /** Length of each clip in the film, as printed by `npm run media:compose`. */
-const CLIP_SECONDS = { "muras-horse": 386 / 60, "eye-to-map": 440 / 60, "song-kol": 5.5 };
+const CLIP_SECONDS = { "muras-horse": 413 / 60, "eye-to-map": 486 / 60, "song-kol": 5.5 };
 const FILM_END = sceneStart("camp");
 /** Smallest finger movement that counts as a swipe, px. */
 const SWIPE = 8;

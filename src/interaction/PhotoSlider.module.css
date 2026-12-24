@@ -206,4 +206,16 @@
   .track {
     scroll-behavior: smooth;
   }
+
+  /* The photo that is turned to comes forward out of the light. */
+  .photo {
+    transition:
+      opacity 900ms cubic-bezier(0.3, 0, 0.2, 1),
+      scale 1300ms var(--ease);
+  }
+
+  .slide[inert] .photo {
+    opacity: 0.25;
+    scale: 1.07;
+  }
 }

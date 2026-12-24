@@ -25,7 +25,7 @@ export const SCENES: Scene[] = [
   {
     id: "hero",
     length: 0.35,
-    clips: [{ sequence: "muras-horse", at: [0, 1], frames: [0, 0.16] }],
+    clips: [{ sequence: "muras-horse", at: [0, 1], frames: [0, 0.15] }],
     portrait: [
       { at: 0, x: 0.665, y: 0.5 },
       { at: 1, x: 0.6, y: 0.5 },
@@ -34,8 +34,8 @@ export const SCENES: Scene[] = [
   {
     // The horse runs up to the camera, which is already on its way to the eye.
     id: "gallop",
-    length: 1.6,
-    clips: [{ sequence: "muras-horse", at: [0, 1], frames: [0.16, 1] }],
+    length: 1.7,
+    clips: [{ sequence: "muras-horse", at: [0, 1], frames: [0.15, 1] }],
     portrait: [
       { at: 0, x: 0.6, y: 0.5 },
       { at: 0.12, x: 0.55, y: 0.5 },
@@ -47,14 +47,14 @@ export const SCENES: Scene[] = [
   {
     // Into the eye, until the pupil runs out as paint and covers the screen.
     id: "eye",
-    length: 0.85,
-    clips: [{ sequence: "eye-to-map", at: [0, 1], frames: [0, 0.37] }],
+    length: 1.1,
+    clips: [{ sequence: "eye-to-map", at: [0, 1], frames: [0, 0.43] }],
     portrait: [{ at: 0, x: 0.5, y: 0.5 }],
   },
   {
     id: "map",
     length: 1.6,
-    clips: [{ sequence: "eye-to-map", at: [0, 1], frames: [0.37, 1] }],
+    clips: [{ sequence: "eye-to-map", at: [0, 1], frames: [0.43, 1] }],
     portrait: [
       { at: 0, x: 0.5, y: 0.5 },
       { at: 0.07, x: 0.5, y: 0.5 },

@@ -1,11 +1,8 @@
 /* The lattice wall of a yurt, as on the page of the guest house. */
 .section {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  background-color: var(--paper-2);
+  --tint: var(--paper-2);
   color: var(--ink);
-  padding-block: var(--section);
+  padding-block: calc(var(--section) * 1.35);
 }
 
 .section::before {
@@ -15,8 +12,10 @@
   z-index: -1;
   background: var(--rock);
   opacity: calc(var(--drawing) * 1.2);
-  -webkit-mask: url("./guesthouse/kerege.svg") 50% 50% / max(1600px, 100%) auto no-repeat;
-  mask: url("./guesthouse/kerege.svg") 50% 50% / max(1600px, 100%) auto no-repeat;
+  -webkit-mask: url("./guesthouse/kerege.svg") 50% 50% / max(1800px, 100%) auto repeat-y, var(--melted);
+  -webkit-mask-composite: source-in;
+  mask: url("./guesthouse/kerege.svg") 50% 50% / max(1800px, 100%) auto repeat-y, var(--melted);
+  mask-composite: intersect;
 }
 
 .inner {
@@ -55,6 +54,12 @@
   font-size: var(--text-lg);
   line-height: 1.55;
   text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 @media (max-width: 860px) {
