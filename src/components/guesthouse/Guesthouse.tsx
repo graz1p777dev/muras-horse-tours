@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { WhatsAppLink } from "@/booking/WhatsAppLink";
 import { Ornament } from "@/components/Heritage";
+import { Picture } from "@/components/Picture";
 import { copy } from "@/data/copy";
 import { guesthouse, guesthousePhotos as photos } from "@/data/guesthouse";
 import { site } from "@/data/site";
@@ -27,7 +27,7 @@ export function Guesthouse() {
       <section className={styles.hero} aria-labelledby="guesthouse-heading">
         <Kerege className={styles.keregeHero} />
         <figure className={styles.heroFigure}>
-          <Image {...photos.house} alt={t(photos.house.alt)} sizes="(max-width: 860px) 100vw, 88vw" preload className={styles.heroPhoto} />
+          <Picture {...photos.house} alt={t(photos.house.alt)} sizes="(max-width: 860px) 100vw, 88vw" preload className={styles.heroPhoto} />
           <figcaption className={styles.note}>{t(hero.sample)}</figcaption>
         </figure>
         <div className={styles.heroCopy}>
@@ -54,7 +54,9 @@ export function Guesthouse() {
             {text(rooms.paragraphs)}
           </div>
           <figure className={styles.roomsFigure}>
-            <Image {...photos.room} alt={t(photos.room.alt)} sizes="(max-width: 860px) 100vw, 56vw" className={styles.photo} />
+            <div className={styles.photo} data-reveal="image">
+              <Picture {...photos.room} alt={t(photos.room.alt)} sizes="(max-width: 860px) 100vw, 56vw" />
+            </div>
             <figcaption className={styles.note}>{t(rooms.sample)}</figcaption>
           </figure>
         </div>
@@ -62,7 +64,9 @@ export function Guesthouse() {
 
       <section className={styles.day}>
         <div className={styles.table}>
-          <Image {...photos.table} alt={t(photos.table.alt)} sizes="(max-width: 860px) 100vw, 60vw" className={styles.photo} />
+          <div className={styles.photo} data-reveal="image">
+            <Picture {...photos.table} alt={t(photos.table.alt)} sizes="(max-width: 860px) 100vw, 60vw" />
+          </div>
           <div className={styles.copy} data-reveal="text">
             <h2 className={styles.title}>{t(table.title)}</h2>
             {text(table.paragraphs)}
@@ -73,7 +77,9 @@ export function Guesthouse() {
             <h2 className={styles.title}>{t(yard.title)}</h2>
             {text(yard.paragraphs)}
           </div>
-          <Image {...photos.yard} alt={t(photos.yard.alt)} sizes="(max-width: 860px) 100vw, 46vw" className={styles.photo} />
+          <div className={styles.photo} data-reveal="image">
+            <Picture {...photos.yard} alt={t(photos.yard.alt)} sizes="(max-width: 860px) 100vw, 46vw" />
+          </div>
         </div>
       </section>
 
@@ -96,7 +102,9 @@ export function Guesthouse() {
             </li>
           ))}
         </ul>
-        <Image {...photos.clayHouse} alt={t(photos.clayHouse.alt)} sizes="(max-width: 860px) 100vw, 40vw" className={`${styles.photo} ${styles.stayPhoto}`} />
+        <div className={`${styles.photo} ${styles.stayPhoto}`} data-reveal="image">
+          <Picture {...photos.clayHouse} alt={t(photos.clayHouse.alt)} sizes="(max-width: 860px) 100vw, 40vw" className={styles.fill} />
+        </div>
       </section>
 
       <section className={styles.conditions} aria-labelledby="conditions-heading">

@@ -26,7 +26,7 @@ npm run dev
 | `node scripts/media/ribbon.mjs` | Sews the ribbon of flags behind the choice of yurts; edit the list of countries in it |
 | `node scripts/media/heritage.mjs` | Traces the rock drawings and the yurt border from the photographs in `media/heritage` |
 | `npm run media:masks` | Marks where wind and water move in the first and last pictures |
-| `npm run media:photos` | `media/photos/*.jpg` to `public/media/images/*.webp` |
+| `npm run media:photos` | `media/photos/*.jpg` to light AVIF files in three sizes, a WebP copy and the blurred previews |
 
 ## Replace the temporary footage
 

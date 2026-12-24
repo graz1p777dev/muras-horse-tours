@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { copy } from "@/data/copy";
 import { useLanguage } from "@/lib/language";
 import { Border, Sign } from "./Heritage";
+import { Picture } from "./Picture";
 import styles from "./AboutSection.module.css";
 
 export function AboutSection() {
@@ -22,7 +22,7 @@ export function AboutSection() {
 
         <div className={styles.spread}>
           <div className={styles.portraitWrap} data-reveal="image">
-            <Image
+            <Picture
               src="/media/images/flag-portrait.webp"
               alt={t(copy.about.portraitAlt)}
               width={900}
@@ -43,7 +43,7 @@ export function AboutSection() {
         <div className={styles.photos}>
           {copy.about.photos.map(({ name, alt }) => (
             <div key={name} className={styles.photoWrap} data-reveal="image">
-              <Image src={`/media/images/${name}.webp`} alt={t(alt)} width={1200} height={900} sizes="(max-width: 860px) 100vw, 48vw" className={styles.photo} />
+              <Picture src={`/media/images/${name}.webp`} alt={t(alt)} width={1200} height={900} sizes="(max-width: 860px) 100vw, 48vw" className={styles.photo} />
             </div>
           ))}
         </div>

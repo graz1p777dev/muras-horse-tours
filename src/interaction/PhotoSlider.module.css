@@ -158,6 +158,11 @@
   object-fit: contain;
 }
 
+/* The whole photo leaves edges free here, so no preview is laid behind it. */
+.slider[data-large="true"] .photo::before {
+  content: none;
+}
+
 .slider[data-large="true"] .below {
   flex-wrap: wrap;
   min-height: 3.5rem;

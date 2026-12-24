@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useImperativeHandle, useEffect, useRef, useState, type Ref } from "react";
 import type { Photo } from "@/types";
+import { Picture } from "@/components/Picture";
 import { copy } from "@/data/copy";
 import { useLanguage } from "@/lib/language";
 import styles from "./PhotoSlider.module.css";
@@ -32,6 +32,8 @@ export function PhotoSlider({
   const { t } = useLanguage();
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(start);
+  /** The first photo is here, so its neighbours load too and are ready before anyone turns to them. */
+  const [near, setNear] = useState(false);
 
   // A viewer that is still closed has no width: wait for it before going to the chosen photo.
   useEffect(() => {
@@ -63,13 +65,14 @@ export function PhotoSlider({
         >
           {photos.map((photo, i) => {
             const image = (
-              <Image
+              <Picture
                 src={photo.src}
                 alt={t(photo.alt)}
                 width={photo.width}
                 height={photo.height}
                 sizes={sizes}
-                draggable={false}
+                eager={near && Math.abs(i - index) <= 1}
+                onLoad={() => setNear(true)}
                 className={styles.photo}
               />
             );

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Picture } from "@/components/Picture";
 import { accommodations } from "@/data/accommodations";
 import { copy } from "@/data/copy";
 import { useLanguage } from "@/lib/language";
@@ -23,7 +23,7 @@ export function AccommodationStrip({ onOpen }: { onOpen: (id: string) => void })
               >
                 {photo && (
                   <span className={styles.thumbWrap} aria-hidden="true">
-                    <Image
+                    <Picture
                       src={photo.src}
                       alt=""
                       width={photo.width}

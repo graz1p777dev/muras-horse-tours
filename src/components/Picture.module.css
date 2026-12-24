@@ -1,0 +1,45 @@
+/* :where() keeps these weaker than the class a section gives its photo. */
+:where(.frame) {
+  display: block;
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background: var(--preview) center / cover no-repeat;
+  filter: blur(12px);
+}
+
+.image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: inherit;
+  object-position: inherit;
+}
+
+/* `data-motion` is set by script: without it every photo is simply there. */
+:global(html[data-motion]) .frame[data-loaded="false"] .image {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image {
+    transition:
+      opacity 900ms var(--ease),
+      scale 1400ms var(--ease);
+  }
+
+  :global(html[data-motion]) .frame[data-loaded="false"] .image {
+    scale: 1.07;
+  }
+}

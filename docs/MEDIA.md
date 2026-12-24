@@ -179,4 +179,4 @@ The photographs were cut out and turned into one colour. The masks `rider` and `
 
 ## 9. Photos
 
-`media/photos/*.jpg` are cut from the family's own pictures (originals: `media/raw/family/`, git-ignored). Still stand-ins: `guesthouse-house`, `guesthouse-room`, `guesthouse-yard`, `clay-house`.
+`media/photos/*.jpg` are cut from the family's own pictures (originals: `media/raw/family/`, git-ignored). Still stand-ins: `guesthouse-house`, `guesthouse-room`, `guesthouse-yard`, `clay-house`. After changing a photo run `npm run media:photos`: `src/components/Picture.tsx` shows the ready AVIF files and the blurred preview, nothing is converted on the server.

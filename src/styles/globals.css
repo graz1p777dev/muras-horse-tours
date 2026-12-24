@@ -177,7 +177,7 @@ html[data-cursor] :not(input, textarea, select, iframe) {
     translate: 0 44px;
   }
 
-  html[data-motion] [data-reveal="image"]:not([data-shown]) {
+  html[data-motion] :is([data-reveal="image"], [data-reveal="curtain"]):not([data-shown]) {
     clip-path: inset(0 0 100% 0);
   }
 

@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { accommodations } from "../src/data/accommodations";
 import { copy } from "../src/data/copy";
+import { guesthousePhotos } from "../src/data/guesthouse";
+import previews from "../src/data/photo-previews.json";
 import { reviews } from "../src/data/reviews";
 import { tours } from "../src/data/tours";
 
@@ -31,6 +33,11 @@ describe("content", () => {
   it("has a file for every photo", () => {
     const files = [...tours, ...accommodations].flatMap((item) => item.photos.map((photo) => photo.src));
     files.push(...copy.about.photos.map(({ name }) => `/media/images/${name}.webp`));
+    for (const file of [...files, ...Object.values(guesthousePhotos).map((photo) => photo.src)]) {
+      const name = file.slice(file.lastIndexOf("/") + 1, -5);
+      expect(previews, name).toHaveProperty(name);
+      for (const width of [480, 800]) expect(existsSync(`public/media/images/${name}-${width}.avif`), name).toBe(true);
+    }
     files.push(...reviews.flatMap((review) => review.photo ?? []));
     for (const file of files) expect(existsSync(`public${file}`), file).toBe(true);
   });
